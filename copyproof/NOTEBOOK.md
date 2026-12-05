@@ -69,6 +69,12 @@ reference where a number here and a number there differ.
 
 Note:      written on the day, with the changes it describes and before they were committed. Nothing was run on
            real data. No tag is set by this entry; the tag is the maintainer's decision.
+           Added at 19:35 on 2026-12-04, after the commit (53af7af) and its first run on GitHub. The
+           workflow ran on the pull request and passed: 16 engine tests and 39 Python tests, none skipped,
+           with Rust 1.100.1, Python 3.14.10, minimap2 2.26 and samtools 1.19.2. A test of the sentence was
+           then added on request (`tests/test_channels.py`), which makes 40 Python tests; all pass on
+           this machine. What stands below about 39 tests and a workflow that had not run was true when
+           written.
 Question:  the first step of the review (`UPDATE_2026-11-16.md`; D6): does 0.1.0 ship `min_seg_class` 20 and
            `margin` 3, the values the held-out test ran with, or 10 and 2, which looked better on the data they
            were chosen on? And had the code moved since that test?
