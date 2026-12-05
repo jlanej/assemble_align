@@ -1,0 +1,73 @@
+# Builds the k-mer engine and runs the tests of copyproof/ (see copyproof/README.md, "Install").
+# The job reads the repository and nothing else: no secrets, no write permission, no caches.
+name: copyproof
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "copyproof/**"
+      - ".github/workflows/copyproof.yml"
+  pull_request:
+    paths:
+      - "copyproof/**"
+      - ".github/workflows/copyproof.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: engine and Python tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      # Actions are pinned to the commit of a release; the comment names the release.
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+
+      # Three Python tests align simulated long reads and skip without these two tools.
+      # They are installed so that all tests run.
+      - name: Install minimap2 and samtools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends minimap2 samtools
+
+      # The Rust toolchain is the one the runner image ships. Each command fails if its tool is missing.
+      - name: Show tool versions
+        run: |
+          cargo --version
+          rustc --version
+          python --version
+          minimap2 --version
+          samtools --version
+
+      - name: Build the engine
+        working-directory: copyproof/engine
+        run: cargo build --release --locked
+
+      - name: Test the engine
+        working-directory: copyproof/engine
+        run: cargo test --release --locked
+
+      - name: Install the Python package
+        working-directory: copyproof
+        run: python -m pip install -e ".[dev]"
+
+      # -rs lists any skipped test with its reason. COPYPROOF_ENGINE points the tests at the
+      # binary built above.
+      - name: Run the Python tests
+        working-directory: copyproof
+        env:
+          COPYPROOF_ENGINE: ${{ github.workspace }}/copyproof/engine/target/release/cpk
+        run: python -m pytest -rs

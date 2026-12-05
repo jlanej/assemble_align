@@ -12,6 +12,18 @@ before the run
 All seven declared comparisons hold. That test has no truth genome, so it shows that the results
 did not fall on a new person, not that each value is right.
 
+**Frozen for 0.1.0 (2026-12-04).** Release 0.1.0 ships every value on this page as it stands in
+commit `1465496`, which is what the held-out test ran with. That includes the two values that
+are not the best on the data they were chosen on: `min_seg_class` stays 20 and `margin` stays 3,
+and the alternatives, 10 and 2, are not taken. The shipped values are the only ones tested out
+of sample. On NA19240 the alternatives were no worse (`alt_settings_na19240.tsv` of the held-out
+record), which is no reason to switch. On the day of the freeze nothing under `src/` or
+`engine/` differed from `1465496` (`git diff 1465496 -- copyproof/src copyproof/engine` on `main`
+at `1a9536a` was empty). The freeze itself adds one sentence to the summary of some missing
+alleles (the row "Wording of a missing allele" under "Set from a count on real data") and
+changes no value on this page, no class and no confidence. 0.1.0 means these values: a run with
+another value is not a run of 0.1.0 (NOTEBOOK w).
+
 The classifier's thresholds were varied one at a time in
 [`experiments/2026-11-13_threshold_sensitivity`](../experiments/2026-11-13_threshold_sensitivity/README.md);
 "plateau" below means no count there moved by more than a few.
@@ -41,6 +53,7 @@ row says so.
 | `high_windows` | 5 | whole-copy losses under 5 windows: 13 on the truth genome (long reads hold the sequence at 10), 18 in an ordinary assembly of which the truth confirms 1 | rungs 3 and 4 |
 | Weak one-sided missing sequence is not an issue | under 6 reads or 5 tracked k-mers | true 9% to 10% of the time where truth is known, against 46% to 51% for strong ones and 96% for strong missing alleles | rung 4, item 9 |
 | ... unless in neither parent | both parents at 0 | 46 such events in HG01943, the known de novo junction first among them; 5 on the truth genome | rung 1, trio |
+| Wording of a missing allele in neither parent's reads (the sentence only; class, confidence and score are untouched) | both parents at 0 | the long reads two HPRC releases were built from hold such an allele beside the release's sequence at 716 of 736 events. The cut is the one of the row above and was not varied: of the strong placements with under half of their k-mers in each parent, 71 of 71, 34 of 34, 545 of 545 and 911 of 922 are at 0 in both | `experiments/2026-11-14_missing_alleles_long_reads`; `clusters_by_parent.tsv` of `experiments/2026-11-14_missing_alleles_by_parent` |
 | Strong one-sided missing sequence is never high-confidence | | a first rule raised it when a parent's reads held the k-mers; on the truth genome that holds for 208 of 211 strong clusters | trio |
 | Hapmers: both parents readable (`parent_depth`) | 0.7 to 1.5 of the parent's usual depth on two-copy k-mers | the rule came from the count (111 of 143 false switches on the truth genome lie in such windows); the two bounds were chosen and not varied. Effect: 143 segments to 32, with 1.7% of windows set aside | trio |
 | Hapmers: density of a switch (`min_density`) | a tenth of the sequence's own site density | with the row above, 32 to 24 segments and 5.6 to 0.4 Mb. Any value from 0.1 to 0.2 gives the same 24; at 0.2 one planted 200-kb swap, whose ratio is 0.20, is lost | trio |
@@ -53,10 +66,10 @@ row says so.
 |---|---|---|
 | `psi_local`: how far one k-mer class may sit from another in a segment | 4% | 3% is the same; at 6% a quarter of the collapses found in the assembly are lost. For scale: copies per class come out within 2.5% of the multiplicity genome-wide (NOTEBOOK d) |
 | `max_z`: a class fits within this many sd | 3.5 | plateau between 3 and 4 |
-| `margin`: log-likelihood to prefer one explanation | 3 nats (about 20 to 1) | **2 looks better on these data**: 13 more confirmed high-confidence calls on the assembly, 11 more on the planted genome, the truth genome unchanged. Left at 3. On NA19240, with the thresholds frozen, 2 gives 6 more high-confidence issues and 6 more that the Verkko assembly of the same person confirms (`alt_settings_na19240.tsv` of the held-out record) |
+| `margin`: log-likelihood to prefer one explanation | 3 nats (about 20 to 1) | **2 looks better on these data**: 13 more confirmed high-confidence calls on the assembly, 11 more on the planted genome, the truth genome unchanged. Left at 3. On NA19240, with the thresholds frozen, 2 gives 6 more high-confidence issues and 6 more that the Verkko assembly of the same person confirms (`alt_settings_na19240.tsv` of the held-out record). Frozen at 3 for 0.1.0 |
 | `dominant_tol`: the commonest class lands this near a whole copy number | 0.35 | plateau between 0.25 and 0.45 |
 | `min_share`: share of k-mers that must follow a whole-copy change | 0.5 | 0.4 the same; at 0.6, 5 collapses fewer |
-| `min_seg_class`: k-mers a class needs to count in a segment | 20 | **10 looks better on these data**: ambiguous segments on the truth genome 143 to 49, more high-confidence calls on the other two. 40 is worse on all three. Left at 20. On NA19240, 10 leaves 71 ambiguous segments where 20 leaves 179, and finds 66 of the 76 surplus copies on which both other assemblies agree where 20 finds 64; with `margin` 2 as well, 67 are found and the Verkko assembly confirms 79 high-confidence issues where it confirmed 72 |
+| `min_seg_class`: k-mers a class needs to count in a segment | 20 | **10 looks better on these data**: ambiguous segments on the truth genome 143 to 49, more high-confidence calls on the other two. 40 is worse on all three. Left at 20. On NA19240, 10 leaves 71 ambiguous segments where 20 leaves 179, and finds 66 of the 76 surplus copies on which both other assemblies agree where 20 finds 64; with `margin` 2 as well, 67 are found and the Verkko assembly confirms 79 high-confidence issues where it confirmed 72. Frozen at 20 for 0.1.0 |
 | `min_llr`: log-likelihood a segment needs | 20 nats | at 30: truth-genome issues 49 to 17, 11 planted signals lost, the assembly keeps 110 of 114 confirmed calls |
 
 ## Chosen, not varied

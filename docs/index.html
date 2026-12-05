@@ -244,8 +244,8 @@
     <li><b>Collapses.</b> They are found less often than surplus copies (25–54% from 5 kb, against 73–79%), and collapses in sequence held 4 to 8 times are mostly missed. Long-read QC such as HMM-Flagger is better placed for them.</li>
     <li><b>Changes in part of the cells.</b> They have no class yet, though they make up a third to a half of the strong missing-allele calls on two releases. HG01103, the second case, has not been run.</li>
     <li><b>Phasing on trio-phased releases.</b> The parent-of-origin check is not independent on assemblies phased with the parents' k-mers, and 120 of the 121 HPRC release-2 samples with both parents sequenced were assembled that way. There it finds what went wrong after phasing, such as HG01943's misplaced piece.</li>
-    <li><b>Decisions pending.</b> Two threshold values (<code>min_seg_class</code> 20 against 10, <code>margin</code> 3 against 2), the wording for missing alleles found in neither parent, and three changes to the long-read audit that the planted joins suggest.</li>
-    <li><b>Not started.</b> The scan of whole releases, which is where prevalence will be measured; a pilot of 20 HPRC release-2 samples comes first. Continuous integration is also missing: the 38 tests are run by hand.</li>
+    <li><b>Decisions pending.</b> A rule that labels missing alleles found in neither parent, and three changes to the long-read audit that the planted joins suggest, which wait for version 0.2. Version 0.1.0 was frozen on 4 December 2026 with both threshold values as shipped (<code>min_seg_class</code> 20, <code>margin</code> 3). Since then the summary of such an allele says that it is not by itself an error of the release; the call is unchanged.</li>
+    <li><b>Not started.</b> The scan of whole releases, which is where prevalence will be measured; a pilot of 20 HPRC release-2 samples comes first.</li>
   </ol>
 </section>
 
