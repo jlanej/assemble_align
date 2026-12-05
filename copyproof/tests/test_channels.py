@@ -248,3 +248,107 @@ def test_a_missing_allele_in_neither_parents_reads_is_worded_apart_and_called_al
     assert a["evidence"].tolist() == [f"{e};in_parent1={r[3]};in_parent2={r[4]}" for e, r in zip(b["evidence"], rows)]
     # a card prints the first 147 characters of a summary: the sentence up to its caution
     assert (lead + sentence)[:147].endswith("not by itself an error of the release")
+
+
+def allele_table(rows):
+    """A cluster table as `missing.py` writes it, from (kind, sequence, start, reads, tracked
+    k-mers, read count, share of the k-mers in the first parent's reads, in the second's, event)."""
+    return pd.DataFrame({
+        "cluster": range(len(rows)), "kind": [r[0] for r in rows], "contig": [r[1] for r in rows], "start": [r[2] for r in rows],
+        "end": [r[2] + 1 for r in rows], "size": 0, "contig2": [("pat" if r[0] == "MISSING_JUNCTION" else None) for r in rows],
+        "pos2": [(500_000 if r[0] == "MISSING_JUNCTION" else -1) for r in rows], "n_reads_locus": [r[3] for r in rows],
+        "tracked_kmers": [r[4] for r in rows], "median_count": [r[5] for r in rows], "frac_in_parent1": [r[6] for r in rows],
+        "frac_in_parent2": [r[7] for r in rows], "other_loci": "", "twin_group": [r[8] for r in rows],
+    })
+
+
+CALL = ["contig", "start", "end", "class", "role", "confidence", "score", "channel"]
+
+
+def test_part_of_cells_is_an_allele_in_neither_parents_reads_with_a_read_count_below_one_copy():
+    """The label needs both terms: no k-mer of the allele in either parent's reads, and a read
+    count below the depth of one copy. It is a column of its own. The call (class, role,
+    confidence, score) is the one made without the rule, and the summary and the evidence only
+    grow, behind what was there."""
+    from copyproof.calls import issues_from_missing
+
+    one_copy = 13.638
+    rows = [  # 20 kb apart, so that none joins another into a missing haplotype
+        ("MISSING_ALLELE", "mat", 20_000, 9, 7, 8.0, 0.0, 0.0, 0),  # both terms hold
+        ("MISSING_ALLELE", "mat", 40_000, 9, 7, 13.5, 0.0, 0.0, 1),  # the highest read count below one copy
+        ("MISSING_ALLELE", "mat", 60_000, 9, 7, 14.0, 0.0, 0.0, 2),  # in neither parent's reads, at one copy or more
+        ("MISSING_ALLELE", "mat", 80_000, 9, 7, 8.0, 0.143, 0.0, 3),  # one k-mer of seven in a parent's reads
+        ("MISSING_ALLELE", "mat", 100_000, 9, 7, 8.0, 0.0, 1.0, 4),  # inherited
+        ("MISSING_ALLELE", "mat", 120_000, 4, 3, 8.0, 0.0, 0.0, 5),  # both terms hold, and the call is weak
+        ("MISSING_SEQUENCE", "mat", 140_000, 9, 7, 8.0, 0.0, 0.0, 6),  # one-sided sequence is never labelled
+        ("MISSING_JUNCTION", "mat", 160_000, 9, 7, 8.0, 0.0, 0.0, 7),  # nor is a junction
+    ]
+    table = allele_table(rows)
+    off, on = issues_from_missing(table, sample=4), issues_from_missing(table, sample=4, depth_per_copy=one_copy)
+
+    assert on["label"].tolist() == ["part_of_cells", "part_of_cells", "", "", "", "part_of_cells", "", ""]
+    assert off["label"].tolist() == [""] * 8  # without the depth of one copy the rule is not applied
+    assert list(on.columns) == list(off.columns) and on.columns[-1] == "label"
+    # the call is the same with and without the rule
+    pd.testing.assert_frame_equal(on[CALL], off[CALL])
+    assert on["confidence"].tolist() == ["high", "high", "high", "high", "high", "low", "low", "high"]
+    # text is added behind what was there, and only where the allele is in neither parent's reads
+    labelled = f"; their read count, {{}}, is below the depth of one copy, {one_copy}: labelled part_of_cells on the parents' reads and the read count alone"
+    left = f"; their read count, 14, is not below the depth of one copy, {one_copy}: not labelled as such a change"
+    more = [labelled.format("8"), labelled.format("13.5"), left, "", "", labelled.format("8"), "", ""]
+    assert on["summary"].tolist() == [s + m for s, m in zip(off["summary"], more)]
+    assert on["evidence"].tolist() == [e + (f";depth_per_copy={one_copy}" if m else "") for e, m in zip(off["evidence"], more)]
+    assert [s[:147] for s in on["summary"]] == [s[:147] for s in off["summary"]]  # what a card prints
+    # the label's name is in the text of the labelled issues only, so a search for it finds those
+    assert (on["summary"].str.contains("part_of_cells") == (on["label"] == "part_of_cells")).all()
+    assert on.attrs["part_of_cells"] == {"missing_alleles": 6, "in_neither_parents_reads": 4, "below_one_copy": 3}
+
+    # "below" is strict, against the number that is given
+    assert issues_from_missing(table, sample=4, depth_per_copy=14.0)["label"].tolist()[:3] == ["part_of_cells", "part_of_cells", ""]
+    assert issues_from_missing(table, sample=4, depth_per_copy=13.5)["label"].tolist()[:3] == ["part_of_cells", "", ""]
+    assert issues_from_missing(table, sample=4, depth_per_copy=14.5)["label"].tolist()[:3] == ["part_of_cells"] * 3
+
+    # without the parents' reads the rule cannot apply: nothing is labelled and no text is added
+    orphan = table.assign(frac_in_parent1=np.nan, frac_in_parent2=np.nan)
+    a, b = issues_from_missing(orphan, sample=4, depth_per_copy=one_copy), issues_from_missing(orphan, sample=4)
+    pd.testing.assert_frame_equal(a, b)
+    assert a["label"].tolist() == [""] * len(a) and not a["summary"].str.contains("part_of_cells").any()
+    assert a.attrs["part_of_cells"] == {"missing_alleles": 6, "in_neither_parents_reads": 0, "below_one_copy": 0}
+
+
+def test_part_of_cells_on_both_places_of_an_event_and_never_on_a_missing_haplotype():
+    """An allele whose flanks exist on both haplotypes is listed on both. Each row is judged by
+    itself and both carry the label; the twin's pointer stays where it was, before the added
+    key. Three alleles within 10 kb are reported once, as a missing haplotype, which the rule
+    does not label."""
+    from copyproof.calls import combine, issues_from_missing, part_of_cells_summary
+
+    rows = [
+        ("MISSING_ALLELE", "mat", 20_000, 9, 7, 8.0, 0.0, 0.0, 0),
+        ("MISSING_ALLELE", "pat", 20_500, 9, 7, 8.0, 0.0, 0.0, 0),  # the same event on the other haplotype
+        ("MISSING_ALLELE", "mat", 100_000, 9, 7, 8.0, 0.0, 0.0, 1),
+        ("MISSING_ALLELE", "mat", 104_000, 9, 7, 8.0, 0.0, 0.0, 2),
+        ("MISSING_ALLELE", "mat", 108_000, 9, 7, 8.0, 0.0, 0.0, 3),
+    ]
+    s2 = issues_from_missing(allele_table(rows), sample=4, depth_per_copy=13.638)
+    assert s2["class"].tolist() == ["MISSING_HAPLOTYPE", "MISSING_ALLELE", "MISSING_ALLELE"]
+    assert s2["role"].tolist() == ["locus", "locus", "twin"] and s2["label"].tolist() == ["", "part_of_cells", "part_of_cells"]
+    assert s2.iloc[2]["evidence"].endswith(";twin_of=mat:20000;depth_per_copy=13.638")
+    assert s2.attrs["part_of_cells"] == {"missing_alleles": 2, "in_neither_parents_reads": 2, "below_one_copy": 2}
+
+    # in the issue list every row has the column, also the rows of channels that give no label
+    cn = pd.DataFrame({"contig": ["mat"], "start": [300_000], "end": [320_000], "class": ["COLLAPSE"], "role": ["locus"],
+                       "confidence": ["high"], "score": [80.0], "channel": ["S1"], "summary": ["x"], "evidence": ["delta=1"]})
+    issues = combine(cn, s2)
+    assert list(issues.columns)[-1] == "label" and len(issues.columns) == 12
+    assert issues["label"].tolist() == ["part_of_cells", "", "", "part_of_cells"] and issues["class"].tolist()[2] == "COLLAPSE"
+    assert combine(cn)["label"].tolist() == [""] and list(combine().columns)[-1] == "label"
+
+    # the tally for summary.json: labelled issues stay issues, and are counted beside them
+    got = part_of_cells_summary(issues, s2, parents=True)
+    assert got == {"applied": True, "missing_alleles": 2, "in_neither_parents_reads": 2, "of_them_below_one_copy": 2,
+                   "of_them_at_one_copy_or_more": 0, "labelled": 2,
+                   "labelled_by_class": [{"class": "MISSING_ALLELE", "role": "locus", "confidence": "high", "n": 1},
+                                         {"class": "MISSING_ALLELE", "role": "twin", "confidence": "high", "n": 1}]}
+    assert part_of_cells_summary(issues, s2, parents=False) == {"applied": False, "why": "the rule needs both parents' reads"}
+    assert part_of_cells_summary(issues, None, parents=True)["applied"] is False

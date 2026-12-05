@@ -1,0 +1,7 @@
+run	what	role	directory	copyproof_of_the_stored_run	finished	depth_per_copy	placements	missing_allele_placements	strong_missing_allele_placements	issues_in_the_stored_list	of_them_from_the_missing_channel	made_again_with_the_same_call_and_role
+HG002_hprc_year2	HG002: the assembly hprc_year2	audited	DATA/work/rung6/hg002_calibration/hprc_year2	0.1.0	2026-11-14 07:44:58	13.392	2394	1269	996	1442	1123	1123
+HG002_truth_genome	HG002: the truth genome itself	audited	DATA/work/hg002_v1.1/run35_trio	0.1.0	2026-11-13 21:11:42	13.391	1408	203	74	434	359	359
+HG01943_release	HG01943: HPRC release 2	audited	DATA/work/hprc_r2/HG01943	0.1.0	2026-11-13 21:28:58	14.225	3339	2196	1701	2737	1783	1783
+NA19240_release	NA19240: HPRC release 2	audited	DATA/work/rung6/NA19240_short	0.1.0	2026-11-14 10:50:12	13.638	3812	2410	1773	2438	2136	2136
+HG002_truth_genome_planted	HG002: the truth genome itself, with planted errors	control	DATA/work/plant/run35_trio	0.1.0	2026-11-13 21:16:29	13.391	3985	2447	2093	695	493	493
+NA19240_release_planted	NA19240: HPRC release 2, with planted errors	control	DATA/work/rung6/plant/run	0.1.0	2026-11-14 11:33:51	13.638	7243	5390	4431	2700	2274	2274

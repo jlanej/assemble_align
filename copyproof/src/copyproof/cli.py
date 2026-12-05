@@ -35,6 +35,8 @@ def _cards(a) -> int:
 
     run_dir = Path(a.run)
     issues = pd.read_csv(run_dir / "issues.tsv", sep="\t")
+    if "label" in issues.columns:  # empty for most issues; a card's JSON holds no NaN
+        issues["label"] = issues["label"].fillna("")
     pick = issues["id"].isin(a.id)
     for reg in a.region:
         seq, span = reg.rsplit(":", 1)
@@ -113,7 +115,8 @@ def main(argv=None) -> int:
             missing=not a.no_missing, cards=a.cards, long_read_bam=a.long_read_bam,
         )
         summary = run(cfg)
-        json.dump({k: summary[k] for k in ("depth_per_copy", "assessable_fraction", "issues", "issues_by_class")}, sys.stdout, indent=1)
+        json.dump({k: summary[k] for k in ("depth_per_copy", "assessable_fraction", "issues", "issues_by_class", "part_of_cells")},
+                  sys.stdout, indent=1)
         print()
     return 0
 

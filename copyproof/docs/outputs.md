@@ -19,9 +19,11 @@ with evidence, to be adjudicated.
 | `channel` | S1 copy number, S2 missing k-mers, S3 parental hapmers, S4 long-read join audit |
 | `summary` | one sentence a curator can read |
 | `evidence` | `key=value` pairs with the numbers behind the call |
+| `label` | empty, or `part_of_cells`: a `MISSING_ALLELE` in neither parent's reads that is read below one copy (from 0.1.1; see "The label `part_of_cells`" below). A label does not change the call. The other columns are those of the same issue without it, except that text is added at the end of `summary` and `evidence` |
 
 **`issues.bed`**: the same loci as BED9 coloured by class. Columns 1–4 are contig, start, end and
-class, so the file can be given as it is to scorers that read a label in column 4.
+class, so the file can be given as it is to scorers that read a label in column 4. It has no
+column for `label`: a labelled issue is listed under its class like any other.
 
 | Class | Channel | What the evidence says | `low` confidence when |
 |---|---|---|---|
@@ -31,7 +33,7 @@ class, so the file can be given as it is to scorers that read a label in column 
 | `BASE_ERROR` | S1 + S2, S1 + S4 | a run of up to k assembly k-mers without read support inside normally covered sequence, where the short reads carry another allele, or where long reads run through without carrying those k-mers: a wrong base or small error. A deletion or duplication of a few kb can come out under this name, when alignments run through it with the difference as one long insertion or deletion (2 of 36 planted deletion joins, 2 of 39 planted duplication junctions) | fewer than 6 tracked k-mers, or fewer than 3 long reads running through |
 | `MISSING_JUNCTION` | S2 | reads join this position to a distant one; no sequence in the release holds that junction | fewer than 6 reads or 5 tracked k-mers |
 | `MISSING_HAPLOTYPE` | S2 | three or more alleles carried by the reads, less than 10 kb apart, are absent: one haplotype of the stretch is not represented | fewer than 5 alleles |
-| `MISSING_ALLELE` | S2 | reads carry one allele here that no sequence in the release holds. Where the parents' reads are given and hold none of its k-mers, the summary says so, and the issue is not by itself an error of the release (see "A missing allele in neither parent's reads" below) | fewer than 6 reads or 5 tracked k-mers |
+| `MISSING_ALLELE` | S2 | reads carry one allele here that no sequence in the release holds. Where the parents' reads are given and hold none of its k-mers, the summary says so, and the issue is not by itself an error of the release (see "A missing allele in neither parent's reads" below). Where its read count is also below one copy, it carries the label `part_of_cells` | fewer than 6 reads or 5 tracked k-mers |
 | `MISSING_SEQUENCE` | S2 | reads run from here into sequence found nowhere in the release (reported with at least 6 reads and 5 tracked k-mers, or when its k-mers are in neither parent's reads; weaker ones stay in `missing_clusters.tsv`) | always |
 | `PHASE_SWITCH` | S3 | a stretch carries the other parent's hapmers than the rest of its sequence, where both parents' reads cover it at their usual depth | fewer than 10 hapmer sites |
 | `MISPLACED_PIECE` | S3 | a whole gap-delimited scaffold piece carries the other parent's hapmers | never |
@@ -55,18 +57,20 @@ Evidence keys of missing-sequence issues (S2): `reads` (reads that agree on the 
 in the sample's reads; `summary.json` gives the depth of one copy), `in_parent1` and `in_parent2`
 (with both parents' reads: the share of those k-mers found in the reads of the first and of the
 second `--parent`, where a k-mer is found from its second sighting), `mate` (the other end of a
-junction), `also_anchors` (other sequences on which the same reads anchor) and `twin_of` (the
-placement of the same event that has the role `locus`). For a `MISSING_HAPLOTYPE`, `alleles` is
+junction), `also_anchors` (other sequences on which the same reads anchor), `twin_of` (the
+placement of the same event that has the role `locus`) and, last, for a missing allele in neither
+parent's reads, `depth_per_copy` (the depth of one copy that `median_count` is held against for
+the label). For a `MISSING_HAPLOTYPE`, `alleles` is
 the number of alleles it joins; `reads` and `tracked_kmers` are sums over them, `median_count`
 their median, and `in_parent1` and `in_parent2` means.
 
 **A missing allele in neither parent's reads.** A `MISSING_ALLELE` none of whose tracked k-mers
 is in either parent's reads (`in_parent1=0.0;in_parent2=0.0`) says so in its summary, and that
-this is not by itself an error of the release. Only the sentence differs. The class, role,
-confidence, score and evidence are those of any other missing allele, and the issue is counted
-with the others in `summary.json`. A card prints the first 147 characters of a summary. Unless
-the allele differs in length by more than 30 bases, which adds a note, that is this sentence up
-to "an error of the release".
+this is not by itself an error of the release. The class, role, confidence and score are those
+of any other missing allele, and the issue is counted with the others in `summary.json`. A card
+prints the first 147 characters of a summary. Unless the allele differs in length by more than
+30 bases, which adds a note, that is this sentence up to "an error of the release". From 0.1.1
+the summary and the evidence of such an allele go on after that, with what the label below needs.
 
 An allele that the child inherited and the release lacks is found in a parent's reads: of 4,677
 strong placements made by errors planted in two genomes, all are, with parents read at 108 to
@@ -90,9 +94,49 @@ sort the 736 events
 | too few reads to say | 15 | |
 
 The release's own long reads therefore tell the cases apart. Without them, such an issue says
-that the sample's short reads hold an allele that the release does not, and no more. No rule
-gives these alleles a class or a role of their own; that is listed under
-[What is open](../README.md#what-is-open).
+that the sample's short reads hold an allele that the release does not, and no more.
+
+**The label `part_of_cells`** (from 0.1.1). A missing allele in neither parent's reads gets this
+label when its read count is also below the depth of one copy: `median_count` is less than
+`depth_per_copy`, the number that `summary.json` gives. Both numbers are in the evidence, so the
+rule can be checked from the row alone:
+
+    reads=9;tracked_kmers=7;median_count=8;in_parent1=0.0;in_parent2=0.0;depth_per_copy=13.638
+
+- The label is the last column of `issues.tsv`. It is not a class and not a role. The issue keeps
+  its class, role, confidence, score and channel. It stays in `issues.bed`, and it is counted in
+  `issues` and in `issues_by_class` of `summary.json` like any other. `summary.json` counts the
+  labelled issues once more under `part_of_cells`, so that a count can be made with them or
+  without.
+- The summary of every missing allele in neither parent's reads ends with its read count, the
+  depth of one copy, and what followed: "labelled part_of_cells on the parents' reads and the
+  read count alone", or "not labelled as such a change" when the count is not below one copy.
+  The label's name stands only in the text of a labelled issue, so a search of the file for it
+  finds those and no other. Nothing before the added text is changed.
+- Without both parents' reads the rule cannot apply. No issue is labelled, no text is added, and
+  `part_of_cells` in `summary.json` says why.
+- Long reads are not used for the label, also when `--long-read-bam` is given.
+- Only an allele that is an issue of its own is labelled. Three or more alleles less than 10 kb
+  apart are one `MISSING_HAPLOTYPE`, which never carries the label.
+
+What the label marks in finished runs
+([`experiments/2026-12-04_part_of_cells_label`](../experiments/2026-12-04_part_of_cells_label/README.md)):
+
+- On the HPRC releases of HG01943 and NA19240 it marks 712 of the 736 events of the table above
+  (`events_by_long_reads.tsv`). Of the 24 it leaves out, 6 have a k-mer in a parent's reads, 8
+  are read at one copy or more and 10 lie inside a missing haplotype.
+- Of the 712, the long reads hold the allele beside the release's sequence at 694. At 2 nearly
+  all hold it, at 2 none does, and 14 have too few reads. So at 4 of the 698 labelled events
+  that the long reads can sort, they speak against the label.
+- No placement in a parent's reads is labelled, and none of the 4,677 strong placements made by
+  planted errors (`labelled_placements.tsv`, `planted_control.tsv`).
+- Of the high-confidence `MISSING_ALLELE` issues, 535 of 1,085 on HG01943 and 884 of 1,258 on
+  NA19240 carry the label; on HG002's `hprc_year2`, 60 of 734 (`issues_with_and_without.tsv`).
+
+The rule was made on these three people, so these counts are not a test of it. A labelled issue
+says this much: the sample's short reads hold an allele that neither parent's reads hold, at
+less than one copy, as a change in part of the cells gives. It is the release's own long reads
+that show whether it is one.
 
 ## What could not be assessed
 
@@ -125,7 +169,12 @@ gives these alleles a class or a role of their own; that is listed under
 
 - **`summary.json`**: depth per copy and the fitted noise model, assessable fraction, k-mer support
   of the assembly (with the consensus QV it implies), completeness of the read k-mers, counts of
-  segments and issues by class, missing k-mers by copy class and by parent, timings.
+  segments and issues by class, missing k-mers by copy class and by parent, timings. From 0.1.1
+  also `part_of_cells`: whether the rule for the label could apply (`applied`, and `why` when
+  not), the `MISSING_ALLELE` issues (`missing_alleles`), those with no k-mer in either parent's
+  reads (`in_neither_parents_reads`), how many of them are read below one copy and how many at
+  one copy or more (`of_them_below_one_copy`, `of_them_at_one_copy_or_more`), and the labelled
+  issues (`labelled`; by class, role and confidence in `labelled_by_class`).
 - **`run.json`**: inputs with a checksum of their first megabyte, engine version, every parameter.
 - **`model.json`**: depth per copy, the GC curve, extra-Poisson noise per k-mer multiplicity and the
   relative wander of depth.

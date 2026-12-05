@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "copyproof"
-version = "0.1.0"
+version = "0.1.1"
 description = "Proofread genome assemblies for copies that are missing, doubled or on the wrong haplotype, using read k-mers"
 readme = "README.md"
 requires-python = ">=3.10"

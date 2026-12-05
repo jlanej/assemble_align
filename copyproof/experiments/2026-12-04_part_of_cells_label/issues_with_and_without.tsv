@@ -1,0 +1,37 @@
+run	class	role_and_confidence	issues	labelled	without_the_labelled	share_labelled
+HG002_hprc_year2	MISSING_ALLELE	locus, high	369	32	337	0.087
+HG002_hprc_year2	MISSING_ALLELE	locus, low	124	6	118	0.048
+HG002_hprc_year2	MISSING_ALLELE	twin, high	365	28	337	0.077
+HG002_hprc_year2	MISSING_ALLELE	twin, low	107	6	101	0.056
+HG002_hprc_year2	MISSING_ALLELE	locus or twin, high	734	60	674	0.082
+HG002_hprc_year2	MISSING_ALLELE	locus or twin, low	231	12	219	0.052
+HG002_hprc_year2	MISSING_ALLELE	locus, high or low	493	38	455	0.077
+HG002_hprc_year2	MISSING_ALLELE	locus or twin, high or low	965	72	893	0.075
+HG002_hprc_year2	the whole issue list	every role, high or low	1442	72	1370	0.05
+HG002_truth_genome	MISSING_ALLELE	locus, high	37	17	20	0.459
+HG002_truth_genome	MISSING_ALLELE	locus, low	55	3	52	0.055
+HG002_truth_genome	MISSING_ALLELE	twin, high	25	15	10	0.6
+HG002_truth_genome	MISSING_ALLELE	twin, low	45	3	42	0.067
+HG002_truth_genome	MISSING_ALLELE	locus or twin, high	62	32	30	0.516
+HG002_truth_genome	MISSING_ALLELE	locus or twin, low	100	6	94	0.06
+HG002_truth_genome	MISSING_ALLELE	locus, high or low	92	20	72	0.217
+HG002_truth_genome	MISSING_ALLELE	locus or twin, high or low	162	38	124	0.235
+HG002_truth_genome	the whole issue list	every role, high or low	434	38	396	0.088
+HG01943_release	MISSING_ALLELE	locus, high	558	271	287	0.486
+HG01943_release	MISSING_ALLELE	locus, low	198	97	101	0.49
+HG01943_release	MISSING_ALLELE	twin, high	527	264	263	0.501
+HG01943_release	MISSING_ALLELE	twin, low	189	94	95	0.497
+HG01943_release	MISSING_ALLELE	locus or twin, high	1085	535	550	0.493
+HG01943_release	MISSING_ALLELE	locus or twin, low	387	191	196	0.494
+HG01943_release	MISSING_ALLELE	locus, high or low	756	368	388	0.487
+HG01943_release	MISSING_ALLELE	locus or twin, high or low	1472	726	746	0.493
+HG01943_release	the whole issue list	every role, high or low	2737	726	2011	0.265
+NA19240_release	MISSING_ALLELE	locus, high	623	436	187	0.7
+NA19240_release	MISSING_ALLELE	locus, low	263	139	124	0.529
+NA19240_release	MISSING_ALLELE	twin, high	635	448	187	0.706
+NA19240_release	MISSING_ALLELE	twin, low	248	144	104	0.581
+NA19240_release	MISSING_ALLELE	locus or twin, high	1258	884	374	0.703
+NA19240_release	MISSING_ALLELE	locus or twin, low	511	283	228	0.554
+NA19240_release	MISSING_ALLELE	locus, high or low	886	575	311	0.649
+NA19240_release	MISSING_ALLELE	locus or twin, high or low	1769	1167	602	0.66
+NA19240_release	the whole issue list	every role, high or low	2438	1167	1271	0.479

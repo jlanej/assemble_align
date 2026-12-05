@@ -1,0 +1,13 @@
+run	strength	placements_are	placements	truth_genome_holds_the_allele	share
+HG002_hprc_year2	strong	in a parent's reads	925	906	0.979
+HG002_hprc_year2	strong	in neither parent's reads	71	51	0.718
+HG002_hprc_year2	strong	in neither parent's reads, labelled	60	40	0.667
+HG002_hprc_year2	strong	in neither parent's reads, not labelled: read count at one copy or more	11	11	1.0
+HG002_hprc_year2	strong	in neither parent's reads, not labelled: a k-mer in a parent's reads	0	0	
+HG002_hprc_year2	strong	in neither parent's reads, not labelled: inside a missing haplotype	0	0	
+HG002_hprc_year2	weak	in a parent's reads	256	166	0.648
+HG002_hprc_year2	weak	in neither parent's reads	17	9	0.529
+HG002_hprc_year2	weak	in neither parent's reads, labelled	12	6	0.5
+HG002_hprc_year2	weak	in neither parent's reads, not labelled: read count at one copy or more	3	3	1.0
+HG002_hprc_year2	weak	in neither parent's reads, not labelled: a k-mer in a parent's reads	2	0	0.0
+HG002_hprc_year2	weak	in neither parent's reads, not labelled: inside a missing haplotype	0	0	

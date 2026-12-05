@@ -245,3 +245,198 @@ def test_long_reads_turn_unsupported_runs_into_false_joins(case, tmp_path):
     assert s1(iss) == s1(before)
     confirmed = iss[(iss["channel"] == "S1+S4") & (iss["class"] != "FALSE_JOIN")]
     assert sorted(confirmed["class"]) == ["EXPANSION", "UNSUPPORTED"] and (confirmed["confidence"] == "high").all()
+
+
+# ---------------------------------------------------------------------------------------------
+# The label part_of_cells, end to end.
+# ---------------------------------------------------------------------------------------------
+
+def changed(seq: str, positions, bases: dict) -> str:
+    b = bytearray(seq.encode())
+    for p in positions:
+        b[p] = ord(bases[p])
+    return b.decode()
+
+
+@pytest.fixture(scope="module")
+def cells(tmp_path_factory):
+    """A correct diploid assembly of a child whose DNA differs from it at 35 single bases, 12 kb
+    apart so that no three make a missing haplotype:
+
+    ============  ===========================================================================
+    cells         20 bases changed in 70% of the child's cells, on one haplotype (15 on the
+                  maternal, 5 on the paternal one); in neither parent
+    inherited     10 maternal alleles of the child that the release lacks; the mother has them
+    all_cells     5 bases changed in every cell and on both haplotypes; in neither parent
+    ============  ===========================================================================
+
+    The first kind is what the label is for. The second is in a parent's reads. The third is in
+    neither parent's reads and is read at two copies, so its read count is not below one copy.
+    """
+    d = tmp_path_factory.mktemp("cells")
+    rng = np.random.default_rng(5)
+    L, depth, share = 450_000, 24.0, 0.7
+    base = sim.random_sequence(L, rng)
+    A0, _ = sim.mutate(base, 0.0005, rng)  # the release's maternal haplotype
+    B0, _ = sim.mutate(base, 0.0005, rng)  # the release's paternal haplotype
+    A2, _ = sim.mutate(base, 0.001, rng)  # the mother's other haplotype
+    B2, _ = sim.mutate(base, 0.001, rng)  # the father's other haplotype
+    sites = np.arange(20_000, L - 20_000, 12_000).tolist()
+    kinds = (["cells_mat"] * 3 + ["cells_pat"] + ["inherited"] * 2 + ["all_cells"]) * 5
+    assert len(sites) == len(kinds) == 35
+    plan = dict(zip(sites, kinds))
+    # the new base at each site is in neither haplotype of the release there
+    new = {p: [x for x in "ACGT" if x not in (A0[p], B0[p])][int(rng.integers(2))] for p in sites}
+    of = lambda *names: [p for p in sites if plan[p] in names]  # noqa: E731
+    A = changed(A0, of("inherited"), new)  # the child's maternal haplotype as the mother passed it on
+    A_child, B_child = changed(A, of("all_cells"), new), changed(B0, of("all_cells"), new)
+    A_cells, B_cells = changed(A_child, of("cells_mat"), new), changed(B_child, of("cells_pat"), new)
+    sim.write_fasta(d / "asm.mat.fa", {"mat": A0})
+    sim.write_fasta(d / "asm.pat.fa", {"pat": B0})
+    child = sim.simulate_reads({"A": A_child, "B": B_child}, depth=depth * (1 - share), rng=rng, err=0.002)
+    child += sim.simulate_reads({"A": A_cells, "B": B_cells}, depth=depth * share, rng=rng, err=0.002)
+    sim.write_fastq(d / "child.fq.gz", child)
+    sim.write_fastq(d / "mother.fq.gz", sim.simulate_reads({"A": A, "A2": A2}, depth=depth, rng=rng, err=0.002))
+    sim.write_fastq(d / "father.fq.gz", sim.simulate_reads({"B": B0, "B2": B2}, depth=depth, rng=rng, err=0.002))
+    cfg = Config(
+        out=str(d / "out"), asm=[("mat", str(d / "asm.mat.fa")), ("pat", str(d / "asm.pat.fa"))],
+        reads=ReadSource([str(d / "child.fq.gz")]),
+        parents={"mat": ReadSource([str(d / "mother.fq.gz")]), "pat": ReadSource([str(d / "father.fq.gz")])},
+        genome_size="4m", threads=4, cards=0,
+    )
+    summary = run(cfg)
+    issues = pd.read_csv(d / "out" / "issues.tsv", sep="\t", keep_default_na=False)
+    return {"dir": d, "cfg": cfg, "summary": summary, "issues": issues, "plan": plan, "share": share,
+            "genomes": {"unchanged": {"A": A_child, "B": B_child}, "changed": {"A": A_cells, "B": B_cells}}}
+
+
+def at_sites(issues: pd.DataFrame, plan: dict, *kinds) -> pd.DataFrame:
+    """The missing alleles within 40 bases of a planted site of these kinds, with the site and
+    the numbers of their evidence. The release has the length of the genome, so a site is at the
+    same position on both of its haplotypes."""
+    a = issues[issues["class"] == "MISSING_ALLELE"].copy()
+    sites = np.array(sorted(p for p, k in plan.items() if k in kinds))
+    nearest = sites[np.abs(a["start"].values[:, None] - sites[None, :]).argmin(axis=1)]
+    a["site"] = nearest
+    a = a[(a["start"] - a["site"]).abs() <= 40]
+    for key in ("median_count", "in_parent1", "in_parent2"):
+        a[key] = a["evidence"].str.extract(rf"{key}=([0-9.]+)")[0].astype(float)
+    return a
+
+
+def test_alleles_in_part_of_the_cells_are_labelled_and_stay_issues(cells):
+    iss, plan, s = cells["issues"], cells["plan"], cells["summary"]
+    one_copy = s["depth_per_copy"]
+    assert 17 < one_copy < 21  # 24x per haplotype, 150-bp reads, k = 31
+    assert s["copyproof"] == "0.1.1" and list(iss.columns)[-1] == "label"
+    assert set(iss["label"]) == {"", "part_of_cells"}
+    lab = iss[iss["label"] == "part_of_cells"]
+    assert set(lab["class"]) == {"MISSING_ALLELE"}
+    # every allele is at a planted site, and the three kinds come out as planted
+    alleles = at_sites(iss, plan, "cells_mat", "cells_pat", "inherited", "all_cells")
+    assert len(alleles) == int((iss["class"] == "MISSING_ALLELE").sum())
+    part = at_sites(iss, plan, "cells_mat", "cells_pat")
+    assert part["site"].nunique() >= 14  # of 20: an allele in 70% of the cells is read at about 0.7 copies, and needs half a copy
+    assert ((part["in_parent1"] == 0) & (part["in_parent2"] == 0)).all()
+    # the rule, read from the outputs alone: labelled when the read count is below the depth of one copy
+    assert ((part["label"] == "part_of_cells") == (part["median_count"] < one_copy)).all()
+    assert part.loc[part["label"] == "part_of_cells", "site"].nunique() >= 12
+    assert set(lab["id"]) <= set(part["id"])  # nothing else is labelled
+    assert lab["summary"].str.endswith("labelled part_of_cells on the parents' reads and the read count alone").all()
+    assert lab["evidence"].str.endswith(f";depth_per_copy={one_copy}").all()
+
+    inherited = at_sites(iss, plan, "inherited")
+    assert inherited["site"].nunique() >= 8 and (inherited["label"] == "").all()
+    assert ((inherited["in_parent1"] == 1) & (inherited["in_parent2"] == 0)).all()  # in the mother's reads
+    assert not inherited["summary"].str.contains("parent").any() and not inherited["evidence"].str.contains("depth_per_copy").any()
+
+    everywhere = at_sites(iss, plan, "all_cells")
+    assert everywhere["site"].nunique() >= 4 and (everywhere["label"] == "").all()
+    assert ((everywhere["in_parent1"] == 0) & (everywhere["in_parent2"] == 0)).all()
+    assert (everywhere["median_count"] > 1.4 * one_copy).all()  # two copies
+    assert everywhere["summary"].str.endswith(f"is not below the depth of one copy, {one_copy}: not labelled as such a change").all()
+    assert (iss["summary"].str.contains("part_of_cells") == (iss["label"] == "part_of_cells")).all()  # the name finds the labelled only
+
+    # labelled issues are counted with the others, and beside them
+    assert sum(r["n"] for r in s["issues_by_class"]) == s["issues"] == len(iss)
+    p = s["part_of_cells"]
+    in_neither = len(part) + len(everywhere)
+    assert p["applied"] is True and p["missing_alleles"] == len(alleles) and p["in_neither_parents_reads"] == in_neither
+    assert p["labelled"] == p["of_them_below_one_copy"] == len(lab)
+    assert p["of_them_at_one_copy_or_more"] == in_neither - len(lab) >= len(everywhere)
+    assert sum(r["n"] for r in p["labelled_by_class"]) == len(lab) and {r["class"] for r in p["labelled_by_class"]} == {"MISSING_ALLELE"}
+    # issues.bed is unchanged: one line per issue, labelled or not, under its class
+    bed = (cells["dir"] / "out" / "issues.bed").read_text().splitlines()[1:]
+    assert len(bed) == len(iss) and sum(line.split("\t")[3] == "MISSING_ALLELE" for line in bed) == len(alleles)
+
+
+def test_without_the_parents_nothing_is_labelled_and_the_alleles_are_called_alike(cells, tmp_path):
+    """The same child and release without the parents' reads. The rule cannot apply: no issue is
+    labelled, no sentence is added, and the missing alleles are the same calls."""
+    import dataclasses
+    import json
+
+    out = tmp_path / "out"
+    summary = run(dataclasses.replace(cells["cfg"], out=str(out), parents={}, reads_db=str(cells["dir"] / "out" / "reads.sample.cpkdb")))
+    alone = pd.read_csv(out / "issues.tsv", sep="\t", keep_default_na=False)
+    assert list(alone.columns)[-1] == "label" and set(alone["label"]) == {""}
+    assert summary["part_of_cells"] == {"applied": False, "why": "the rule needs both parents' reads"}
+    assert json.loads((out / "summary.json").read_text())["part_of_cells"]["applied"] is False
+    assert not alone["summary"].str.contains("parent|part_of_cells").any() and not alone["evidence"].str.contains("depth_per_copy").any()
+    call = ["contig", "start", "end", "class", "confidence", "score", "channel"]
+    a = alone[alone["class"] == "MISSING_ALLELE"][call].reset_index(drop=True)
+    b = cells["issues"][cells["issues"]["class"] == "MISSING_ALLELE"][call].reset_index(drop=True)
+    pd.testing.assert_frame_equal(a, b)
+
+
+def test_a_card_of_a_labelled_allele_holds_its_label(cells, tmp_path):
+    """`copyproof cards` reads issues.tsv back, where the label of most issues is an empty field."""
+    import json
+
+    from copyproof.cli import main
+
+    iss = cells["issues"]
+    labelled = iss[iss["label"] == "part_of_cells"].iloc[0]["id"]
+    other = iss[iss["label"] == ""].iloc[0]["id"]
+    assert main(["cards", "--run", str(cells["dir"] / "out"), "--id", labelled, other, "--out", str(tmp_path)]) == 0
+
+    def strict(path):
+        def no_constant(name):
+            raise ValueError(f"{name} in a card")
+        return json.loads(path.read_text(), parse_constant=no_constant)
+
+    assert strict(tmp_path / f"{labelled}.json")["issue"]["label"] == "part_of_cells"
+    assert strict(tmp_path / f"{other}.json")["issue"]["label"] == ""
+    assert (tmp_path / f"{labelled}.png").stat().st_size > 0
+
+
+def test_long_reads_leave_the_label_as_it_is(cells, tmp_path):
+    """The label rests on the parents' reads and the read count. With long reads given, of which
+    70% hold the changed bases as the child's cells do, every issue of the missing-k-mer channel
+    is the same row as without them: label, call, summary and evidence."""
+    import dataclasses
+    import shutil
+    import subprocess
+
+    if not (shutil.which("minimap2") and shutil.which("samtools")):
+        pytest.skip("needs minimap2 and samtools")
+    rng = np.random.default_rng(41)
+    reads = sim.simulate_reads(cells["genomes"]["unchanged"], depth=20 * (1 - cells["share"]), rng=rng, read_len=10_000, err=0.002)
+    reads += sim.simulate_reads(cells["genomes"]["changed"], depth=20 * cells["share"], rng=rng, read_len=10_000, err=0.002)
+    (tmp_path / "long.fa").write_text("".join(f">r{i}\n{r}\n" for i, r in enumerate(reads)))
+    asm = tmp_path / "asm.fa"
+    asm.write_text((cells["dir"] / "asm.mat.fa").read_text() + (cells["dir"] / "asm.pat.fa").read_text())
+    sam = subprocess.run(["minimap2", "-a", "-x", "map-hifi", "-t", "2", str(asm), str(tmp_path / "long.fa")],
+                         capture_output=True, check=True).stdout
+    subprocess.run(["samtools", "sort", "-o", str(tmp_path / "long.bam"), "-"], input=sam, check=True, capture_output=True)
+    subprocess.run(["samtools", "index", str(tmp_path / "long.bam")], check=True)
+    out = tmp_path / "out"
+    shutil.copytree(cells["dir"] / "out", out)
+    summary = run(dataclasses.replace(cells["cfg"], out=str(out), long_read_bam=str(tmp_path / "long.bam")))
+    assert summary["joins"]  # the long reads were read
+    with_long = pd.read_csv(out / "issues.tsv", sep="\t", keep_default_na=False)
+    row = ["contig", "start", "end", "class", "role", "confidence", "score", "channel", "summary", "evidence", "label"]
+    s2 = lambda t: t[t["channel"] == "S2"][row].reset_index(drop=True)  # noqa: E731
+    pd.testing.assert_frame_equal(s2(with_long), s2(cells["issues"]))
+    assert (with_long["label"] == "part_of_cells").sum() == (cells["issues"]["label"] == "part_of_cells").sum() > 0
+    assert summary["part_of_cells"] == cells["summary"]["part_of_cells"]

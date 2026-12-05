@@ -1,0 +1,5 @@
+run	planted_run	edits	strength	placements_made_by_the_edits	events	in_a_parents_reads	in_neither_parents_reads	no_kmer_in_either_parent	read_count_below_one_copy	labelled	labelled_in_the_unedited_run	labelled_in_the_planted_run
+HG002_truth_genome	HG002_truth_genome_planted	111	strong	2019	1422	2019	0	0	967	0	32	32
+HG002_truth_genome	HG002_truth_genome_planted	111	weak	225	154	225	0	0	133	0	6	6
+NA19240_release	NA19240_release_planted	115	strong	2658	1846	2658	0	0	1242	0	884	884
+NA19240_release	NA19240_release_planted	115	weak	322	215	322	0	0	175	0	283	282

@@ -1,0 +1,25 @@
+run	strength	placements_are	placements	events	read_count_below_one_copy	no_kmer_in_either_parent	a_kmer_in_a_parent	no_kmer_in_either_parent_and_below_one_copy	no_kmer_in_either_parent_and_at_one_copy_or_more	issues_of_their_own	inside_a_missing_haplotype	labelled	share_labelled	both_terms_hold_inside_a_missing_haplotype	events_with_a_labelled_placement
+HG002_hprc_year2	strong	in a parent's reads	925	469	470	0	925	0	0	663	262	0	0.0	0	0
+HG002_hprc_year2	strong	in neither parent's reads	71	38	60	71	0	60	11	71	0	60	0.845	0	32
+HG002_hprc_year2	weak	in a parent's reads	256	136	157	0	256	0	0	214	42	0	0.0	0	0
+HG002_hprc_year2	weak	in neither parent's reads	17	10	14	15	2	12	3	17	0	12	0.706	0	6
+HG002_truth_genome	strong	in a parent's reads	40	26	39	0	40	0	0	28	12	0	0.0	0	0
+HG002_truth_genome	strong	in neither parent's reads	34	18	32	34	0	32	2	34	0	32	0.941	0	17
+HG002_truth_genome	weak	in a parent's reads	121	69	95	0	121	0	0	92	29	0	0.0	0	0
+HG002_truth_genome	weak	in neither parent's reads	8	4	8	6	2	6	0	8	0	6	0.75	0	3
+HG01943_release	strong	in a parent's reads	1156	731	570	0	1156	0	0	546	610	0	0.0	0	0
+HG01943_release	strong	in neither parent's reads	545	276	541	545	0	541	4	539	6	535	0.982	6	271
+HG01943_release	weak	in a parent's reads	298	168	198	0	298	0	0	191	107	0	0.0	0	0
+HG01943_release	weak	in neither parent's reads	197	100	195	194	3	192	2	196	1	191	0.97	1	97
+NA19240_release	strong	in a parent's reads	851	467	414	0	851	0	0	352	499	0	0.0	0	0
+NA19240_release	strong	in neither parent's reads	922	460	910	911	11	899	12	906	16	884	0.959	15	441
+NA19240_release	weak	in a parent's reads	339	191	249	0	339	0	0	219	120	0	0.0	0	0
+NA19240_release	weak	in neither parent's reads	298	150	291	295	3	289	6	292	6	283	0.95	6	142
+HG002_truth_genome_planted	strong	in a parent's reads	2059	1448	1006	0	2059	0	0	78	1981	0	0.0	0	0
+HG002_truth_genome_planted	strong	in neither parent's reads	34	18	32	34	0	32	2	34	0	32	0.941	0	17
+HG002_truth_genome_planted	weak	in a parent's reads	346	223	228	0	346	0	0	98	248	0	0.0	0	0
+HG002_truth_genome_planted	weak	in neither parent's reads	8	4	8	6	2	6	0	8	0	6	0.75	0	3
+NA19240_release_planted	strong	in a parent's reads	3509	2312	1656	0	3509	0	0	383	3126	0	0.0	0	0
+NA19240_release_planted	strong	in neither parent's reads	922	460	910	911	11	899	12	906	16	884	0.959	15	441
+NA19240_release_planted	weak	in a parent's reads	661	406	424	0	661	0	0	225	436	0	0.0	0	0
+NA19240_release_planted	weak	in neither parent's reads	298	150	291	295	3	289	6	291	7	282	0.946	7	142

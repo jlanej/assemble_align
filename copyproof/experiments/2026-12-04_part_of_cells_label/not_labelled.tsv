@@ -1,0 +1,62 @@
+run	cluster	sequence	start	event	reads	tracked_kmers	read_count	read_count_over_depth_per_copy	share_of_kmers_in_the_mother	share_of_kmers_in_the_father	an_issue_of_its_own	not_labelled_because	another_placement_of_the_event_is_labelled	long_reads_of_the_event	truth_genome_holds_it
+HG002_hprc_year2	571	h1tg000003l	238453451	571	22	10	17.5	1.31	0.0	0.0	yes	read count at one copy or more	no		yes
+HG002_hprc_year2	283	h1tg000005l	111892562	283	21	9	15.0	1.12	0.0	0.0	yes	read count at one copy or more	no		yes
+HG002_hprc_year2	928	h1tg000010l	26605284	928	18	9	17.0	1.27	0.0	0.0	yes	read count at one copy or more	no		yes
+HG002_hprc_year2	8	h1tg000014l	38817372	8	20	7	18.0	1.34	0.0	0.0	yes	read count at one copy or more	no		yes
+HG002_hprc_year2	1374	h1tg000020l	104678220	1374	19	7	17.0	1.27	0.0	0.0	yes	read count at one copy or more	no		yes
+HG002_hprc_year2	2193	h2tg000003l	74745897	2193	21	9	17.0	1.27	0.0	0.0	yes	read count at one copy or more	no		yes
+HG002_hprc_year2	664	h2tg000004l	230348443	571	22	10	17.5	1.31	0.0	0.0	yes	read count at one copy or more	no		yes
+HG002_hprc_year2	69	h2tg000014l	121450774	8	20	7	18.0	1.34	0.0	0.0	yes	read count at one copy or more	no		yes
+HG002_hprc_year2	379	h2tg000016l	112132791	283	21	9	15.0	1.12	0.0	0.0	yes	read count at one copy or more	no		yes
+HG002_hprc_year2	1377	h2tg000021l	6769210	1374	19	7	17.0	1.27	0.0	0.0	yes	read count at one copy or more	no		yes
+HG002_hprc_year2	1904	h2tg000023l	32543868	928	8	9	17.0	1.27	0.0	0.0	yes	read count at one copy or more	no		yes
+HG002_truth_genome	1193	chr20_MATERNAL	44216523	1193	16	6	15.5	1.16	0.0	0.0	yes	read count at one copy or more	no		
+HG002_truth_genome	1301	chr20_PATERNAL	45068401	1193	16	6	15.5	1.16	0.0	0.0	yes	read count at one copy or more	no		
+HG01943_release	226	HG01943#1#CM089354.1	111879043	226	15	6	15.0	1.05	0.0	0.0	yes	read count at one copy or more	no	about half do	
+HG01943_release	3145	HG01943#1#JBHIIK010000069.1	96740702	2662	13	9	12.0	0.84	0.0	0.0	no	inside a missing haplotype	no	about half do	
+HG01943_release	3146	HG01943#1#JBHIIK010000069.1	96747445	2663	17	11	12.0	0.84	0.0	0.0	no	inside a missing haplotype	no	about half do	
+HG01943_release	3147	HG01943#1#JBHIIK010000069.1	96748940	2664	9	5	8.0	0.56	0.0	0.0	no	inside a missing haplotype	no	about half do	
+HG01943_release	3263	HG01943#1#JBHIIK010000075.1	17789300	2569	16	7	15.0	1.05	0.0	0.0	yes	read count at one copy or more	no	about half do	
+HG01943_release	709	HG01943#2#CM089362.1	111316462	226	15	6	15.0	1.05	0.0	0.0	yes	read count at one copy or more	no	about half do	
+HG01943_release	2569	HG01943#2#JBHIIL010000068.1	17789153	2569	16	7	15.0	1.05	0.0	0.0	yes	read count at one copy or more	no	about half do	
+HG01943_release	2662	HG01943#2#JBHIIL010000072.1	191960106	2662	13	9	12.0	0.84	0.0	0.0	no	inside a missing haplotype	no	about half do	
+HG01943_release	2663	HG01943#2#JBHIIL010000072.1	191966852	2663	17	11	12.0	0.84	0.0	0.0	no	inside a missing haplotype	no	about half do	
+HG01943_release	2664	HG01943#2#JBHIIL010000072.1	191968347	2664	9	5	8.0	0.56	0.0	0.0	no	inside a missing haplotype	no	about half do	
+NA19240_release	1745	NA19240#1#CM099576.1	105062254	1453	9	10	8.0	0.59	0.1	0.0	yes	a k-mer in a parent's reads	no	about half do	
+NA19240_release	1781	NA19240#1#CM099576.1	241535258	1490	8	6	8.0	0.59	0.0	0.167	yes	a k-mer in a parent's reads	no	too few reads to say	
+NA19240_release	2425	NA19240#1#CM099578.1	99518926	1243	13	12	12.0	0.88	0.0	0.0	no	inside a missing haplotype	no	about half do	
+NA19240_release	478	NA19240#1#CM099580.1	72602056	478	15	8	14.0	1.03	0.0	0.0	yes	read count at one copy or more	no	about half do	
+NA19240_release	714	NA19240#1#CM099581.1	62118197	714	16	7	14.0	1.03	0.0	0.0	yes	read count at one copy or more	no	about half do	
+NA19240_release	725	NA19240#1#CM099581.1	76545776	725	8	9	8.0	0.59	0.111	0.0	yes	a k-mer in a parent's reads	no	about half do	
+NA19240_release	986	NA19240#1#CM099582.1	36126999	986	19	7	19.0	1.39	0.0	0.0	yes	read count at one copy or more	no	about half do	
+NA19240_release	350	NA19240#1#CM099583.1	123751320	350	8	9	8.0	0.59	0.0	0.0	no	inside a missing haplotype	no	about half do	
+NA19240_release	352	NA19240#1#CM099583.1	123754214	352	12	9	10.0	0.73	0.0	0.0	no	inside a missing haplotype	no	about half do	
+NA19240_release	811	NA19240#1#CM099587.1	15675703	770	6	7	8.0	0.59	0.286	0.286	yes	a k-mer in a parent's reads	no	no long read holds the allele	
+NA19240_release	812	NA19240#1#CM099587.1	15771919	771	16	9	14.0	1.03	0.0	0.0	yes	read count at one copy or more	no	a minority do	
+NA19240_release	2509	NA19240#1#JAHEOM020000001.1	87716695	2509	8	6	8.0	0.59	0.0	0.0	no	inside a missing haplotype	no	about half do	
+NA19240_release	2512	NA19240#1#JAHEOM020000001.1	87726320	2512	6	26	8.0	0.59	0.0	0.0	no	inside a missing haplotype	no	about half do	
+NA19240_release	2514	NA19240#1#JAHEOM020000001.1	87733733	2514	7	6	7.0	0.51	0.0	0.0	no	inside a missing haplotype	no	about half do	
+NA19240_release	2515	NA19240#1#JAHEOM020000001.1	87733938	2515	9	5	8.0	0.59	0.0	0.0	no	inside a missing haplotype	no	about half do	
+NA19240_release	2775	NA19240#1#JAHEOM020000002.1	68716430	1118	11	12	9.0	0.66	0.083	0.083	yes	a k-mer in a parent's reads	no	about half do	
+NA19240_release	1933	NA19240#1#JAHEOM020000016.1	13710935	1882	18	7	16.0	1.17	0.0	0.0	yes	read count at one copy or more	no	about half do	
+NA19240_release	3001	NA19240#1#JAHEOM020000043.1	187010327	3001	15	6	14.0	1.03	0.0	0.0	yes	read count at one copy or more	no	about half do	
+NA19240_release	3740	NA19240#1#JAHEOM020000050.1	419916	662	21	18	10.0	0.73	0.0	0.0	no	inside a missing haplotype	yes	about half do	
+NA19240_release	3748	NA19240#1#JAHEOM020000050.1	600505	3748	9	12	8.0	0.59	0.333	0.333	no	a k-mer in a parent's reads	no	about half do	
+NA19240_release	1453	NA19240#2#CM099613.1	105355371	1453	9	10	8.0	0.59	0.1	0.0	yes	a k-mer in a parent's reads	no	about half do	
+NA19240_release	1490	NA19240#2#CM099613.1	228093711	1490	8	6	8.0	0.59	0.0	0.167	yes	a k-mer in a parent's reads	no	too few reads to say	
+NA19240_release	1243	NA19240#2#CM099615.1	101832674	1243	13	12	12.0	0.88	0.0	0.0	no	inside a missing haplotype	no	about half do	
+NA19240_release	1118	NA19240#2#CM099616.1	71479957	1118	11	12	9.0	0.66	0.083	0.083	yes	a k-mer in a parent's reads	no	about half do	
+NA19240_release	3373	NA19240#2#CM099618.1	69409765	478	15	8	14.0	1.03	0.0	0.0	yes	read count at one copy or more	no	about half do	
+NA19240_release	1815	NA19240#2#CM099619.1	63444106	714	16	7	14.0	1.03	0.0	0.0	yes	read count at one copy or more	no	about half do	
+NA19240_release	1826	NA19240#2#CM099619.1	77864660	725	8	9	8.0	0.59	0.111	0.0	yes	a k-mer in a parent's reads	no	about half do	
+NA19240_release	1046	NA19240#2#CM099620.1	36192108	986	19	7	19.0	1.39	0.0	0.0	yes	read count at one copy or more	no	about half do	
+NA19240_release	899	NA19240#2#CM099621.1	122255656	350	8	9	8.0	0.59	0.0	0.0	no	inside a missing haplotype	no	about half do	
+NA19240_release	901	NA19240#2#CM099621.1	122258548	352	12	9	10.0	0.73	0.0	0.0	no	inside a missing haplotype	no	about half do	
+NA19240_release	770	NA19240#2#CM099625.1	15989861	770	6	7	8.0	0.59	0.286	0.286	yes	a k-mer in a parent's reads	no	no long read holds the allele	
+NA19240_release	771	NA19240#2#CM099625.1	16086065	771	16	9	14.0	1.03	0.0	0.0	yes	read count at one copy or more	no	a minority do	
+NA19240_release	2561	NA19240#2#JAHEOL020000027.1	90942569	2509	8	6	8.0	0.59	0.0	0.0	no	inside a missing haplotype	no	about half do	
+NA19240_release	2564	NA19240#2#JAHEOL020000027.1	90952167	2512	6	26	8.0	0.59	0.0	0.0	no	inside a missing haplotype	no	about half do	
+NA19240_release	2566	NA19240#2#JAHEOL020000027.1	90959581	2514	7	6	7.0	0.51	0.0	0.0	no	inside a missing haplotype	no	about half do	
+NA19240_release	2567	NA19240#2#JAHEOL020000027.1	90959786	2515	9	5	8.0	0.59	0.0	0.0	no	inside a missing haplotype	no	about half do	
+NA19240_release	3133	NA19240#2#JAHEOL020000031.1	186476732	3001	15	6	14.0	1.03	0.0	0.0	yes	read count at one copy or more	no	about half do	
+NA19240_release	1882	NA19240#2#JAHEOL020000037.1	15825874	1882	18	7	16.0	1.17	0.0	0.0	yes	read count at one copy or more	no	about half do	

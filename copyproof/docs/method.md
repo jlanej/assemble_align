@@ -202,7 +202,8 @@ co-linear anchors are chained, and each read is classified by its flanks:
   the truth genome), a de novo junction is among them, and weak clusters of that kind are kept.
   Alleles of that kind are not few (276 strong events in HG01943, 460 in NA19240, 18 on the
   truth genome; `experiments/2026-11-14_missing_alleles_by_parent`). They are called like any
-  other allele, and their summary carries one more sentence (below);
+  other allele. Their summary carries one more sentence, and those read below one copy carry a
+  label (below);
 - no flank: unplaced.
 
 **Alleles in neither parent's reads.** A `MISSING_ALLELE` none of whose tracked k-mers is in
@@ -215,8 +216,36 @@ beside the release's sequence at 716 of 736 events, as a change in part of the c
 events nearly all long reads hold the allele, which is what an error of the assembly gives; at 3
 no long read holds it, and 15 have too few reads
 (`experiments/2026-11-14_missing_alleles_long_reads`). The test is the one used for one-sided
-sequence above, both parents at 0. No rule gives these alleles a class of their own, and without
-the parents' reads the sentence is never added.
+sequence above, both parents at 0. Without the parents' reads the sentence is never added.
+
+**The label `part_of_cells`** (from 0.1.1). Such an allele is labelled when its read count, the
+median count of its tracked k-mers in the sample's reads, is also below the depth of one copy.
+The label is a column of the issue list and not a class. The issue stays a `MISSING_ALLELE` with
+its role, its confidence and its score, and it stays in every count. Two terms make the label.
+
+- *No k-mer of the allele in either parent's reads.* This term separates. An allele that the
+  child inherited and the release lacks is in a parent's reads: errors planted in two genomes
+  made 4,677 strong placements, all of them are, and none is labelled.
+- *A read count below the depth of one copy.* An allele in part of the cells is read at less than
+  one copy. One that neither parent has and that is read at one copy or more may be in every
+  cell, and then the release should hold it. The term takes out those and shows nothing else:
+  about half of all one-copy alleles are read below one copy too (1,242 of 2,658 placements made
+  by planted errors on NA19240). In the finished runs it takes out few, and what they are differs
+  by sample ([thresholds.md](thresholds.md)).
+
+Long reads are not part of the rule. Where the long reads a release was built from were read
+afterwards, at the labelled events of two HPRC releases, they hold the allele beside the release's
+sequence at 694 of 712. At 2 nearly all of them hold it, at 2 none does, and 14 have too few
+reads (`experiments/2026-12-04_part_of_cells_label`). The label therefore says what an allele most
+likely is. A release's own long reads show what it is, and a scan should check its labelled calls
+against them. These counts come from the three people the rule was made on; it has not been
+tested on another.
+
+The rule cannot label an allele of a sample without both parents' reads. Nor can it label a
+change in fewer cells than the channel places (a k-mer needs half the depth of one copy), a
+change that the release took in (the reads then hold the unchanged allele, which is in a parent's
+reads), or alleles that lie three or more within 10 kb and are reported together (next
+paragraph).
 
 Placements at one locus form a cluster (clustering by shared k-mers chains unrelated loci
 together through repeats). A locus is kept only if reads of both strands support it. Three or
