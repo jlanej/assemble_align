@@ -6,9 +6,10 @@ doubled or unsupported, sequence on the wrong haplotype, and read sequence the a
 **Status: working prototype (0.1.0).** The tool runs end to end on a laptop and has been tested on
 synthetic genomes, on the T2T-HG002 Q100 truth genome with and without planted errors, on other
 HG002 assemblies scored against that truth, on the HPRC release-2 assembly of HG01943 and, with
-every threshold fixed beforehand, on that of NA19240. What was measured, and what was not, is in
-[NOTEBOOK.md](NOTEBOOK.md) and under [experiments/](experiments/). What is left to do is listed
-under [What is open](#what-is-open).
+every threshold fixed beforehand, on that of NA19240. 0.1.0 is frozen at the thresholds that
+last test ran with ([docs/thresholds.md](docs/thresholds.md)). What was measured, and what was
+not, is in [NOTEBOOK.md](NOTEBOOK.md) and under [experiments/](experiments/). What is left to do
+is listed under [What is open](#what-is-open).
 
 | File | What it is |
 |---|---|
@@ -180,6 +181,12 @@ cd copyproof && python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 cd copyproof && .venv/bin/python -m pytest
 ```
 
+Three of the tests align simulated long reads and are skipped when `minimap2` or `samtools` is
+not installed. On GitHub the same steps run for every pull request and every push to `main` that
+changes `copyproof/` (`.github/workflows/copyproof.yml` at the repository root): the engine is
+built and tested with `cargo`, then the Python tests run with both tools installed, so that none
+is skipped.
+
 ## Run
 
 A release is every FASTA shipped for the sample: both haplotypes and any unplaced, EBV or
@@ -277,8 +284,9 @@ minutes (NOTEBOOK entry o).
 
 ## What is open
 
-Work stopped here on 2026-11-16 for a review. Nothing on this list has been started, and each
-item names the record that says more.
+Work stopped on 2026-11-16 for a review ([UPDATE_2026-11-16.md](UPDATE_2026-11-16.md)). Its first
+step was taken on 2026-12-04: 0.1.0 is frozen, and what that settled is listed last. Nothing else
+on this list has been started, and each item names the record that says more.
 
 **To correct**
 
@@ -296,20 +304,13 @@ item names the record that says more.
 
 **To decide**
 
-- The two threshold values that are not the best on the data they were chosen on
-  (`min_seg_class` 20 against 10, `margin` 3 against 2). On NA19240 the alternatives were no
-  worse. The shipped values are unchanged ([docs/thresholds.md](docs/thresholds.md);
-  [experiments/2026-11-14_na19240_heldout](experiments/2026-11-14_na19240_heldout/README.md),
-  "The two candidate values").
-- Missing alleles in neither parent's reads. They are a third to a half of the strong
-  missing-allele calls on two HPRC releases, the long reads show nearly all of them to be changes
-  that part of the cells carry, and they are reported like any other missing allele. Whether
-  they get a wording or a rule of their own, from the parents' reads, the read count or long
+- A rule for missing alleles in neither parent's reads. They are a third to a half of the strong
+  missing-allele calls on two HPRC releases, and the long reads show nearly all of them to be
+  changes that part of the cells carry. Since the freeze the summary of such an allele says that
+  its k-mers are in neither parent's reads (below); it is still called and counted like any other
+  missing allele. Whether a rule labels them, from the parents' reads, the read count or long
   reads, is open. Every sample so far has been looked at for this question, so a rule needs
-  another person to test it (NOTEBOOK entries t and u).
-- `scripts/eval_assemblies.py` scores the copy-number issues whose channel is exactly `S1`, and
-  so leaves out those that the long-read audit has marked `S1+S4`. The script was frozen for the
-  held-out test; the complete counts are in that record's `after_*` tables.
+  another person to test it (NOTEBOOK entries t and u; step 2 of the update).
 - On NA19240 the long-read audit lowered the confidence of surplus copies that another assembly
   confirms, at 3 of the 5 it looked at. The long reads there are the ones the release was built
   from. The counts are small, and nothing was changed.
@@ -318,7 +319,7 @@ item names the record that says more.
   when it holds a long insertion or deletion there or has a mapping quality under 20; let the
   two unlinked joins of one inversion vouch for each other. Each needs the truth genome's count
   of false flags again. `--long-read-bam` is also not yet written into `run.json` (NOTEBOOK
-  entry q).
+  entry q). None of the three is in 0.1.0; the update leaves them for 0.2.
 
 **Not run**
 
@@ -334,9 +335,31 @@ item names the record that says more.
 - Reads of a third kind at the two loci where long and short reads both fall short of the truth
   genome's count, and a score that also counts k-mers above multiplicity 8 (NOTEBOOK entry r).
 
-**Housekeeping**
+**Settled on 2026-12-04, with the freeze of 0.1.0** (NOTEBOOK entry w)
 
-- The repository has no CI. The tests are run by hand.
+- The two threshold values that are not the best on the data they were chosen on stay as
+  shipped: `min_seg_class` 20, not 10, and `margin` 3, not 2. They are the values the held-out
+  test ran with. On NA19240 the alternatives were no worse, which is no reason to switch. Every
+  value of 0.1.0 is the one in commit `1465496` ([docs/thresholds.md](docs/thresholds.md);
+  [experiments/2026-11-14_na19240_heldout](experiments/2026-11-14_na19240_heldout/README.md),
+  "The two candidate values").
+- A missing allele none of whose k-mers is in either parent's reads says so in its summary, and
+  that this is not by itself an error of the release. The call is unchanged: class, confidence
+  and counts are those of any other missing allele ([docs/outputs.md](docs/outputs.md), "A
+  missing allele in neither parent's reads"). The rule is still to decide (above).
+- `scripts/eval_assemblies.py` stays as it was frozen for the held-out test. It scores the
+  copy-number issues whose channel is exactly `S1`, and so leaves out those that the long-read
+  audit has marked `S1+S4`. For a run with long reads the complete counts are given beside the
+  script's. On NA19240 the script counts 76 high-confidence copy-number issues, 42 confirmed by
+  both other assemblies and 70 by the Verkko assembly (`na19240_long_cn_scores.tsv`). With the
+  38 issues marked `S1+S4` counted as well, these are 79, 44 and 72
+  (`after_long_reads_score1.tsv`; both tables in
+  [experiments/2026-11-14_na19240_heldout](experiments/2026-11-14_na19240_heldout/README.md)).
+  For later runs `scripts/eval_assemblies_all_channels.py` writes the complete counts: it runs
+  the frozen script's own code with the marked issues counted, into tables named
+  `PREFIX.all_channels`. It is tested on a synthetic run and has not been run on NA19240's.
+- A GitHub Actions workflow builds the engine and runs the tests for every pull request and
+  every push to `main` that changes `copyproof/` ([Install](#install)).
 
 ## Conventions
 

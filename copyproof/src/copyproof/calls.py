@@ -226,6 +226,10 @@ def issues_from_missing(clusters: pd.DataFrame, sample: int, run_gap: int = 10_0
     reported once, as a stretch of haplotype the release does not hold. An event whose flanks
     exist on both haplotypes is anchored on both; one placement is the `locus` (the one that
     overlaps an issue in `prefer`, else the first by name) and the other a `twin`.
+
+    A missing allele none of whose k-mers is in either parent's reads says so in its summary, and
+    that this is not by itself an error of the release. Only the sentence differs: such an allele
+    keeps the class, confidence, score and evidence of any other.
     """
     rows = []
     if clusters is None or not len(clusters):
@@ -269,6 +273,15 @@ def issues_from_missing(clusters: pd.DataFrame, sample: int, run_gap: int = 10_0
             what = "reads carry an allele here that no sequence in the release holds"
             if size:
                 what += f" (the reads have {abs(size)} bases {'fewer' if size > 0 else 'more'} between the flanks)"
+            # Wording only. An allele with no k-mer in either parent's reads (the test used for
+            # one-sided sequence below) was not inherited. On two releases such alleles are a
+            # third and a half of the strong ones, and the long reads those releases were built
+            # from hold the allele beside the release's sequence at 716 of 736 events, as a change
+            # in part of the cells gives (experiments/2026-11-14_missing_alleles_long_reads).
+            a1, a2 = float(getattr(r, "frac_in_parent1", np.nan)), float(getattr(r, "frac_in_parent2", np.nan))
+            if a1 == 0.0 and a2 == 0.0:
+                what += ("; these k-mers are in neither parent's reads: not by itself an error of the release, since a "
+                         "change carried by part of the cells looks the same")
         else:
             what = f"reads run from here into about {int(r.tracked_kmers) * sample} k-mers of sequence found nowhere in the release"
         if isinstance(r.other_loci, str) and r.other_loci:

@@ -31,7 +31,7 @@ class, so the file can be given as it is to scorers that read a label in column 
 | `BASE_ERROR` | S1 + S2, S1 + S4 | a run of up to k assembly k-mers without read support inside normally covered sequence, where the short reads carry another allele, or where long reads run through without carrying those k-mers: a wrong base or small error. A deletion or duplication of a few kb can come out under this name, when alignments run through it with the difference as one long insertion or deletion (2 of 36 planted deletion joins, 2 of 39 planted duplication junctions) | fewer than 6 tracked k-mers, or fewer than 3 long reads running through |
 | `MISSING_JUNCTION` | S2 | reads join this position to a distant one; no sequence in the release holds that junction | fewer than 6 reads or 5 tracked k-mers |
 | `MISSING_HAPLOTYPE` | S2 | three or more alleles carried by the reads, less than 10 kb apart, are absent: one haplotype of the stretch is not represented | fewer than 5 alleles |
-| `MISSING_ALLELE` | S2 | reads carry one allele here that no sequence in the release holds | fewer than 6 reads or 5 tracked k-mers |
+| `MISSING_ALLELE` | S2 | reads carry one allele here that no sequence in the release holds. Where the parents' reads are given and hold none of its k-mers, the summary says so, and the issue is not by itself an error of the release (see "A missing allele in neither parent's reads" below) | fewer than 6 reads or 5 tracked k-mers |
 | `MISSING_SEQUENCE` | S2 | reads run from here into sequence found nowhere in the release (reported with at least 6 reads and 5 tracked k-mers, or when its k-mers are in neither parent's reads; weaker ones stay in `missing_clusters.tsv`) | always |
 | `PHASE_SWITCH` | S3 | a stretch carries the other parent's hapmers than the rest of its sequence, where both parents' reads cover it at their usual depth | fewer than 10 hapmer sites |
 | `MISPLACED_PIECE` | S3 | a whole gap-delimited scaffold piece carries the other parent's hapmers | never |
@@ -49,6 +49,50 @@ low-confidence issues, `low_because` (`depth_factor_fits`, then with `support` =
 `other_channel`, `long_and_deep` or `unlinked_join`; or `short`). One event
 shows at every copy of its sequence: a false duplication gives an issue on the extra copy, on the
 copy it repeats, and a `partner` on the other haplotype; `other_copies` ties them together.
+
+Evidence keys of missing-sequence issues (S2): `reads` (reads that agree on the place),
+`tracked_kmers` (tracked read k-mers that the release lacks), `median_count` (their median count
+in the sample's reads; `summary.json` gives the depth of one copy), `in_parent1` and `in_parent2`
+(with both parents' reads: the share of those k-mers found in the reads of the first and of the
+second `--parent`, where a k-mer is found from its second sighting), `mate` (the other end of a
+junction), `also_anchors` (other sequences on which the same reads anchor) and `twin_of` (the
+placement of the same event that has the role `locus`). For a `MISSING_HAPLOTYPE`, `alleles` is
+the number of alleles it joins; `reads` and `tracked_kmers` are sums over them, `median_count`
+their median, and `in_parent1` and `in_parent2` means.
+
+**A missing allele in neither parent's reads.** A `MISSING_ALLELE` none of whose tracked k-mers
+is in either parent's reads (`in_parent1=0.0;in_parent2=0.0`) says so in its summary, and that
+this is not by itself an error of the release. Only the sentence differs. The class, role,
+confidence, score and evidence are those of any other missing allele, and the issue is counted
+with the others in `summary.json`. A card prints the first 147 characters of a summary. Unless
+the allele differs in length by more than 30 bases, which adds a note, that is this sentence up
+to "an error of the release".
+
+An allele that the child inherited and the release lacks is found in a parent's reads: of 4,677
+strong placements made by errors planted in two genomes, all are, with parents read at 108 to
+141 Gb
+([`experiments/2026-11-14_missing_alleles_by_parent`](../experiments/2026-11-14_missing_alleles_by_parent/README.md),
+`planted_control.tsv`, `read_sets.tsv`). An allele in neither parent's reads is therefore not
+inherited sequence that went unread. On the HPRC releases of HG01943 and NA19240, 32% and 52% of
+the strong missing-allele placements are of this kind, at a median of 0.56 and 0.59 of one
+copy's depth (`clusters_by_parent.tsv`). That record counts a placement as in neither parent's
+reads when under half of its k-mers are in each; 545 of 545 and 911 of 922 of them have none in
+either, which is what the sentence asks for. The long reads those two releases were built from
+sort the 736 events
+([`experiments/2026-11-14_missing_alleles_long_reads`](../experiments/2026-11-14_missing_alleles_long_reads/README.md),
+`long_reads_events.tsv`):
+
+| Long reads at the event | Events | Reading |
+|---|---|---|
+| a part of them hold the allele, beside the release's sequence | 716 | as a change in part of the cells gives; by its own reads the release is not in error |
+| nearly all hold the allele | 2 | what an error of the assembly gives |
+| none holds the allele | 3 | the allele is in the short reads only |
+| too few reads to say | 15 | |
+
+The release's own long reads therefore tell the cases apart. Without them, such an issue says
+that the sample's short reads hold an allele that the release does not, and no more. No rule
+gives these alleles a class or a role of their own; that is listed under
+[What is open](../README.md#what-is-open).
 
 ## What could not be assessed
 

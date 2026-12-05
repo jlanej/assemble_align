@@ -201,9 +201,22 @@ co-linear anchors are chained, and each read is classified by its flanks:
   events whose k-mers are solid in the child and in neither parent are few (46 in HG01943, 5 on
   the truth genome), a de novo junction is among them, and weak clusters of that kind are kept.
   Alleles of that kind are not few (276 strong events in HG01943, 460 in NA19240, 18 on the
-  truth genome) and are reported like any other allele
-  (`experiments/2026-11-14_missing_alleles_by_parent`);
+  truth genome; `experiments/2026-11-14_missing_alleles_by_parent`). They are called like any
+  other allele, and their summary carries one more sentence (below);
 - no flank: unplaced.
+
+**Alleles in neither parent's reads.** A `MISSING_ALLELE` none of whose tracked k-mers is in
+either parent's reads keeps the class, the confidence and the score of any other allele. Its
+summary adds that the k-mers are in neither parent's reads and that this is not by itself an
+error of the release, since a change carried by part of the cells looks the same. The reason is a
+count. In the HPRC releases of HG01943 and NA19240 such alleles are 32% and 52% of the strong
+missing-allele placements, and the long reads those releases were built from hold the allele
+beside the release's sequence at 716 of 736 events, as a change in part of the cells gives. At 2
+events nearly all long reads hold the allele, which is what an error of the assembly gives; at 3
+no long read holds it, and 15 have too few reads
+(`experiments/2026-11-14_missing_alleles_long_reads`). The test is the one used for one-sided
+sequence above, both parents at 0. No rule gives these alleles a class of their own, and without
+the parents' reads the sentence is never added.
 
 Placements at one locus form a cluster (clustering by shared k-mers chains unrelated loci
 together through repeats). A locus is kept only if reads of both strands support it. Three or

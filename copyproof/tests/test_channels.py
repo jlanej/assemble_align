@@ -207,3 +207,44 @@ def test_hapmer_audit_needs_readable_parents_and_dense_sites():
     # without the two conditions all three stretches are called
     _, _, raw = audit(w, gaps, ("mother", "father"), HapParams(parent_depth=(0.0, 1e9), min_density=0.0))
     assert sorted(raw["start"]) == [100_000, 400_000, 620_000]
+
+
+def test_a_missing_allele_in_neither_parents_reads_is_worded_apart_and_called_alike():
+    """Six alleles, 20 kb apart so that none joins another into a missing haplotype. The summary
+    gains one sentence where no k-mer of the allele is in either parent's reads, whatever the
+    strength of the call. Class, role, confidence and score are those of the same table without
+    the parents' reads, and the evidence differs by the parents' shares alone."""
+    from copyproof.calls import issues_from_missing
+
+    lead = "reads carry an allele here that no sequence in the release holds"
+    sentence = ("; these k-mers are in neither parent's reads: not by itself an error of the release, since a change carried "
+                "by part of the cells looks the same")
+    rows = [  # reads, tracked k-mers, size, share of the k-mers in the first and in the second parent's reads
+        (9, 7, 0, 0.0, 0.0),  # in neither parent's reads
+        (9, 7, 0, 1.0, 0.0),  # inherited from the first parent
+        (9, 7, 0, 0.0, 1.0),  # inherited from the second
+        (9, 7, 0, 0.143, 0.0),  # one k-mer of seven in a parent's reads: the sentence asks for none
+        (4, 3, 0, 0.0, 0.0),  # in neither, and too weak for high confidence
+        (9, 7, 45, 0.0, 0.0),  # in neither, with a difference in length
+    ]
+    with_parents = pd.DataFrame({
+        "cluster": range(len(rows)), "kind": "MISSING_ALLELE", "contig": "mat", "start": [20_000 * (i + 1) for i in range(len(rows))],
+        "end": [20_000 * (i + 1) + 1 for i in range(len(rows))], "size": [r[2] for r in rows], "contig2": None, "pos2": -1,
+        "n_reads_locus": [r[0] for r in rows], "tracked_kmers": [r[1] for r in rows], "median_count": 8.0,
+        "frac_in_parent1": [r[3] for r in rows], "frac_in_parent2": [r[4] for r in rows], "other_loci": "",
+        "twin_group": range(len(rows)),
+    })
+    without = with_parents.assign(frac_in_parent1=np.nan, frac_in_parent2=np.nan)
+    a, b = issues_from_missing(with_parents, sample=4), issues_from_missing(without, sample=4)
+
+    assert b["summary"].tolist() == [lead] * 5 + [lead + " (the reads have 45 bases fewer between the flanks)"]
+    assert a["summary"].tolist() == [s + (sentence if r[3] == 0.0 and r[4] == 0.0 else "") for s, r in zip(b["summary"], rows)]
+    assert [sentence in s for s in a["summary"]] == [True, False, False, False, True, True]
+    # the call is the same with and without the sentence
+    same = ["contig", "start", "end", "class", "role", "confidence", "score", "channel"]
+    pd.testing.assert_frame_equal(a[same], b[same])
+    assert a["class"].tolist() == ["MISSING_ALLELE"] * 6
+    assert a["confidence"].tolist() == ["high", "high", "high", "high", "low", "high"]
+    assert a["evidence"].tolist() == [f"{e};in_parent1={r[3]};in_parent2={r[4]}" for e, r in zip(b["evidence"], rows)]
+    # a card prints the first 147 characters of a summary: the sentence up to its caution
+    assert (lead + sentence)[:147].endswith("not by itself an error of the release")

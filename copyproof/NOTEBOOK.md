@@ -22,7 +22,7 @@ Next:      the next step
 | D3 | Coordinate frame | the release's own sequences; nothing is projected to a reference | a |
 | D4 | Segmentation | HMM over 1-kb windows with additive and depth-factor states, then classification per segment with one shared regional factor | e, i, j |
 | D5 | Negative-control denominator | fixed in g before the run; result 0.11% | g, h |
-| D6 | Thresholds and score | rules with log-likelihood margins; changed on rungs 1 to 4, then frozen at commit 1465496 and tested on NA19240 with the scores fixed beforehand: all seven declared comparisons hold, without a truth genome. Every value and its origin: `docs/thresholds.md` | e, h, i, j, l, m, n, p, s |
+| D6 | Thresholds and score | rules with log-likelihood margins; changed on rungs 1 to 4, then frozen at commit 1465496 and tested on NA19240 with the scores fixed beforehand: all seven declared comparisons hold, without a truth genome. 0.1.0 ships these values, `min_seg_class` 20 and `margin` 3 among them. Every value and its origin: `docs/thresholds.md` | e, h, i, j, l, m, n, p, s, w |
 | D7 | Non-trio assemblies | S1, S2 and S4 need no parents. S3 needs both, readable; it is specific for misplaced pieces and weak for switches under 50 kb, which S2 finds without parents | c, h, l, m |
 | D8 | Reuse or build | built one engine (`cpk`) | a |
 | D9 | Cost | measured: about 5 minutes to count 36x of FASTQ (30 from CRAM), 5 to 10 minutes per assembly after that when the disk keeps up. A scan ends by writing a 10- to 13-GB file; on the USB disk used here that step took 1 to 20 minutes | b, l, m, o |
@@ -60,9 +60,70 @@ experiment; what was added to it afterwards is marked with the time. Entry s, it
 hour of the runs. Entry t was written within the hour of its tables, which were made from finished runs.
 Entry u fixed how its placements are sorted before any long read was searched and gives the time; the rest of
 it was written within the hour of its tables. Entry v reports no experiment: it lists what was open when work
-stopped for a review.
+stopped for a review. Entry w records a decision and the changes made with it, and was written on the day,
+before they were committed.
 The experiment folders are regenerated from the run directories by the scripts named in each, and are the
 reference where a number here and a number there differ.
+
+### 2026-12-04 (w): 0.1.0 frozen at the values the held-out test ran with; a wording, CI
+
+Note:      written on the day, with the changes it describes and before they were committed. Nothing was run on
+           real data. No tag is set by this entry; the tag is the maintainer's decision.
+           Added at 19:35 on 2026-12-04, after the commit (53af7af) and its first run on GitHub. The
+           workflow ran on the pull request and passed: 16 engine tests and 39 Python tests, none skipped,
+           with Rust 1.100.1, Python 3.14.10, minimap2 2.26 and samtools 1.19.2. A test of the sentence was
+           then added on request (`tests/test_channels.py`), which makes 40 Python tests; all pass on
+           this machine. What stands below about 39 tests and a workflow that had not run was true when
+           written.
+Question:  the first step of the review (`UPDATE_2026-11-16.md`; D6): does 0.1.0 ship `min_seg_class` 20 and
+           `margin` 3, the values the held-out test ran with, or 10 and 2, which looked better on the data they
+           were chosen on? And had the code moved since that test?
+Run:       `git diff 1465496 -- copyproof/src copyproof/engine` on `main` at 1a9536a. Then, with the changes
+           below: `cargo build --release` and `cargo test --release` in `engine/`, and `python -m pytest`
+           (Python 3.14.6 on macOS, with minimap2 2.30 and samtools 1.22.1). The wording was checked on two
+           synthetic trios by a throw-away script that is in no record: the trio of `tests/test_pipeline.py`,
+           and one whose child holds 20 single changed bases in 70% of the cells and 10 inherited alleles that
+           the release lacks. Each was run before and after the edit, and the second without the parents too.
+Seen:      the diff is empty: nothing under `src/` or `engine/` had changed since 1465496.
+           16 engine tests and 39 Python tests pass, none skipped: the 38 of `main` and one for the
+           scorer's companion (below).
+           The second trio gives 54 `MISSING_ALLELE` issues: 34 with both parents at 0, 20 in the mother's
+           reads. With the calls made again on the same counts, the edit changes the summary of those 34 and
+           nothing else: every other column of `issues.tsv` and every other file of the run is the same, but
+           for the times in `run.json` and `summary.json`. Without the parents no summary changes. The first
+           trio has no `MISSING_ALLELE` issue and comes out the same.
+           Beside the check: two counts of the same reads do not give the same database. Six of the seven
+           databases differ between their two counts, by 1 to 4 of 106,000 to 159,000 k-mers, nearly all at
+           a count of 2, which is where a false positive of the Bloom filter shows (`docs/method.md` §1).
+           Every table after the count was the same in both runs. Not followed up.
+Decision:  D6, as the review recommends and on request: 0.1.0 ships every value of `docs/thresholds.md` as in
+           1465496, `min_seg_class` 20 and `margin` 3 among them. They are the only values tested out of
+           sample. On NA19240 the alternatives were no worse, which is no reason to switch: 84 high-confidence
+           issues where the shipped values give 78, 79 confirmed by the Verkko assembly where they give 72,
+           67 of 76 surplus copies found where they give 64 (`alt_settings_na19240.tsv` of the held-out
+           record).
+           Three things came with the freeze, as the review asks.
+           A wording. A `MISSING_ALLELE` none of whose tracked k-mers is in either parent's reads says so in
+           its summary, and that this is not by itself an error of the release, since a change carried by
+           part of the cells looks the same (`src/copyproof/calls.py`; `docs/outputs.md`, `docs/method.md`).
+           No class, role, confidence, score, evidence or count changes, and no rule labels these alleles.
+           The test, both parents at 0, is the one already used for one-sided sequence. After this,
+           `src/` differs from 1465496 by 13 added lines of `calls.py`, which write that sentence, and
+           `engine/` by nothing.
+           CI. `.github/workflows/copyproof.yml` builds and tests the engine and runs the Python tests, with
+           minimap2 and samtools installed so that the three tests on simulated long reads are not skipped.
+           It had not run when this was written.
+           The scorer. `scripts/eval_assemblies.py` stays as frozen. For a run with long reads the complete
+           counts are given beside its own: on NA19240 76 high-confidence copy-number issues, 42 confirmed
+           by both other assemblies and 70 by the Verkko assembly as scored, and 79, 44 and 72 with the
+           issues marked S1+S4 (`na19240_long_cn_scores.tsv`, `after_long_reads_score1.tsv`). For later
+           runs `scripts/eval_assemblies_all_channels.py` writes the complete counts: the frozen script's
+           own code, with the mark S1+S4 read as S1, into tables named PREFIX.all_channels. On the
+           synthetic trio with one issue marked by hand, it writes the tables that the frozen script
+           writes without the mark (`tests/test_eval_assemblies_all_channels.py`). It was not run on
+           NA19240's run: that it gives 79, 44 and 72 there is not checked.
+           The three changes to the long-read audit are not in 0.1.0; the review leaves them for 0.2.
+Next:      step 2 of the review: a rule that labels the alleles that part of the cells carry. Not started.
 
 ### 2026-11-16 (v): work stopped for a review; what is open
 
