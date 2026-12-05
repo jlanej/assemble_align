@@ -22,7 +22,7 @@ Next:      the next step
 | D3 | Coordinate frame | the release's own sequences; nothing is projected to a reference | a |
 | D4 | Segmentation | HMM over 1-kb windows with additive and depth-factor states, then classification per segment with one shared regional factor | e, i, j |
 | D5 | Negative-control denominator | fixed in g before the run; result 0.11% | g, h |
-| D6 | Thresholds and score | rules with log-likelihood margins; changed on rungs 1 to 4, then frozen at commit 1465496 and tested on NA19240 with the scores fixed beforehand: all seven declared comparisons hold, without a truth genome. 0.1.0 ships these values, `min_seg_class` 20 and `margin` 3 among them. Every value and its origin: `docs/thresholds.md` | e, h, i, j, l, m, n, p, s, w |
+| D6 | Thresholds and score | rules with log-likelihood margins; changed on rungs 1 to 4, then frozen at commit 1465496 and tested on NA19240 with the scores fixed beforehand: all seven declared comparisons hold, without a truth genome. 0.1.0 ships these values, `min_seg_class` 20 and `margin` 3 among them. 0.1.1 adds a label for missing alleles that part of the cells carry and changes no value and no call. Every value and its origin: `docs/thresholds.md` | e, h, i, j, l, m, n, p, s, w, x |
 | D7 | Non-trio assemblies | S1, S2 and S4 need no parents. S3 needs both, readable; it is specific for misplaced pieces and weak for switches under 50 kb, which S2 finds without parents | c, h, l, m |
 | D8 | Reuse or build | built one engine (`cpk`) | a |
 | D9 | Cost | measured: about 5 minutes to count 36x of FASTQ (30 from CRAM), 5 to 10 minutes per assembly after that when the disk keeps up. A scan ends by writing a 10- to 13-GB file; on the USB disk used here that step took 1 to 20 minutes | b, l, m, o |
@@ -61,9 +61,83 @@ hour of the runs. Entry t was written within the hour of its tables, which were 
 Entry u fixed how its placements are sorted before any long read was searched and gives the time; the rest of
 it was written within the hour of its tables. Entry v reports no experiment: it lists what was open when work
 stopped for a review. Entry w records a decision and the changes made with it, and was written on the day,
-before they were committed.
+before they were committed. Entry x does the same for the label of 0.1.1; its counts are from stored tables of
+finished runs and were written within the hour of the tabulation.
 The experiment folders are regenerated from the run directories by the scripts named in each, and are the
 reference where a number here and a number there differ.
+
+### 2026-12-04 (x): a label for missing alleles that part of the cells carry (0.1.1)
+
+Note:      written on the day, with the changes it describes and before they were committed. No run was made
+           again: the tabulation makes the calls again from the stored tables of finished runs. HG002, HG01943
+           and NA19240 had all been looked at for this question (entries t and u), and the terms of the rule
+           come from them. Every count below is in-sample, and none was predicted before it was seen.
+Question:  the second step of the review (`UPDATE_2026-11-16.md`; D6): a rule that labels missing alleles that
+           part of the cells carry. Which terms, what the label is in the outputs, which version carries it,
+           and what it marks in the finished runs.
+Run:       first a proposal, written from the committed tables of the records of entries t and u while the
+           data drive was not connected: the rule with each term, the outputs, the version, the tests and
+           what the rule cannot label. It was agreed to with one change (under Decision). Then the code, its
+           tests, and `experiments/2026-12-04_part_of_cells_label/tables.py DATA OUT`, 2 s. That script makes
+           the issues of the missing-k-mer channel again from the stored tables of six finished runs (the
+           four of entry t and the two with planted errors), with `issues_from_missing` of this source and
+           with the same function of 0.1.0, read from commit c45117e, and sets the label beside the long-read
+           groups of entry u's record. `cargo test --release --locked` in `engine/` and `python -m pytest -rs`
+           (Rust 1.93.0, Python 3.14.6 on macOS, minimap2 2.30, samtools 1.22.1).
+Seen:      16 engine tests and 46 Python tests pass, none skipped: the 40 of `main` and six for the label.
+           The calls of 0.1.0 are unchanged. The channel's issues number 8,168 in the six runs. Each is in its
+           run's stored issue list with the same call and role, and the eight columns of a call are the same
+           under both functions in all of them. Summary and evidence are the same too, except at the missing
+           alleles with no k-mer in either parent's reads (86, 40, 732 and 1,185 in the four audited runs),
+           where both are longer and begin with what 0.1.0 writes.
+           Labelled, of the strong placements in neither parent's reads as entry t counts them: 60 of 71 on
+           `hprc_year2`, 32 of 34 on the truth genome, 535 of 545 on HG01943 and 884 of 922 on NA19240; of the
+           weak ones 12 of 17, 6 of 8, 191 of 197 and 283 of 298. In a parent's reads: none of 2,972 strong
+           and 1,014 weak placements, and none of the 4,677 strong and 547 weak ones that planted errors made.
+           Beside the long reads of the two releases: 712 of the 736 events are labelled (441 of 460, 271 of
+           276). Of the 712 the long reads hold the allele beside the release's sequence at 694; at 2 nearly
+           all hold it, at 2 none does, and 14 have too few reads. Of the 716 events that the long reads
+           hold beside the release's sequence, 694 are labelled.
+           The 24 events not labelled: 6 have a k-mer in a parent's reads, all on NA19240 (the long reads:
+           about half at 4, none at 1, too few at 1); 8 are read at one copy or more (the long reads hold the
+           allele beside the release's sequence at all 8); 10 lie inside a missing haplotype.
+           The read count by itself separates nothing. Of the strong placements in a parent's reads, 470 of
+           925, 39 of 40, 570 of 1,156 and 414 of 851 are read below one copy, and so are 967 of 2,019 and
+           1,242 of 2,658 that planted errors made. The term takes out 29 strong placements with no k-mer in
+           either parent (11, 2, 4 and 12), read at 1.03 to 1.39 copies. On `hprc_year2` the truth genome
+           holds all 11 of them, and 40 of the 60 that are labelled.
+           In the issue lists, high-confidence `MISSING_ALLELE` issues with the label: 60 of 734, 32 of 62,
+           535 of 1,085 and 884 of 1,258; of all issues of a list 72 of 1,442, 38 of 434, 726 of 2,737 and
+           1,167 of 2,438.
+Decision:  D6: 0.1.1 adds the label and changes no value and no call. A `MISSING_ALLELE` that is an issue of its
+           own is labelled `part_of_cells` when (a) no tracked k-mer of it is in either parent's reads and
+           (b) its read count is below the depth of one copy as `summary.json` gives it. The label is a
+           last column of `issues.tsv`. Labelled issues stay in the list, in `issues.bed` and in the counts
+           of `summary.json`, which counts them once more under `part_of_cells`. Text is added behind the
+           summary and the evidence of a missing allele in neither parent's reads, and nothing before it
+           changes. Without both parents' reads the rule does not apply.
+           What was chosen, and against what. (a) is the test of the freeze's sentence and of one-sided
+           sequence, not the "under half in each" of entries t and u: one test for sentence and label, no
+           new number, and it errs towards not labelling. It costs 11 strong placements of NA19240. (b) has
+           the factor 1, which is the phrase "below one copy", not 0.8, the lower quartile of one-copy
+           placements: of the strong placements in neither parent's reads 60, 32, 541 and 910 are read
+           below one copy, and 54, 24, 509 and 798 below 0.8 of it. A column, not a class or a role:
+           either would change the class or the role of calls that 0.1.0 makes. 0.1.1, not 0.2: no call
+           changes, and the review keeps 0.2 for the long-read audit.
+           The proposal had a third term: where long reads are given, sort each event as entry u's block
+           does, label it when a minority or about half of them hold the allele, and not when nearly all or
+           none do. On request this was left out. The label rests on (a) and (b), and what a release's own
+           long reads hold at a labelled allele is left to the adjudication of the pilot scan. In the
+           samples here the third term would have changed 4 of 712 labelled events.
+           The rule cannot label an allele of a sample without both parents' reads, a change in fewer cells
+           than the channel places, a change that a release took in, or alleles reported together as a
+           missing haplotype. Not changed, as out of this step: the landing page and the README of the
+           repository root still say that such changes have no class and that the rule is pending.
+Next:      step 3 of the review, the pilot scan with its pre-registration. The pilot is the label's first
+           test, so the rule has to be on GitHub before the pilot's first run. What the pilot can declare
+           beforehand for the label: of the labelled events that the long reads can sort, the share they hold
+           beside the release's sequence (here 694 of 698). After the pilot: whether long reads enter the
+           rule, and whether term (b) stays.
 
 ### 2026-12-04 (w): 0.1.0 frozen at the values the held-out test ran with; a wording, CI
 

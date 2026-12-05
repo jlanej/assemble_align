@@ -31,6 +31,12 @@ ISSUE_COLUMNS = [
     "id", "contig", "start", "end", "class", "role", "confidence", "score", "channel", "summary", "evidence",
 ]
 
+# The last column of issues.tsv. A label says what an issue is taken to be without changing the
+# call: class, role, confidence and score stay as they are. It is empty unless a rule gives one;
+# the one rule so far is in `issues_from_missing`.
+LABEL = "label"
+PART_OF_CELLS = "part_of_cells"
+
 
 # Sequences whose copy number per cell is not one per haplotype: mitochondrion, EBV episome.
 EPISOME = r"(?i)(^|[_#|:.-])(chr)?(m|mt|ebv)$|mito|ebv"
@@ -219,7 +225,8 @@ def issues_from_hapmers(switches: pd.DataFrame, pieces: pd.DataFrame) -> pd.Data
 
 
 def issues_from_missing(clusters: pd.DataFrame, sample: int, run_gap: int = 10_000, run_min: int = 3,
-                        prefer: pd.DataFrame | None = None, small: int = 50) -> pd.DataFrame:
+                        prefer: pd.DataFrame | None = None, small: int = 50,
+                        depth_per_copy: float | None = None) -> pd.DataFrame:
     """Issues from the missing-k-mer channel.
 
     Runs of at least `run_min` small missing-sequence events less than `run_gap` apart are
@@ -230,10 +237,19 @@ def issues_from_missing(clusters: pd.DataFrame, sample: int, run_gap: int = 10_0
     A missing allele none of whose k-mers is in either parent's reads says so in its summary, and
     that this is not by itself an error of the release. Only the sentence differs: such an allele
     keeps the class, confidence, score and evidence of any other.
+
+    With `depth_per_copy` (the depth of one copy as the run reports it) such an allele is also
+    labelled `part_of_cells` when its read count, `median_count`, is below that depth. The label
+    is a column of its own, `label`. Text is added after the summary and the evidence of an allele
+    in neither parent's reads, labelled or not; nothing that was there is changed. The table's
+    `attrs["part_of_cells"]` counts the alleles the rule looked at.
     """
     rows = []
+    tally = {"missing_alleles": 0, "in_neither_parents_reads": 0, "below_one_copy": 0}
     if clusters is None or not len(clusters):
-        return pd.DataFrame(columns=ISSUE_COLUMNS[1:])
+        out = pd.DataFrame(columns=ISSUE_COLUMNS[1:] + [LABEL])
+        out.attrs[PART_OF_CELLS] = tally
+        return out
     placed = clusters[clusters["contig"].notna()].copy()
     in_run = set()
     local = placed[(placed["kind"] == "MISSING_ALLELE") | ((placed["kind"] == "MISSING_SEQUENCE") & (placed["tracked_kmers"] < small))]
@@ -256,12 +272,13 @@ def issues_from_missing(clusters: pd.DataFrame, sample: int, run_gap: int = 10_0
                     "role": "locus", "confidence": "high" if len(sub) >= 5 else "low", "score": float(len(sub)), "channel": "S2",
                     "summary": f"{len(sub)} alleles carried by the reads are absent from the release over "
                                f"{(int(sub['end'].max()) - int(sub['start'].min())) / 1000:.1f} kb: one haplotype of this stretch is not represented",
-                    "evidence": ev, "_twins": frozenset(sub["twin_group"].tolist()),
+                    "evidence": ev, LABEL: "", "_twins": frozenset(sub["twin_group"].tolist()),
                 }
             )
     for r in placed.itertuples(index=False):
         if r.cluster in in_run:
             continue
+        label, added = "", ""  # `added` goes to the very end of the evidence, behind everything 0.1.0 wrote
         ev = f"reads={r.n_reads_locus};tracked_kmers={r.tracked_kmers};median_count={r.median_count:g}"
         if not pd.isna(getattr(r, "frac_in_parent1", np.nan)):
             ev += f";in_parent1={r.frac_in_parent1};in_parent2={r.frac_in_parent2}"
@@ -269,6 +286,7 @@ def issues_from_missing(clusters: pd.DataFrame, sample: int, run_gap: int = 10_0
             what = f"reads join this position to {r.contig2}:{int(r.pos2)}; no sequence in the release holds the junction"
             ev += f";mate={r.contig2}:{int(r.pos2)}"
         elif r.kind == "MISSING_ALLELE":
+            tally["missing_alleles"] += 1
             size = int(r.size)
             what = "reads carry an allele here that no sequence in the release holds"
             if size:
@@ -280,8 +298,26 @@ def issues_from_missing(clusters: pd.DataFrame, sample: int, run_gap: int = 10_0
             # in part of the cells gives (experiments/2026-11-14_missing_alleles_long_reads).
             a1, a2 = float(getattr(r, "frac_in_parent1", np.nan)), float(getattr(r, "frac_in_parent2", np.nan))
             if a1 == 0.0 and a2 == 0.0:
+                tally["in_neither_parents_reads"] += 1
                 what += ("; these k-mers are in neither parent's reads: not by itself an error of the release, since a "
                          "change carried by part of the cells looks the same")
+                # The label. Its second term is a read count below the depth of one copy. That
+                # takes out an allele read at one copy or more and shows nothing else: about half
+                # of all one-copy alleles are read below one copy too, so it is the parents' reads
+                # that separate. Long reads are not asked here. Call, summary so far and evidence
+                # so far stay as 0.1.0 writes them (experiments/2026-12-04_part_of_cells_label).
+                if depth_per_copy is not None:
+                    count, one_copy = float(r.median_count), float(depth_per_copy)
+                    if count < one_copy:
+                        tally["below_one_copy"] += 1
+                        label = PART_OF_CELLS
+                        what += (f"; their read count, {count:g}, is below the depth of one copy, {one_copy!r}: labelled "
+                                 f"{PART_OF_CELLS} on the parents' reads and the read count alone")
+                    else:
+                        # without the label's name: a search for it then finds the labelled issues only
+                        what += (f"; their read count, {count:g}, is not below the depth of one copy, {one_copy!r}: not "
+                                 "labelled as such a change")
+                    added = f";depth_per_copy={one_copy!r}"
         else:
             what = f"reads run from here into about {int(r.tracked_kmers) * sample} k-mers of sequence found nowhere in the release"
         if isinstance(r.other_loci, str) and r.other_loci:
@@ -307,8 +343,8 @@ def issues_from_missing(clusters: pd.DataFrame, sample: int, run_gap: int = 10_0
             {
                 "contig": r.contig, "start": int(max(r.start, 0)), "end": int(max(r.end, r.start + 1)), "class": r.kind,
                 "role": "locus", "confidence": conf,
-                "score": float(r.n_reads_locus), "channel": "S2", "summary": what, "evidence": ev,
-                "_twins": frozenset([r.twin_group]),
+                "score": float(r.n_reads_locus), "channel": "S2", "summary": what, "evidence": ev, LABEL: label,
+                "_added": added, "_twins": frozenset([r.twin_group]),
             }
         )
     # one placement per event is the locus; the same event anchored on the other haplotype is its twin
@@ -332,7 +368,11 @@ def issues_from_missing(clusters: pd.DataFrame, sample: int, run_gap: int = 10_0
         else:
             for t in row["_twins"]:
                 taken.setdefault(t, i)
-    return pd.DataFrame(rows, columns=ISSUE_COLUMNS[1:])
+    for row in rows:
+        row["evidence"] += row.get("_added", "")
+    out = pd.DataFrame(rows, columns=ISSUE_COLUMNS[1:] + [LABEL])
+    out.attrs[PART_OF_CELLS] = tally
+    return out
 
 
 def issues_from_unsupported(unsupported: pd.DataFrame, clusters: pd.DataFrame | None, k: int, w: Windows, ok: np.ndarray,
@@ -396,13 +436,38 @@ def issues_from_unsupported(unsupported: pd.DataFrame, clusters: pd.DataFrame | 
 
 
 def combine(*tables: pd.DataFrame) -> pd.DataFrame:
+    """One list of issues, in order of position, with `label` as its last column (empty for the
+    issues of a channel that gives no label)."""
     parts = [t for t in tables if t is not None and len(t)]
     if not parts:
-        return pd.DataFrame(columns=ISSUE_COLUMNS)
+        return pd.DataFrame(columns=ISSUE_COLUMNS + [LABEL])
     df = pd.concat(parts, ignore_index=True)
+    df[LABEL] = df[LABEL].fillna("") if LABEL in df.columns else ""
     df = df.sort_values(["contig", "start", "end", "class"]).reset_index(drop=True)
     df.insert(0, "id", [f"cp{i + 1:06d}" for i in range(len(df))])
-    return df[ISSUE_COLUMNS]
+    return df[ISSUE_COLUMNS + [LABEL]]
+
+
+def part_of_cells_summary(issues: pd.DataFrame, missing_issues: pd.DataFrame | None, parents: bool) -> dict:
+    """What the rule for `part_of_cells` did in a run, for summary.json: whether it could apply,
+    how many missing alleles passed each of its two terms, and the labelled issues by class,
+    role and confidence (so that a count can be made with them and without)."""
+    if not parents:
+        return {"applied": False, "why": "the rule needs both parents' reads"}
+    if missing_issues is None:
+        return {"applied": False, "why": "read k-mers missing from the release were not localised"}
+    tally = missing_issues.attrs.get(PART_OF_CELLS, {})
+    lab = issues[issues[LABEL] == PART_OF_CELLS]
+    by = lab.groupby(["class", "role", "confidence"]).size().reset_index(name="n")
+    return {
+        "applied": True,
+        "missing_alleles": int(tally.get("missing_alleles", 0)),
+        "in_neither_parents_reads": int(tally.get("in_neither_parents_reads", 0)),
+        "of_them_below_one_copy": int(tally.get("below_one_copy", 0)),
+        "of_them_at_one_copy_or_more": int(tally.get("in_neither_parents_reads", 0) - tally.get("below_one_copy", 0)),
+        "labelled": int(len(lab)),
+        "labelled_by_class": by.to_dict("records"),
+    }
 
 
 def write_bed(issues: pd.DataFrame, path) -> None:

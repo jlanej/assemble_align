@@ -3,13 +3,14 @@
 *Proofreading genome assemblies with the sample's own short reads: copies that are missing,
 doubled or unsupported, sequence on the wrong haplotype, and read sequence the assembly lacks.*
 
-**Status: working prototype (0.1.0).** The tool runs end to end on a laptop and has been tested on
+**Status: working prototype (0.1.1).** The tool runs end to end on a laptop and has been tested on
 synthetic genomes, on the T2T-HG002 Q100 truth genome with and without planted errors, on other
 HG002 assemblies scored against that truth, on the HPRC release-2 assembly of HG01943 and, with
 every threshold fixed beforehand, on that of NA19240. 0.1.0 is frozen at the thresholds that
-last test ran with ([docs/thresholds.md](docs/thresholds.md)). What was measured, and what was
-not, is in [NOTEBOOK.md](NOTEBOOK.md) and under [experiments/](experiments/). What is left to do
-is listed under [What is open](#what-is-open).
+last test ran with ([docs/thresholds.md](docs/thresholds.md)). 0.1.1 makes the same calls and
+adds a label, not yet tested on a new person, for missing alleles that part of the cells carry.
+What was measured, and what was not, is in [NOTEBOOK.md](NOTEBOOK.md) and under
+[experiments/](experiments/). What is left to do is listed under [What is open](#what-is-open).
 
 | File | What it is |
 |---|---|
@@ -285,8 +286,9 @@ minutes (NOTEBOOK entry o).
 ## What is open
 
 Work stopped on 2026-11-16 for a review ([UPDATE_2026-11-16.md](UPDATE_2026-11-16.md)). Its first
-step was taken on 2026-12-04: 0.1.0 is frozen, and what that settled is listed last. Nothing else
-on this list has been started, and each item names the record that says more.
+two steps were taken on 2026-12-04: 0.1.0 is frozen, and 0.1.1 labels missing alleles that part
+of the cells carry. What the two settled is listed last. Nothing else on this list has been
+started, and each item names the record that says more.
 
 **To correct**
 
@@ -304,13 +306,12 @@ on this list has been started, and each item names the record that says more.
 
 **To decide**
 
-- A rule for missing alleles in neither parent's reads. They are a third to a half of the strong
-  missing-allele calls on two HPRC releases, and the long reads show nearly all of them to be
-  changes that part of the cells carry. Since the freeze the summary of such an allele says that
-  its k-mers are in neither parent's reads (below); it is still called and counted like any other
-  missing allele. Whether a rule labels them, from the parents' reads, the read count or long
-  reads, is open. Every sample so far has been looked at for this question, so a rule needs
-  another person to test it (NOTEBOOK entries t and u; step 2 of the update).
+- After the pilot scan: whether the label `part_of_cells` should take a release's own long reads
+  into its rule, and whether its second term, a read count below one copy, should stay. The label
+  rests on the parents' reads and the read count (below). In the samples it was made on, the long
+  reads speak against it at 4 of 698 labelled events, and the second term only costs labels on two
+  releases while it separates on HG002
+  ([experiments/2026-12-04_part_of_cells_label](experiments/2026-12-04_part_of_cells_label/README.md)).
 - On NA19240 the long-read audit lowered the confidence of surplus copies that another assembly
   confirms, at 3 of the 5 it looked at. The long reads there are the ones the release was built
   from. The counts are small, and nothing was changed.
@@ -327,6 +328,9 @@ on this list has been started, and each item names the record that says more.
   person with a truth genome. Without one, whether a call on a new person is true stays
   unmeasured (NOTEBOOK entry s).
 - The guide's rung 6, the scan of whole releases.
+- A test of the label `part_of_cells` on a person it was not made on. HG002, HG01943 and NA19240
+  were all looked at before the rule was written. The pilot scan of the update's step 3 is its
+  first test, so the rule has to be public before the pilot's first run (NOTEBOOK entry x).
 - HG01103, the guide's second case, a loss in part of the cells. S6 of the guide was not built.
 - For the missing alleles that part of the cells carry: HG002 with long reads, the weak
   placements, and changes of this kind that a release took in (NOTEBOOK entry u).
@@ -346,7 +350,7 @@ on this list has been started, and each item names the record that says more.
 - A missing allele none of whose k-mers is in either parent's reads says so in its summary, and
   that this is not by itself an error of the release. The call is unchanged: class, confidence
   and counts are those of any other missing allele ([docs/outputs.md](docs/outputs.md), "A
-  missing allele in neither parent's reads"). The rule is still to decide (above).
+  missing allele in neither parent's reads"). The rule followed with 0.1.1 (below).
 - `scripts/eval_assemblies.py` stays as it was frozen for the held-out test. It scores the
   copy-number issues whose channel is exactly `S1`, and so leaves out those that the long-read
   audit has marked `S1+S4`. For a run with long reads the complete counts are given beside the
@@ -360,6 +364,30 @@ on this list has been started, and each item names the record that says more.
   `PREFIX.all_channels`. It is tested on a synthetic run and has not been run on NA19240's.
 - A GitHub Actions workflow builds the engine and runs the tests for every pull request and
   every push to `main` that changes `copyproof/` ([Install](#install)).
+
+**Settled on 2026-12-04, with the label of 0.1.1** (NOTEBOOK entry x)
+
+- A missing allele is labelled `part_of_cells` when no k-mer of it is in either parent's reads
+  and its read count is below the depth of one copy. The label is a column of `issues.tsv`.
+  Class, role, confidence and score do not change, the labelled issues stay in the list and in
+  its counts, and `summary.json` counts them once more by themselves
+  ([docs/outputs.md](docs/outputs.md), "The label `part_of_cells`"). In six finished runs every
+  issue of the channel is the call that 0.1.0 makes, 8,168 of 8,168.
+- Decided against, each with its reason in [docs/thresholds.md](docs/thresholds.md) or NOTEBOOK
+  entry x: counting an allele as in neither parent's reads when under half of its k-mers are in
+  each, as the two records do; a read count below 0.8 of one copy; a class or a role in place of
+  the column; and long reads as a third term. What a release's own long reads hold at a labelled
+  allele is left to the adjudication of the pilot scan.
+- What it marks in finished runs of the three people it was made on
+  ([experiments/2026-12-04_part_of_cells_label](experiments/2026-12-04_part_of_cells_label/README.md)):
+  on the HPRC releases of HG01943 and NA19240, 712 of the 736 events in neither parent's reads,
+  and no placement in a parent's reads. Of the 712, the long reads hold the allele beside the
+  release's sequence at 694, speak against the label at 4 and are too few at 14. Of the
+  high-confidence `MISSING_ALLELE` issues, 535 of 1,085 and 884 of 1,258 carry the label. None of
+  this is a test of the rule.
+- The rule cannot label an allele of a sample without both parents' reads, a change in fewer
+  cells than the channel places, a change that a release took in, or alleles that are reported
+  together as a missing haplotype.
 
 ## Conventions
 

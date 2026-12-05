@@ -214,17 +214,24 @@ def run(cfg: Config) -> dict:
     # 6. S2 missing k-mers
     miss_summary = {}
     clusters = pd.DataFrame()
+    missing_issues = None  # stays None when the channel does not run
     if cfg.missing and cfg.reads is not None:
         t = time.time()
         _log("S2: read k-mers missing from the release")
         miss_summary, clusters, reads = find_missing(sc, model.lam, cfg.reads, asm_args, out / "missing", cfg.miss, parents,
                                                      cfg.threads, log)
+        # the label part_of_cells compares a read count with the depth of one copy as summary.json gives it
+        one_copy = round(model.lam, 3)
         if len(clusters):
             clusters.to_csv(out / "missing_clusters.tsv", sep="\t", index=False)
             # where both haplotypes could host a missing allele, prefer the one another channel points to
             firm = C.issues_from_cn(segs, single_group)
             hints = [t for t in tables + [firm[firm["role"] == "locus"]] if len(t)]
-            tables.append(C.issues_from_missing(clusters, sc.sample, prefer=pd.concat(hints, ignore_index=True) if hints else None))
+            missing_issues = C.issues_from_missing(clusters, sc.sample, prefer=pd.concat(hints, ignore_index=True) if hints else None,
+                                                   depth_per_copy=one_copy)
+            tables.append(missing_issues)
+        else:
+            missing_issues = C.issues_from_missing(clusters, sc.sample, depth_per_copy=one_copy)
         timings["missing_s"] = round(time.time() - t, 1)
     else:
         from .missing import solid_missing, summarise
@@ -344,6 +351,8 @@ def run(cfg: Config) -> dict:
         "joins": join_summary,
         "issues": int(len(issues)),
         "issues_by_class": by_class.to_dict("records"),
+        # labelled issues are counted above like any other; this says how many they are
+        "part_of_cells": C.part_of_cells_summary(issues, missing_issues, parents is not None),
         "timings": {**timings, "total_s": round(time.time() - t0, 1)},
     }
     (out / "summary.json").write_text(json.dumps(summary, indent=1, default=str))

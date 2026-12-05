@@ -24,6 +24,15 @@ alleles (the row "Wording of a missing allele" under "Set from a count on real d
 changes no value on this page, no class and no confidence. 0.1.0 means these values: a run with
 another value is not a run of 0.1.0 (NOTEBOOK w).
 
+**0.1.1 (2026-12-04)** adds a label, `part_of_cells`, for missing alleles that part of the cells
+carry. Its two numbers are the rows that begin "Label `part_of_cells`" below. It changes no value
+on this page and no call. With the label's column and the text it adds taken off, the issues of
+the missing-k-mer channel in six finished runs are those of 0.1.0, 8,168 of 8,168
+(`against_0.1.0.tsv` of
+[`experiments/2026-12-04_part_of_cells_label`](../experiments/2026-12-04_part_of_cells_label/README.md)).
+Both numbers were set on the three people that record tabulates. Neither was fixed before those
+data were seen, and the label has not been tested on another person (NOTEBOOK x).
+
 The classifier's thresholds were varied one at a time in
 [`experiments/2026-11-13_threshold_sensitivity`](../experiments/2026-11-13_threshold_sensitivity/README.md);
 "plateau" below means no count there moved by more than a few.
@@ -54,6 +63,7 @@ row says so.
 | Weak one-sided missing sequence is not an issue | under 6 reads or 5 tracked k-mers | true 9% to 10% of the time where truth is known, against 46% to 51% for strong ones and 96% for strong missing alleles | rung 4, item 9 |
 | ... unless in neither parent | both parents at 0 | 46 such events in HG01943, the known de novo junction first among them; 5 on the truth genome | rung 1, trio |
 | Wording of a missing allele in neither parent's reads (the sentence only; class, confidence and score are untouched) | both parents at 0 | the long reads two HPRC releases were built from hold such an allele beside the release's sequence at 716 of 736 events. The cut is the one of the row above and was not varied: of the strong placements with under half of their k-mers in each parent, 71 of 71, 34 of 34, 545 of 545 and 911 of 922 are at 0 in both | `experiments/2026-11-14_missing_alleles_long_reads`; `clusters_by_parent.tsv` of `experiments/2026-11-14_missing_alleles_by_parent` |
+| Label `part_of_cells`, first term: no k-mer of the allele in either parent's reads | both parents at 0 | the cut of the two rows above in a third use, not varied. The records behind the label count an allele as in neither parent's reads when under half of its k-mers are in each; the stricter cut was taken so that the sentence and the label cannot disagree in a row and no new number is needed. It leaves out 11 of NA19240's 922 strong placements of that kind (6 events; the long reads hold the allele beside the release's sequence at 4 of them) and none in the other three runs. No placement in a parent's reads is labelled, and none of the 4,677 strong placements made by planted errors | `experiments/2026-12-04_part_of_cells_label` (`labelled_placements.tsv`, `events_by_long_reads.tsv`, `planted_control.tsv`) |
 | Strong one-sided missing sequence is never high-confidence | | a first rule raised it when a parent's reads held the k-mers; on the truth genome that holds for 208 of 211 strong clusters | trio |
 | Hapmers: both parents readable (`parent_depth`) | 0.7 to 1.5 of the parent's usual depth on two-copy k-mers | the rule came from the count (111 of 143 false switches on the truth genome lie in such windows); the two bounds were chosen and not varied. Effect: 143 segments to 32, with 1.7% of windows set aside | trio |
 | Hapmers: density of a switch (`min_density`) | a tenth of the sequence's own site density | with the row above, 32 to 24 segments and 5.6 to 0.4 Mb. Any value from 0.1 to 0.2 gives the same 24; at 0.2 one planted 200-kb swap, whose ratio is 0.20, is lost | trio |
@@ -71,6 +81,7 @@ row says so.
 | `min_share`: share of k-mers that must follow a whole-copy change | 0.5 | 0.4 the same; at 0.6, 5 collapses fewer |
 | `min_seg_class`: k-mers a class needs to count in a segment | 20 | **10 looks better on these data**: ambiguous segments on the truth genome 143 to 49, more high-confidence calls on the other two. 40 is worse on all three. Left at 20. On NA19240, 10 leaves 71 ambiguous segments where 20 leaves 179, and finds 66 of the 76 surplus copies on which both other assemblies agree where 20 finds 64; with `margin` 2 as well, 67 are found and the Verkko assembly confirms 79 high-confidence issues where it confirmed 72. Frozen at 20 for 0.1.0 |
 | `min_llr`: log-likelihood a segment needs | 20 nats | at 30: truth-genome issues 49 to 17, 11 planted signals lost, the assembly keeps 110 of 114 confirmed calls |
+| Label `part_of_cells`, second term: the allele's read count (`median_count`) is below | 1 × the depth per copy, as `summary.json` gives it | the factor is the phrase "below one copy" and was not fitted. Of the strong placements in neither parent's reads, 60 of 71, 32 of 34, 541 of 545 and 910 of 922 have such a count in four runs; at 0.8, the lower quartile of one-copy placements, 54, 24, 509 and 798 (`read_counts_against_planted.tsv` of `experiments/2026-11-14_missing_alleles_by_parent`). The term is weak. It takes out alleles read at one copy or more and shows nothing else: 1,242 of 2,658 one-copy placements made by planted errors are read below one copy too, and 504 below 0.8. On two HPRC releases it takes out 8 events, and the long reads hold the allele beside the release's sequence at all 8; on HG002's `hprc_year2` it takes out 11 placements, all of which the truth genome holds (`not_labelled.tsv`, `truth_genome_holds.tsv` of `experiments/2026-12-04_part_of_cells_label`). Kept at 1 |
 
 ## Chosen, not varied
 

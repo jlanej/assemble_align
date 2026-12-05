@@ -16,6 +16,7 @@ commands is the data root (`scripts/manifests/` lists what to download into it).
 | [`2026-11-14_na19240_heldout`](2026-11-14_na19240_heldout/README.md) | 5 on one person, with the thresholds frozen as the guide asks before rung 6 | With every threshold fixed beforehand, do the results hold on a second person? |
 | [`2026-11-14_missing_alleles_by_parent`](2026-11-14_missing_alleles_by_parent/README.md) | | Are the missing alleles that neither parent's reads carry NA19240's alone, and did the parents' reads miss them? A tabulation of finished runs. |
 | [`2026-11-14_missing_alleles_long_reads`](2026-11-14_missing_alleles_long_reads/README.md) | | What are the missing alleles that neither parent's reads carry? Read from the long reads each release was built from, and from the changed bases. |
+| [`2026-12-04_part_of_cells_label`](2026-12-04_part_of_cells_label/README.md) | | What does the label for missing alleles that part of the cells carry mark in the finished runs, and does it change a call of 0.1.0? A tabulation of the runs the rule was made on, so not a test of it. |
 
 Rung 0 (a synthetic trio) is the test suite, `tests/`. Rung 5 (agreement between assemblies of
 one person, without a truth genome) was run for one of its four people, with every threshold
@@ -30,7 +31,9 @@ which is the guide's rung 6, was not run.
    in which the method was shaped. Then the sensitivity record, and last the held-out test,
    which was run after the method had stopped changing. The record on missing alleles by the
    parents' reads came after that test and tabulates its runs and three older ones. The record
-   on what those alleles are followed it and adds the long reads of the two HPRC releases.
+   on what those alleles are followed it and adds the long reads of the two HPRC releases. The
+   record on the label `part_of_cells` came with 0.1.1 and tabulates the same runs once more; the
+   rule was made on them, so it is not a test.
 4. [`../docs/method.md`](../docs/method.md) for the method as built and
    [`../docs/thresholds.md`](../docs/thresholds.md) for every numeric choice and its origin.
 5. [`../NOTEBOOK.md`](../NOTEBOOK.md) for the order of events. Its entries were written the same
@@ -61,6 +64,8 @@ Every number in `../README.md`, with the table it is read from and what writes t
 | Strong missing-allele calls true 96% of the time, one-sided missing sequence 46% | `2026-11-13_hg002_assemblies/hprc_year2.missing_clusters.tsv` | `2026-11-13_hg002_assemblies/details.py` (the run needs `WITH_READS=1`) |
 | Strong missing-allele calls with k-mers in neither parent's reads: 7% on HG002, where the truth genome holds 51 of 71; 32% and 52% in the HPRC releases of HG01943 and NA19240, at read counts below one copy | `2026-11-14_missing_alleles_by_parent/clusters_by_parent.tsv`, `alleles_held.tsv`, `alleles_by_read_count.tsv` | `2026-11-14_missing_alleles_by_parent/tables.py` |
 | In the HPRC releases of HG01943 and NA19240 the long reads each was built from hold those alleles beside the release's sequence: a part of the long reads at one place at 275 of 276 and 441 of 460 events, nearly all at 2 of the 736 | `2026-11-14_missing_alleles_long_reads/long_reads_events.tsv`; how the two places of an event fall together in `long_reads_event_patterns.tsv`; the sorting was fixed in NOTEBOOK entry u before the reads were searched | `2026-11-14_missing_alleles_long_reads/fetch_long_reads.py` (fetches the reads at the placements from HPRC's public alignments), then `tables.py` in that folder |
+| 0.1.1 makes the calls of 0.1.0: 8,168 of 8,168 issues of the missing-k-mer channel in six finished runs | `2026-12-04_part_of_cells_label/against_0.1.0.tsv`, `runs.tsv` | `2026-12-04_part_of_cells_label/tables.py`, which makes the calls again from each run's stored tables with the function of 0.1.0 and with the current one |
+| The label `part_of_cells` marks 712 of the 736 events in neither parent's reads on two HPRC releases and no placement in a parent's reads; the long reads hold the allele beside the release's sequence at 694 of the 712, speak against the label at 4 of the 698 they can sort and are too few at 14; 535 of 1,085 and 884 of 1,258 high-confidence `MISSING_ALLELE` issues carry it | `2026-12-04_part_of_cells_label/events_by_long_reads.tsv`, `labelled_placements.tsv`, `planted_control.tsv`, `issues_with_and_without.tsv` | the same script; the rule was made on these runs, so the counts are in-sample |
 | Of the collapses missed in one assembly, how many show no departure in the reads | `2026-11-13_hg002_assemblies/hprc_year2.collapses.tsv` | `details.py` |
 | Whole-copy calls under 5 windows are mostly not confirmed | `2026-11-13_hg002_assemblies/hprc_year2.whole_copy_by_length.tsv` | `details.py` |
 | Planted errors found, by kind and size | `2026-11-13_planted_errors/sensitivity.tsv` | `scripts/eval_planted.py` |

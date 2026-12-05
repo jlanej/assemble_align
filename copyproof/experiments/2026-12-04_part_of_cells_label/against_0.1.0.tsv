@@ -1,0 +1,7 @@
+run	issues_by_0.1.0	issues_by_this_source	same_contig	same_start	same_end	same_class	same_role	same_confidence	same_score	same_channel	same_summary	summary_longer_and_begins_the_same	same_evidence	evidence_longer_and_begins_the_same	missing_alleles_in_neither_parents_reads	of_them_with_text_added	other_issues_with_text_added	labelled	labelled_by_0.1.0
+HG002_hprc_year2	1123	1123	1123	1123	1123	1123	1123	1123	1123	1123	1037	86	1037	86	86	86	0	72	0
+HG002_truth_genome	359	359	359	359	359	359	359	359	359	359	319	40	319	40	40	40	0	38	0
+HG01943_release	1783	1783	1783	1783	1783	1783	1783	1783	1783	1783	1051	732	1051	732	732	732	0	726	0
+NA19240_release	2136	2136	2136	2136	2136	2136	2136	2136	2136	2136	951	1185	951	1185	1185	1185	0	1167	0
+HG002_truth_genome_planted	493	493	493	493	493	493	493	493	493	493	453	40	453	40	40	40	0	38	0
+NA19240_release_planted	2274	2274	2274	2274	2274	2274	2274	2274	2274	2274	1090	1184	1090	1184	1184	1184	0	1166	0

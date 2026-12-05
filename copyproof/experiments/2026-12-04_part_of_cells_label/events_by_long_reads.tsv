@@ -1,0 +1,37 @@
+run	events_are	long_reads	events	labelled	of_them_at_every_strong_placement	not_labelled	not_labelled_a_kmer_in_a_parents_reads	not_labelled_read_count_at_one_copy_or_more	not_labelled_inside_a_missing_haplotype	not_labelled_its_placements_for_different_reasons
+NA19240_release	in neither parent's reads	no long read holds the allele	2	1	1	1	1	0	0	0
+NA19240_release	in neither parent's reads	a minority do	42	41	41	1	0	1	0	0
+NA19240_release	in neither parent's reads	about half do	399	383	382	16	4	5	7	0
+NA19240_release	in neither parent's reads	nearly all do	2	2	2	0	0	0	0	0
+NA19240_release	in neither parent's reads	too few reads to say	15	14	14	1	1	0	0	0
+NA19240_release	in neither parent's reads	all	460	441	440	19	6	6	7	0
+NA19240_release	in a parent's reads	no long read holds the allele	24	0	0	24	24	0	0	0
+NA19240_release	in a parent's reads	a minority do	19	0	0	19	19	0	0	0
+NA19240_release	in a parent's reads	about half do	68	0	0	68	68	0	0	0
+NA19240_release	in a parent's reads	nearly all do	79	0	0	79	79	0	0	0
+NA19240_release	in a parent's reads	too few reads to say	277	0	0	277	277	0	0	0
+NA19240_release	in a parent's reads	all	467	0	0	467	467	0	0	0
+HG01943_release	in neither parent's reads	no long read holds the allele	1	1	1	0	0	0	0	0
+HG01943_release	in neither parent's reads	a minority do	31	31	31	0	0	0	0	0
+HG01943_release	in neither parent's reads	about half do	244	239	239	5	0	2	3	0
+HG01943_release	in neither parent's reads	nearly all do	0	0	0	0	0	0	0	0
+HG01943_release	in neither parent's reads	too few reads to say	0	0	0	0	0	0	0	0
+HG01943_release	in neither parent's reads	all	276	271	271	5	0	2	3	0
+HG01943_release	in a parent's reads	no long read holds the allele	15	0	0	15	15	0	0	0
+HG01943_release	in a parent's reads	a minority do	3	0	0	3	3	0	0	0
+HG01943_release	in a parent's reads	about half do	458	0	0	458	458	0	0	0
+HG01943_release	in a parent's reads	nearly all do	227	0	0	227	227	0	0	0
+HG01943_release	in a parent's reads	too few reads to say	28	0	0	28	28	0	0	0
+HG01943_release	in a parent's reads	all	731	0	0	731	731	0	0	0
+both releases	in neither parent's reads	no long read holds the allele	3	2	2	1	1	0	0	0
+both releases	in neither parent's reads	a minority do	73	72	72	1	0	1	0	0
+both releases	in neither parent's reads	about half do	643	622	621	21	4	7	10	0
+both releases	in neither parent's reads	nearly all do	2	2	2	0	0	0	0	0
+both releases	in neither parent's reads	too few reads to say	15	14	14	1	1	0	0	0
+both releases	in neither parent's reads	all	736	712	711	24	6	8	10	0
+both releases	in a parent's reads	no long read holds the allele	39	0	0	39	39	0	0	0
+both releases	in a parent's reads	a minority do	22	0	0	22	22	0	0	0
+both releases	in a parent's reads	about half do	526	0	0	526	526	0	0	0
+both releases	in a parent's reads	nearly all do	306	0	0	306	306	0	0	0
+both releases	in a parent's reads	too few reads to say	305	0	0	305	305	0	0	0
+both releases	in a parent's reads	all	1198	0	0	1198	1198	0	0	0

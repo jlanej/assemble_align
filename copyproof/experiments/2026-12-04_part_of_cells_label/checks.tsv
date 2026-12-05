@@ -1,0 +1,7 @@
+run	labelled_issues	issues_where_both_terms_hold	label_is_both_terms_on_every_issue	labelled_issues_of_another_class	tally_of_the_function_agrees	labelled_and_half_or_more_of_the_kmers_in_a_parent	highest_read_count_of_a_labelled_issue	lowest_read_count_in_neither_parent_and_not_labelled_for_term_b	events_of_the_long_read_record_counted_the_same
+HG002_hprc_year2	72	72	True	0	True	0	12.0	14.0	
+HG002_truth_genome	38	38	True	0	True	0	13.0	15.5	
+HG01943_release	726	726	True	0	True	0	14.0	15.0	True
+NA19240_release	1167	1167	True	0	True	0	13.5	14.0	True
+HG002_truth_genome_planted	38	38	True	0	True	0	13.0	15.5	
+NA19240_release_planted	1166	1166	True	0	True	0	13.5	14.0	
