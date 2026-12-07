@@ -138,7 +138,7 @@
     <figcaption><b>Figure 4. HG01103: a rearrangement present in about 64% of cells.</b> <b>a,</b> Copy number on chromosome 2 in the segments between junctions. Black: NYGC 30x Illumina reads, from CRAM indexes. Orange: the trio assembly, both haplotypes. Red: segments lost in the rearranged cells. Chromosome 14 behaves the same way. <b>b,</b> The 16 junctions: supported by reads; present in the assembly sequence; inside a contig at least 100 kb long and at least 100 kb from its end; and visible in the published alignments to GRCh38.</figcaption>
   </figure>
   <p>Changes carried by part of the cells turn out to be common in the DNA behind released assemblies. Among copyproof's strong missing-allele calls on the HPRC releases of HG01943 and NA19240, 32% and 52% are alleles found in neither parent's reads, at read counts below one copy; on HG002 the share is 7%. The long reads those two releases were built from hold the allele beside the release's own sequence at 275 of 276 and 441 of 460 such events, as a change in part of the cells would. By its own reads, the release is not in error at those events. At 2 of the 736, nearly all long reads hold the allele, as an assembly error would.</p>
-  <p>A tool that audits releases therefore has to read the sequence itself, not only alignments. It also needs words for sequence that is real but present in only some cells, and for DNA samples that genuinely differ. copyproof does not yet have a class for changes in part of the cells, and HG01103 has not been run.</p>
+  <p>A tool that audits releases therefore has to read the sequence itself, not only alignments. It also needs words for sequence that is real but present in only some cells, and for DNA samples that genuinely differ. Since version 0.1.1 copyproof labels a missing allele as carried by part of the cells when its k-mers are in neither parent's reads and its read count is below one copy. A copy lost or gained in part of the cells, as in HG01103, still has no class, and HG01103 has not been run.</p>
 </section>
 
 <section id="what">
@@ -149,12 +149,12 @@
     <li><b>Extra copy</b><code>EXPANSION</code>: the release holds one more copy than the reads support, a false duplication</li>
     <li><b>Unsupported sequence</b><code>UNSUPPORTED</code>, <code>BASE_ERROR</code>: sequence, or a short run of k-mers, that no read holds</li>
     <li><b>Missing junction</b><code>MISSING_JUNCTION</code>: reads join this position to a distant one, and no sequence in the release holds that junction</li>
-    <li><b>Missing allele or sequence</b><code>MISSING_ALLELE</code>, <code>MISSING_SEQUENCE</code>: reads carry an allele, or run into sequence, found nowhere in the release</li>
+    <li><b>Missing allele or sequence</b><code>MISSING_ALLELE</code>, <code>MISSING_SEQUENCE</code>: reads carry an allele, or run into sequence, found nowhere in the release. With the parents' reads, an allele that neither parent has and that is read below one copy also carries the label <code>part_of_cells</code></li>
     <li><b>Missing haplotype</b><code>MISSING_HAPLOTYPE</code>: several nearby alleles of one haplotype are absent from the release</li>
     <li><b>Wrong parent</b><code>PHASE_SWITCH</code>, <code>MISPLACED_PIECE</code>: a stretch, or a whole scaffold piece, carries the other parent's k-mers (needs the parents' reads)</li>
     <li><b>Unsupported or false join</b><code>UNSUPPORTED_JOIN</code>, <code>FALSE_JOIN</code>: no long read links a gap, or sequence at a join is held by neither short nor long reads (needs long reads)</li>
     <li class="na"><b>Cannot assess</b><code>cannot_assess.bed</code>: about 11% of a genome (satellites, rDNA, large high-identity arrays, extreme GC), where copyproof says so rather than guessing</li>
-    <li class="todo"><b>Not yet: a change in part of the cells</b>a loss or gain carried by a fraction of the cells has no class, and falls among the depth anomalies</li>
+    <li class="todo"><b>Not yet: a copy lost or gained in part of the cells</b>a loss or gain carried by a fraction of the cells has no class, and falls among the depth anomalies</li>
   </ul>
   <p>Each issue comes with a confidence (high or low), a score, a one-sentence summary for a curator, the numbers behind it and an evidence card (Figure 5). It stays an issue until someone has looked. One copy too many in the assembly and one copy too few in the DNA that was read are the same observation, so an issue becomes an error only when the assembly's own long reads agree.</p>
   <figure>
@@ -238,13 +238,13 @@
 
 <section id="open">
   <h2><span class="n">7</span>What is open</h2>
-  <p>Work paused on 16 November 2026 for review. The open items, in order of how much each limits the results:</p>
+  <p>Work paused on 16 November 2026 for review and resumed on 4 December with the review's first two steps: the freeze of version 0.1.0 and the label of version 0.1.1. The open items, in order of how much each limits the results:</p>
   <ol class="plain">
-    <li><b>Precision on new people.</b> Whether a call is true has been measured only on HG002, and NA19240 was judged against other assemblies. HG00733, HG02818 and NA19036 also have HPRC and HGSVC3 assemblies, and the next step runs them at the frozen commit as part of a pilot scan of 20 samples. No second truth genome of HG002's grade was found.</li>
+    <li><b>Precision on new people.</b> Whether a call is true has been measured only on HG002, and NA19240 was judged against other assemblies. HG00733, HG02818 and NA19036 also have HPRC and HGSVC3 assemblies, and the next step runs them with the thresholds frozen, as part of a pilot scan of 20 samples. No second truth genome of HG002's grade was found.</li>
     <li><b>Collapses.</b> They are found less often than surplus copies (25–54% from 5 kb, against 73–79%), and collapses in sequence held 4 to 8 times are mostly missed. Long-read QC such as HMM-Flagger is better placed for them.</li>
-    <li><b>Changes in part of the cells.</b> They have no class yet, though they make up a third to a half of the strong missing-allele calls on two releases. HG01103, the second case, has not been run.</li>
+    <li><b>Changes in part of the cells.</b> Missing alleles of this kind make up a third to a half of the strong missing-allele calls on two releases. Since version 0.1.1 they carry a label, and the call itself is unchanged. The rule needs both parents' reads. It was made on the three people studied so far, where it marks 712 of the 736 such events on the two releases, so the pilot scan is its first test. A copy lost or gained in part of the cells still has no class, and HG01103, the second case, has not been run.</li>
     <li><b>Phasing on trio-phased releases.</b> The parent-of-origin check is not independent on assemblies phased with the parents' k-mers, and 120 of the 121 HPRC release-2 samples with both parents sequenced were assembled that way. There it finds what went wrong after phasing, such as HG01943's misplaced piece.</li>
-    <li><b>Decisions pending.</b> A rule that labels missing alleles found in neither parent, and three changes to the long-read audit that the planted joins suggest, which wait for version 0.2. Version 0.1.0 was frozen on 4 December 2026 with both threshold values as shipped (<code>min_seg_class</code> 20, <code>margin</code> 3). Since then the summary of such an allele says that it is not by itself an error of the release; the call is unchanged.</li>
+    <li><b>Decisions pending.</b> Whether the label should also use a release's own long reads, which waits for the pilot scan, and three changes to the long-read audit that the planted joins suggest, which wait for version 0.2. Version 0.1.0 was frozen on 4 December 2026 with both threshold values as shipped (<code>min_seg_class</code> 20, <code>margin</code> 3). Version 0.1.1, of 5 December, makes the same calls and adds the label.</li>
     <li><b>Not started.</b> The scan of whole releases, which is where prevalence will be measured; a pilot of 20 HPRC release-2 samples comes first.</li>
   </ol>
 </section>
@@ -252,7 +252,7 @@
 <section id="status">
   <h2><span class="n">8</span>Scope, status and how to follow</h2>
   <div class="status">
-    <div><b>Status</b>Working prototype (0.1.0), tested on public data in November 2026. It has not been released, and no release has been scanned.</div>
+    <div><b>Status</b>Working prototype (0.1.1), tested on public data in November 2026. It has not been released, and no release has been scanned.</div>
     <div><b>Scope</b>592 haplotypes: 462 from HPRC release 2 and 130 from HGSVC3. Parent-of-origin checks need both parents' reads, which 121 of 223 HPRC release-2 samples and 30 of 63 HGSVC3 samples in the 1000 Genomes set have.</div>
     <div><b>Sharing</b>Issues go to the HPRC and HGSVC teams as issues, and are called errors only once those teams agree.</div>
   </div>

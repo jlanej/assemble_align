@@ -18,16 +18,16 @@ The recommended order of work:
 4. A minimap2 sketching patch (F6).
 5. Then structural population-aware references (F3), assembler repairs (F4, F5) and population-scale ONT assembly (F7).
 
-## copyproof: where it stands (2026-11-16)
+## copyproof: where it stands (2026-12-07)
 
-[copyproof](copyproof/) audits released assemblies with the sample's own short reads, and optionally the parents' reads and long reads. It looks for copies that are missing, doubled or unsupported, sequence on the wrong haplotype, and read sequence the assembly lacks. It is a working prototype (0.1.0): a k-mer engine in Rust, a Python package and 38 tests. Measured on public data:
+[copyproof](copyproof/) audits released assemblies with the sample's own short reads, and optionally the parents' reads and long reads. It looks for copies that are missing, doubled or unsupported, sequence on the wrong haplotype, and read sequence the assembly lacks. It is a working prototype (0.1.1): a k-mer engine in Rust and a Python package, with 16 engine tests and 46 Python tests that run on every pull request. Version 0.1.0 is frozen at the thresholds that the test on NA19240 ran with; 0.1.1 makes the same calls and adds a label for missing alleles that part of the cells carry. Measured on public data:
 
 - **Truth genome.** On T2T-HG002 Q100, 0.11% of 20,237 duplication boundaries draw a flag; the target was at most 2%.
 - **Real assemblies.** On 13 HG002 assemblies scored against the truth, about 95% of high-confidence copy-number calls are confirmed (1,199 of 1,258 in twelve). Surplus copies of 5 kb and more are found 73–79% of the time, collapses 25–54%.
 - **Planted errors.** From 5 kb, it finds 46 of 47 false duplications, 25 of 28 deletions and 34 of 40 lost haplotypes. With long reads, it reports false joins at 23 of 24 inversion breakpoints.
 - **A second person.** With every threshold frozen and seven comparisons pushed beforehand, all seven hold on NA19240.
 - **HG01943.** All five defects are flagged, where the release's QC tracks flag 0 to 2. Two rules were added after a first run found 3 of 5.
-- **Open.** Precision has been measured on one person, and collapses are found less often than surplus copies. Changes carried by part of the cells have no class, and no release has been scanned.
+- **Open.** Precision has been measured on one person, and collapses are found less often than surplus copies. The label for alleles in part of the cells has not been tested on a person it was not made on, and a copy lost or gained in part of the cells has no class. No release has been scanned; a pilot of 20 samples comes first.
 
 Details are in [`copyproof/README.md`](copyproof/README.md), the [progress update](copyproof/UPDATE_2026-11-16.md) and the [landing page](docs/index.html).
 

@@ -72,6 +72,11 @@ Note:      written on the day, with the changes it describes and before they wer
            again: the tabulation makes the calls again from the stored tables of finished runs. HG002, HG01943
            and NA19240 had all been looked at for this question (entries t and u), and the terms of the rule
            come from them. Every count below is in-sample, and none was predicted before it was seen.
+           Added on 2026-12-07, after the commit (46849b6) and its runs on GitHub. By GitHub's record the
+           commit was pushed at 13:18:31 UTC on 2026-12-05 and merged at 13:25:41 UTC as 425f397, which
+           carries the tag `copyproof-0.1.1`. The workflow passed on the pull request and on `main`: 16 engine
+           tests and 46 Python tests, none skipped. The landing page and the README of the repository root,
+           named below as not changed, were brought up to date on 2026-12-07.
 Question:  the second step of the review (`UPDATE_2026-11-16.md`; D6): a rule that labels missing alleles that
            part of the cells carry. Which terms, what the label is in the outputs, which version carries it,
            and what it marks in the finished runs.
