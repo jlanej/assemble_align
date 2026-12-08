@@ -1,0 +1,19 @@
+table	compared	rows_in_the_stored_run	rows_with_every_request_answered	the_same	only_in_the_stored_run	only_with_every_request_answered	the_same_file_byte_for_byte
+unsupported_points.tsv	every column	3082	3082	3079	3	3	no
+joins.tsv	every column	55	55	55	0	0	yes
+cn_segments.tsv	every column	3441	3441	3441	0	0	yes
+depth_anomalies.tsv	every column	3166	3166	3166	0	0	yes
+hapmer_sequences.tsv	every column	129	129	129	0	0	yes
+hapmer_pieces.tsv	every column	88	88	88	0	0	yes
+hapmer_switches.tsv	every column	36	36	36	0	0	yes
+missing_clusters.tsv	every column	3812	3812	3812	0	0	yes
+issues.tsv	the call: sequence, place, class, role, confidence, score and channel	2970	2971	2970	0	1	no
+issues.tsv, of the missing-sequence channel (S2)	the call: sequence, place, class, role, confidence, score and channel	2136	2136	2136	0	0	no
+issues.tsv, of the copy-number channel and the hapmer channel (S1, S3)	the call: sequence, place, class, role, confidence, score and channel	252	252	252	0	0	no
+issues.tsv, made or changed with long reads (S4, S1+S4)	the call: sequence, place, class, role, confidence, score and channel	582	583	582	0	1	no
+issues.tsv	the call and the text of summary and evidence	2970	2971	2413	557	558	no
+NA19240_long.eval.cn_scores.tsv	every column	72	72	72	0	0	yes
+NA19240_long.eval.missing_clusters.tsv	every column	5	5	5	0	0	yes
+NA19240_long.eval.unread_kmers.tsv	every column	3	3	3	0	0	yes
+NA19240_long.eval.segments.tsv	every column	8981	8981	8981	0	0	yes
+NA19240_long.eval.cn_issues.tsv	every column but the issue's number in its list	115	115	115	0	0	no

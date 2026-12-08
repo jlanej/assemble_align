@@ -361,6 +361,15 @@ Next:      for a review to decide: whether such calls get a wording or a role of
 Note:      written within the hour of the runs, from the tables of the record
            (`experiments/2026-11-14_na19240_heldout`). Entry p fixed the test beforehand; nothing in it was
            changed afterwards except the additions it marks with their times.
+           Added on 2026-12-08: the record gave 2,970 issues for the run with long reads. In that run 3 of
+           3,082 requests to the alignment file had no answer; with every request answered the run gives
+           2,971, one high-confidence `BASE_ERROR` more. The record's README says so now ("Corrected on
+           8 December 2026"); its `long_answered.sh` made the run again on a copy with the frozen code. No
+           committed table was changed. Of the 51 that `tables.py` and `after.py` write, 46 came out byte
+           for byte when made again. The other five differ in 11 counts, all of them of the unread runs and
+           the issues they make, and in the times and the date of the run made again
+           (`long_answered_record.tsv`, `long_answered_cells.tsv`). This entry gives none of those numbers,
+           and its text stands as written.
 Question:  with every threshold fixed beforehand, do the results hold on a second person (GUIDE §8; D6)?
 Run:       `scripts/run_na19240_heldout.sh`, and `plant.sh`, `alt_settings.py`, `tables.py` and `after.py` of
            the record, with `src/` and `engine/` at commit 1465496. Inputs of

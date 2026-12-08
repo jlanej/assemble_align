@@ -63,3 +63,8 @@ a6f56407f92b02986fb8c4ad57f42beb45ebbde23c3333bb6ccbffdea65746ec  experiments/20
 # added 2026-11-14 11:57:39 CST: after.py once more (it now names the inputs under DATA in the copied run_*.json, so that no path of the machine goes into the repository) and the record
 ae43b5a16c42bfb256b8ad1acccfc03c7f190f394b9a8fa1cca9842586dc11b4  experiments/2026-11-14_na19240_heldout/after.py
 f9b1bfebff3254bba0271d921a39e26bb9c2a1056798c9ea969f644c1bbdf972  experiments/2026-11-14_na19240_heldout/README.md
+# added 2026-12-08 11:36:23 CST, 24 days after the test: a correction to one count of the run with long reads (README, "Corrected on 8 December 2026"). No script listed above was changed and no committed table: after.py has the checksum of 11:57:39 above, and tables.py, predictions.tsv and verdicts.tsv those of 11:56:52. New are the two scripts that made the run with long reads again on a copy, with every request to the alignment file answered, and their test; the README says what they found
+0b9812984a08638dcede6b852f4a22b9229a4e1e8605f30401eba6826d80f7da  experiments/2026-11-14_na19240_heldout/long_answered.sh
+0062202dd4a089913b76826555c907b751548bfd2092f4b77ca41da211c2171d  experiments/2026-11-14_na19240_heldout/long_answered.py
+0584845837aaac5521c881d5b8efd76c88775c9cf9cef014c7b08875b692bc0a  tests/test_long_answered.py
+0ec638f7a3e0747feea7235db535ab2608d550e709186e5612b1a878941421ef  experiments/2026-11-14_na19240_heldout/README.md
