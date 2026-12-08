@@ -246,7 +246,11 @@ release. 17 are new, 4 of them near the stretch homologous to an edit; on HG002 
 ## Reported without a prediction
 
 **Issues by class** (`issues_by_class.tsv`, beside HG01943 of rung 1). The scored run reports
-2,438 issues, the run with long reads 2,970.
+2,438 issues. The run with long reads reported 2,970 while 3 of its 3,082 requests to the
+alignment file had no answer, and reports 2,971 with every request answered
+(`long_answered_cells.tsv`). Corrected on 8 December 2026: this sentence first gave 2,970 as the
+count of the run with long reads. The table is still that of the stored run; "Corrected on
+8 December 2026" below says why.
 
 **Missing alleles.** Of 1,773 strong missing-allele calls, the Verkko assembly holds the k-mers of
 1,259, the hifiasm assembly of 1,211, both of 1,075 and either of 1,395 (79%;
@@ -295,7 +299,9 @@ scored run.
 
 **The run with long reads.** 25 joins through N have no linking read and 30 cannot be assessed.
 Of 3,000 runs of unread assembly k-mers the long reads carry 505, do not carry 519, are unclear
-at 1,973, and 3 could not be fetched (`runs.tsv`). The scores of this run as
+at 1,973, and 3 could not be fetched (`runs.tsv`). Added on 8 December 2026: asked again, the
+long reads are unclear at 2 of those 3 and do not carry the third, which makes 505, 520 and 1,975
+(`long_answered_places.tsv`, `long_answered_cells.tsv`). The scores of this run as
 `scripts/eval_assemblies.py` gives them (`na19240_long_cn_scores.tsv`: 76 high-confidence
 copy-number issues, 42 confirmed by `both`, 70 by the Verkko assembly) leave issues out: the
 script scores issues whose channel is exactly `S1`, and the long-read audit marks the 38 it looked
@@ -414,6 +420,79 @@ not another pedigree.
   corrected after the last run; `git diff a82fdbe` shows them.
 - A second genome with a near-truth assembly, I002C, was considered and not used: its public
   short reads are MGI and its parents' short reads are not public (`resources.tsv`).
+- Added on 8 December 2026: the run with long reads went on after 3 of its 3,082 requests to the
+  alignment file had failed, and its count of issues is one short of what the run gives with
+  every request answered. The next section says what was found and what was done.
+
+## Corrected on 8 December 2026: three requests of the run with long reads had no answer
+
+In a run with long reads the pipeline asks the alignment file about every run of unread assembly
+k-mers and about every copy-number loss, with one request per place: 3,082 places here. A request
+that fails marks its place `fetch_failed`, and the run goes on without asking again
+(`copyproof.joins.audit_points`). No wrong base and no false join is reported at such a place. In
+the run of 14 November 3 requests failed. The record gave that number and did not say that the
+count of issues depends on it. That was found on 7 December 2026, when a rehearsal for the pilot
+scan ran NA19240 again.
+
+`long_answered.sh` asked the three places again on a copy of the stored run, with the code of the
+frozen commit and the k-mers of the run. The record's driver then ran the pipeline on the copy,
+which takes the completed table as it takes any table of the same places and the same file, and
+`tables.py` and `after.py`, unchanged, made the record's tables again. The stored run was only
+read.
+
+```bash
+experiments/2026-11-14_na19240_heldout/long_answered.sh $D $D/work/rung6_answered
+```
+
+The script reads the remote alignment at the 3 places and at the 55 joins. Called again on the
+same folder, it reads nothing over the network and writes the same tables.
+
+| The run with long reads | Stored run | Every request answered |
+|---|---|---|
+| Requests without an answer | 3 | 0 |
+| Issues | 2,970 | 2,971 |
+| High-confidence `BASE_ERROR` | 560 | 561 |
+| Runs of unread k-mers that the long reads carry | 505 | 505 |
+| Runs that they do not carry | 519 | 520 |
+| Runs at which they are unclear | 1,973 | 1,975 |
+
+(`long_answered_cells.tsv` sets each committed cell that differs beside the one made again; 505
+is in `runs.tsv` and in `summary_long_answered.json`.)
+
+- **The three places** (`long_answered_places.tsv`). At two of them 1 and 0 long reads lie over
+  the unread k-mers, too few for an answer, and the audit calls them unclear: no issue. At the
+  third, `NA19240#2#JAHEOL020000043.1:989463-989539`, 8 long reads lie over the 6 unread k-mers
+  and carry none of them (a k-mer is carried when two reads hold it), and 6 alignments run
+  through: a high-confidence `BASE_ERROR`.
+- **The two runs** (`long_answered_run.tsv`). The other 3,079 answers are the same row in both
+  tables. All 2,970 issues of the stored run are in the new list as the same call (sequence,
+  place, class, role, confidence, score and channel), and the new list has the one issue more.
+  The 55 joins, which the pipeline asks about in every run, got the same answers; the
+  copy-number segments, the missing-sequence clusters, the hapmer tables and the scores of the
+  run are the same row for row. At 557 issues the text of `evidence` writes one whole number
+  differently (`8.0` in the stored list, `8` in the new one): the stored table had three rows
+  without that number.
+- **The record's tables** (`long_answered_record.tsv`). `tables.py` and `after.py` write 51
+  files. 46 came out byte for byte as committed: `verdicts.tsv`, `predictions.tsv`, every table
+  of the scored run, of the calibration, of the planted genome and of the Verkko assembly, every
+  `after_*` table, and the scores of the run with long reads. In the other five, 22 cells
+  differ: the 11 counts behind the table above, and 11 times and dates of the run made again.
+- **At HPRC's calls.** The new issue lies at no Flagger and no NucFlag call. The high-confidence
+  base errors at such calls stay at 19 and 331, now of 561 (`issues_at_published_calls.tsv`;
+  `long_answered_cells.tsv` lists one cell of that table).
+
+**What stands.** The seven declared comparisons and every count of the scored run are of the run
+without long reads, and their tables are among the 46. So are the copy-number counts of the run
+with long reads (76, 42 and 70 by the scoring script; 79, 44 and 72 with every channel counted):
+the three places were runs of unread k-mers, which do not enter them.
+
+**What was not replaced.** `runs.tsv`, `summary_long.json`, `run_long.json`,
+`issues_by_class.tsv` and `issues_at_published_calls.tsv` are those of the stored run, as
+`tables.py` writes them from it, and they hold that run's times. The run made again has its own
+summary and parameters (`summary_long_answered.json`, `run_long_answered.json`). It took 320 s,
+254 s of them in the audit with long reads, which asked about the 55 joins and read the 3,082
+places from the completed table: these are not the times of a run with long reads. The package
+is as it was: a run still does not ask again after a failed request.
 
 ## Files
 
@@ -432,3 +511,4 @@ not another pedigree.
 | `hapmers_against_hprc.py`, `verkko_hapmers_*.tsv` | the added run | `hapmers_against_hprc.py`; copied by `tables.py` |
 | `after.py`, `after_*.tsv` | descriptions added after the scored run was seen | `after.py` |
 | `summary_*.json`, `run_*.json` | each run's summary; its inputs and every parameter it ran with | the pipeline; copied by `tables.py`, and `after.py` names the inputs under `DATA` |
+| `long_answered.sh`, `long_answered.py`, `long_answered_*.tsv`, `summary_long_answered.json`, `run_long_answered.json` | added on 8 December 2026: the run with long reads with every request answered, beside the stored run and the committed tables | `long_answered.py`; the summary and the parameters by the pipeline, copied by it |

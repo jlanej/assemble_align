@@ -1,0 +1,7 @@
+name	contig	start	end	table	reads	long_reads_over	spanning	spanning_mapq	clipped	kmers	kmers_carried	verdict	long_read_kmers	issue_at_this_place
+run732	NA19240#1#JAHEOM020000010.1	3594713	3594812	stored run	0		0	0	0	0	0	fetch_failed	fetch_failed	none
+run732	NA19240#1#JAHEOM020000010.1	3594713	3594812	every request answered	3	1	1	1	0	11	0	unclear	unclear	none
+run1376	NA19240#2#JAHEOL020000062.1	1147	1230	stored run	0		0	0	0	0	0	fetch_failed	fetch_failed	none
+run1376	NA19240#2#JAHEOL020000062.1	1147	1230	every request answered	0	0	0	0	0	8	0	unclear	unclear	none
+run2314	NA19240#2#JAHEOL020000043.1	989463	989539	stored run	0		0	0	0	0	0	fetch_failed	fetch_failed	none
+run2314	NA19240#2#JAHEOL020000043.1	989463	989539	every request answered	10	8	6	6	0	6	0	spanned	not_carried	BASE_ERROR, high, score 6.0, S1+S4 (cp002937)
