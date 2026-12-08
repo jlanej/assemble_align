@@ -166,3 +166,4 @@ fd19e934a98a996e17625f0cd397a45fd2b75d5bd3f48290a5d6bb56d7da2e42  experiments/20
 e056a99dc83ed905091c8f19e4c02aa692d0ca005db800cdb25b622c63e31dea  ../data/sample_overlap.tsv
 86ea685112b2ba93559056a2aa219e2f7532d075fdd35131f08595b127d02e4e  NOTEBOOK.md entry p (unchanged since 2026-11-14)
 feeca50c37efa52efcc9491a582a11e9355277a11292a81cf3562eea7cfa835b  engine/target/release/cpk (built from the tag; not in git)
+# added 2026-12-08 11:59:06 CST, after the push: commit e5e5ac8 reached GitHub at 2026-12-08T17:58:45Z by GitHub's activity record (branch_creation of refs/heads/claude/copyproof-pilot-scan, from nothing to e5e5ac8). All 63 files of the block above are in that commit with the checksums given there. No pilot sample had been downloaded or opened at that time. This line changes no declared file
