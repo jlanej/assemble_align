@@ -1,0 +1,7 @@
+genome	calls	asked	the long reads show it	the long reads do not show it	cannot say
+HG002, the truth genome with planted errors	high-confidence MISSING_HAPLOTYPE issues at the homologous place of an overwritten stretch	11	10	1	0
+HG002, the truth genome with planted errors	high-confidence MISSING_HAPLOTYPE issues at a planted deletion or overwritten stretch	30	30	0	0
+HG002, the truth genome with planted errors	high-confidence MISSING_HAPLOTYPE issues elsewhere, where no long read was fetched: the truth genome's own calls	24	0	0	24
+HG002, the truth genome's own run	high-confidence MISSING_HAPLOTYPE issues: calls on a genome taken as right	21	3	15	3
+HG002, the truth genome's own run	high-confidence MISSING_ALLELE issues: calls on a genome taken as right	62	42	20	0
+HG002, the truth genome's own run	high-confidence BASE_ERROR issues: calls on a genome taken as right	2	2	0	0

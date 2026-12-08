@@ -1,0 +1,7 @@
+genome	reads	regions	bases_asked_for	records	seconds	started
+NA19240	reads_at_copies	1067	7559695	23284	660.0	2026-12-07 15:34:01 CST
+NA19240	reads_at_placements	2050	492577	27723	1337.6	2026-12-07 15:06:06 CST
+HG01943	reads_at_copies	1074	14036011	52845	932.6	2026-12-07 18:26:16 CST
+HG01943	reads_at_placements	1859	456536	42971	1144.9	2026-12-07 18:02:06 CST
+HG002, the truth genome's own run	reads_at_copies	366	2231128	16428	243.2	2026-12-07 13:44:41 CST
+HG002, the truth genome's own run	reads_at_placements	219	60590	5085	131.2	2026-12-07 16:53:09 CST

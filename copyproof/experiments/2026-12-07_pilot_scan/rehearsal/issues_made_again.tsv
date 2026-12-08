@@ -1,0 +1,14 @@
+sample	run	stored_run	issues	issues_in_the_rehearsal	issues_in_the_stored_run	the_same_call	only_in_the_rehearsal	only_in_the_stored_run
+NA19240	short	DATA/work/rung6/NA19240_short	every issue	2438	2438	2438	0	0
+NA19240	short	DATA/work/rung6/NA19240_short	of the missing-sequence channel (S2)	2136	2136	2136	0	0
+NA19240	short	DATA/work/rung6/NA19240_short	of the copy-number channel and the hapmer channel (S1, S3)	302	302	302	0	0
+NA19240	short	DATA/work/rung6/NA19240_short	made or changed with long reads (S4, S1+S4)	0	0	0	0	0
+NA19240	long	DATA/work/rung6/NA19240_long	every issue	2971	2970	2970	1	0
+NA19240	long	DATA/work/rung6/NA19240_long	of the missing-sequence channel (S2)	2136	2136	2136	0	0
+NA19240	long	DATA/work/rung6/NA19240_long	of the copy-number channel and the hapmer channel (S1, S3)	252	252	252	0	0
+NA19240	long	DATA/work/rung6/NA19240_long	made or changed with long reads (S4, S1+S4)	583	582	582	1	0
+HG01943	long	DATA/work/hprc_r2/HG01943	every issue	2737	2737	2737	0	0
+HG01943	long	DATA/work/hprc_r2/HG01943	of the missing-sequence channel (S2)	1783	1783	1783	0	0
+HG01943	long	DATA/work/hprc_r2/HG01943	of the copy-number channel and the hapmer channel (S1, S3)	232	232	232	0	0
+HG01943	long	DATA/work/hprc_r2/HG01943	made or changed with long reads (S4, S1+S4)	722	722	722	0	0
+HG01943	short	DATA/work/hprc_r2/HG01943 (with long reads)	of the missing-sequence channel (S2)	1783	1783	1783	0	0

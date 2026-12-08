@@ -1,0 +1,7 @@
+sample	answer	high_confidence_collapses	below_the_release_by_the_whole_release	with_a_depth_of_the_locus	below_the_release_by_the_depth_of_the_locus
+NA19240	cannot say	4	0	4	2
+NA19240	the long reads do not show it	4	3	0	0
+NA19240	the long reads show it	4	0	3	0
+HG01943	cannot say	7	2	6	4
+HG01943	the long reads do not show it	20	15	11	3
+HG01943	the long reads show it	9	0	3	0

@@ -1,0 +1,11 @@
+genome	calls	of	rule	asked	the long reads show it	the long reads do not show it	cannot say	long_read_count_of_one_copy
+HG002, the truth genome's own run	copy-number issues of either confidence: calls on a genome taken as right	every call	both measures	49	0	18	31	34.0
+HG002, the truth genome's own run	copy-number issues of either confidence: calls on a genome taken as right	high confidence	both measures	4	0	0	4	34.0
+HG002, the truth genome's own run	copy-number issues of either confidence: calls on a genome taken as right	low confidence	both measures	45	0	18	27	34.0
+HG002, the truth genome's own run	copy-number issues of either confidence: calls on a genome taken as right	every call	the first measure alone	49	30	15	4	34.0
+HG002, the truth genome's own run	copy-number issues of either confidence: calls on a genome taken as right	high confidence	the first measure alone	4	4	0	0	34.0
+HG002, the truth genome's own run	copy-number issues of either confidence: calls on a genome taken as right	low confidence	the first measure alone	45	26	15	4	34.0
+HG002, the truth genome with planted errors	high-confidence copy-number issues at planted errors: true calls	every call	both measures	40	32	0	8	34.0
+HG002, the truth genome with planted errors	high-confidence copy-number issues at planted errors: true calls	high confidence	both measures	40	32	0	8	34.0
+HG002, the truth genome with planted errors	high-confidence copy-number issues at planted errors: true calls	every call	the first measure alone	40	36	0	4	34.0
+HG002, the truth genome with planted errors	high-confidence copy-number issues at planted errors: true calls	high confidence	the first measure alone	40	36	0	4	34.0

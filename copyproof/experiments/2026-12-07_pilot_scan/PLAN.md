@@ -1,0 +1,593 @@
+# Pilot scan of 20 HPRC release-2 samples: the plan
+
+Written on 2026-12-07, with [`PREREGISTRATION.md`](PREREGISTRATION.md), and committed with it on
+2026-12-08. That file says what is declared; this one says how the pilot is run: the order of
+work, the downloads, the disk, the time, the driver, where outputs go, and what is still to
+decide. When the two were committed, nothing of a pilot sample had been downloaded or opened.
+
+The pilot is step 3 of [`../../UPDATE_2026-11-16.md`](../../UPDATE_2026-11-16.md). The full scan of
+the releases is not part of it.
+
+## The order of work
+
+| | What | Needs |
+|---|---|---|
+| 0 | **Rehearsal** on the two people already run, NA19240 and HG01943, and on the truth genome. The driver and every script of this folder run end to end with 0.1.1; no pilot sample is touched. | done on 2026-12-07 ("What the rehearsal found") |
+| 1 | The pre-registration is **committed and pushed**, with the anchors of the rehearsal in it. Its time is read from GitHub's activity record and logged in `prereg.sha256` with the checksum of every declared file. | the maintainer's word, given on 2026-12-08 |
+| 2 | **Part 1:** the driver runs the first five samples, one after the other, and stops. | permission for 218.3 GiB of downloads; 15 to 20 hours |
+| 3 | Part 1 is scored as declared, the review is drawn and made, and the record of part 1 is written. | the maintainer's word before any commit |
+| 4 | **Part 2:** the other fifteen samples. | the maintainer's word, and permission for 686.3 GiB of downloads; 38 to 49 hours |
+| 5 | The record is completed with part 2; a notebook entry; "What is open". | the maintainer's word before any commit |
+
+The pilot was planned as one run of 20. On 2026-12-07 the maintainer asked to start with five. The
+five are the first of the order that was already fixed: the three named samples, which hold all of
+rung 5 and the phase audit, and the first two of the draw. The pre-registration says what follows
+from seeing part 1 before part 2 runs (its section 1, "Two parts").
+
+### Step 0: the rehearsal
+
+No run of 0.1.1 on real data exists, and the driver, `adjudicate.py`, `review.py` and `tables.py`
+are new. Before anything is pushed they are run where the outcome is known:
+
+- **NA19240, through every stage of a named sample** (`scripts/run_pilot.py DATA --rehearsal
+  --samples rehearsal_samples.tsv --downloads rehearsal_downloads.tsv --work pilot_rehearsal`).
+  Her files are on the drive. Expected: the issue list and the seven numbers of the held-out
+  record (46 of 81, 2 of 14, 64 of 76, 47 of 48, 28 of 31, 41 of 43, 8 of 12), the label's counts
+  of its record (884 labelled high-confidence missing alleles; 424 of 427 sorted labelled events
+  beside the release's sequence), and the Verkko audit's 13 calls with 7 confirmed. A difference is
+  a fault of 0.1.1 or of the driver, and stops the work before the push.
+- **HG01943, through every stage of a drawn sample**, with its reads counted again: the first run
+  of the stages `check` and `count` as the pilot will use them.
+- **The copy check where calls are false**: `adjudicate.py` on the truth genome's own run, with
+  the public HiFi alignment of HG002 read by region.
+
+What the rehearsal gives the pre-registration, before the push: the counts per haplotype of 3.1
+with 0.1.1 and without long reads; the answers of the long-read check on two releases, for every
+class; and how often the copy check shows a call on a genome where the calls are false. These are
+in-sample numbers and are named so. Where a script of this folder needed a repair, it was repaired
+before the push, and "What the rehearsal found" says what changed.
+
+It ran on 2026-12-07, in a folder of its own (`DATA/work/pilot_rehearsal`). The driver's stages
+took 4.5 hours over the two samples, and at its fullest the rehearsal held about 100 GiB
+("Time and disk, as measured"). Every large file it needed was on the drive
+(`rehearsal_downloads.tsv`). It fetched two tables of HPRC's Flagger calls for NA19240, 15 kB
+together, which are on the drive under other names, and it read regions of three public
+alignments (NA19240, HG01943, HG002).
+
+The driver's stage `clean` then removed the eight large files that the driver had made, 89.5 GiB
+(`rehearsal/removed_by_the_clean.tsv`), and nothing else: the CRAMs and every database of the
+earlier records were kept as not its own. The two Flagger tables were removed by hand. 11.5 GiB
+of run directories, fetched long reads, cards and tables stay in the rehearsal's folder until
+part 1 starts.
+
+### Steps 2 and 4: the pilot
+
+    scripts/run_pilot.py DATA --first 5        # part 1
+    scripts/run_pilot.py DATA                  # part 2, on the maintainer's word
+
+`DATA` is the data root. The driver takes the samples of `samples.tsv` in order and runs, for
+each, the stages of the table below. It can be stopped at any time and started again with the same
+command. The second command goes through the first five again, finds them done, and runs on.
+
+| Stage | What | Samples |
+|---|---|---|
+| `fetch` | the release, the CRAMs, and for a named sample its HGSVC3 assemblies | all |
+| `check` | every FASTA and CRAM against its published MD5 | all |
+| `count` | the reads' k-mers, each person once; a parent's CRAM is removed when its database is written | all |
+| `labels` | exact k-mer counts of the two HGSVC3 assemblies | named |
+| `short` | the scored run | all |
+| `labelscan` | the release scanned once more with the two label sets | NA19036 |
+| `score` | `scripts/eval_assemblies.py` | named |
+| `long` | the run with the release's own long reads; places at which a request to the alignment failed are asked again (`complete_fetches.py`), and the issue list is made from the completed table | all |
+| `score_long` | the same scores for that run, as scored and with every channel counted | named |
+| `adjudicate` | `adjudicate.py`: what the long reads hold at every high-confidence issue | all |
+| `review` | `review.py candidates`, and the cards of those issues | all |
+| `plant` | HPRC's annotation and calls are fetched; errors are planted, run and scored | named |
+| `verkko` | the hapmer audit on the HGSVC3 Verkko assembly | HG00733, HG02818 |
+| `tables` | `tables.py sample`: the sample's small tables | all |
+| `clean` | the sample's large files are removed, when the sample after it has finished | all |
+
+**Progress is reported** to the maintainer after the rehearsal, after each named sample, at the
+end of part 1, in part 2 after every fourth sample, and at once when a stage fails, a checksum does
+not match or the drive falls under its floor.
+
+## What was tried before the plan was written
+
+On finished runs only, with reads already on the drive; nothing was fetched and nothing was
+written to the data drive.
+
+| Tried | Result |
+|---|---|
+| `draw.py`, twice | the same 17 samples and the same two tables, byte for byte |
+| `downloads.py` on NA19240 and HG01943 | 33 of its files are on the drive under the same path, all of the size it lists; the 12 MD5 sums that the held-out record also lists are the same |
+| The engine built from the tag (`cargo build --release --locked`) | the same binary, by SHA-256, as the one every earlier run used |
+| `adjudicate.py`, alleles, on NA19240's scored run with the long reads of the record of 2026-11-14 | all 3,812 rows of the cluster table recovered the same; the 927 events fall in the groups of that record's table, cell by cell (2, 42, 399, 2, 15 in neither parent's reads; 24, 19, 68, 79, 277 in a parent's) |
+| `adjudicate.py`, copies as first written (one measure of one copy), on the truth genome with planted errors and real HiFi reads | the count of one copy is 34; of 40 high-confidence copy-number issues at planted errors whose k-mers all lie where reads had been fetched, the long reads show 36, 4 are "cannot say", none is "not shown"; of 39 control windows taken as calls of one copy fewer or more, none is shown |
+| `review.py candidates` on NA19240 | 94 issues named for the review, by class and answer |
+| `scripts/run_pilot.py --dry-run` | every command of a drawn sample and of NA19036 printed |
+
+Not tried when the plan was written: the driver on real data; `adjudicate.py` on a remote
+alignment; its rules for missing haplotypes, base errors, junctions and pieces where the answer is
+known; the copy check on false calls and at lower long-read depth; `tables.py`; `review.py select`.
+
+## What the rehearsal found
+
+Everything in this section happened before the push, on people that had been run before; no pilot
+sample was touched. The tables are in `rehearsal/` (`rehearsal.py DATA --trials --databases` wrote
+them, while the rehearsal's large files were on the drive).
+
+### NA19240 gives back the earlier records
+
+| Compared with the stored runs and tables | Result |
+|---|---|
+| The scored run's issue list | 2,438 issues, each the same call: sequence, place, class, role, confidence, score and channel |
+| The seven numbers of the held-out record | the same: 46 of 81, 2 of 14, 64 of 76, 47 of 48, 28 of 31, 41 of 43, 8 of 12; the scorer's table and the table of planted errors are the stored ones, cell by cell |
+| The label | the same: 1,258 high-confidence missing alleles, 884 of them labelled; 1,167 labelled issues in the list |
+| The events by what the long reads hold, read remotely this time | the published table, cell by cell (927 events) |
+| The hapmer audit on the Verkko assembly | every row of its summary: 65 calls, 13 with 10 sites or more, 7 of them confirmed, none contradicted |
+| The run with long reads | every one of the stored run's 2,970 calls, and one more (next section); with every channel counted 79 high-confidence copy-number issues, 44 confirmed by both assemblies, 72 by the Verkko assembly, as the record has it |
+
+`rehearsal/checks.tsv` holds every number, `rehearsal/issues_made_again.tsv` the issue lists call
+by call.
+
+### HG01943 gives back its stored run
+
+HG01943 went through every stage of a drawn sample, with its three read sets checked and counted
+again. Its stored run of 13 November is of 0.1.0 and was made with long reads. So the issue lists
+are compared call by call without the label, and the label with its own record.
+
+| Compared with the stored run and tables | Result |
+|---|---|
+| The files | all five match their published MD5 |
+| The three counts | as many reads as the NYGC index lists, and as on 13 November: 737,107,244, 775,489,180 and 794,657,308 |
+| The run with long reads | 2,737 issues, each the same call as in the stored run |
+| The missing-sequence channel of the scored run | 1,783 issues, each the same call |
+| The label | the same: 1,085 high-confidence missing alleles, 535 of them labelled; 726 labelled issues in the list |
+| The events by what the long reads hold | the label record's table, cell by cell (1,007 events) |
+| The places asked of the long reads | 2,235, and no request failed |
+
+All 95 numbers that an earlier record gives for the two people come out the same
+(`rehearsal/checks.tsv`).
+
+### Requests that fail, and what the driver does about them
+
+In a run with long reads copyproof asks the alignment file about every run of assembly k-mers that
+no short read holds and about every copy-number loss: 3,082 places on NA19240, one request each. A
+request that fails marks its place `fetch_failed`, and the run goes on without asking again
+(`copyproof.joins.audit_points`). At such a place no wrong base and no false join is reported, and
+a copy-number issue stays as the short reads left it.
+
+- In the rehearsal 10 places failed, 9 of them copy-number losses
+  (`rehearsal/places_asked_again.tsv`). In the stored run of 14 November 3 other places had
+  failed. The other 3,069 rows of the two tables are the same, cell by cell
+  (`rehearsal/places_asked_of_the_long_reads.tsv`).
+- Between the two runs the 13 places changed five issues
+  (`rehearsal/issues_that_failed_requests_changed.tsv`): a base error in each run that the other
+  did not have; a surplus copy of high confidence that the stored run had lowered to low; one of
+  low confidence that only the stored run had marked as carried by the long reads; and one that
+  only the stored run had dropped. That is why the first pass counted 80, 45 and 73 where the
+  record has 79, 44 and 72. (Its issue list is kept; its score files were replaced by those of the
+  second pass.)
+- The driver now asks failed places again (`complete_fetches.py`) and lets the pipeline make the
+  issue list from the completed table. It uses the package's own function and the k-mers the
+  package asks about; before it replaces a row it makes those k-mers again for every place on the
+  same sequences and compares their number with the table's (177 of 177 the same on NA19240).
+  Nothing under `src/` changes.
+- All 10 places were answered at the first asking. Wherever the stored run had an answer (3,079
+  places), the completed table has the same row, cell by cell. The issue list made from it holds
+  the stored run's 2,970 calls and one high-confidence `BASE_ERROR` more, at a place where the
+  stored run's own request had failed.
+- On HG01943 no request failed in the rehearsal. Its stored run of 13 November had one failed
+  place, a run of unread k-mers. Asked now, the long reads carry its k-mers, which makes no issue;
+  the other 2,234 rows are the same, cell by cell, and so are the two issue lists.
+
+What this means for the earlier records, none of which is changed here:
+
+- The seven declared comparisons of the held-out record, and every count of its scored run, stand.
+  They are of the run without long reads.
+- The copy-number counts of its run with long reads (79, 44 and 72) stand as well: its three
+  failed places were runs of unread k-mers, which do not enter them.
+- **The count of that run's issues was one short:** the record gave 2,970, and with every request
+  answered the run gives 2,971, one high-confidence wrong base more. The record was corrected on
+  2026-12-08, in a change of its own ("Follow-ups" below).
+- HG01943's run of 13 November had one failed place. Answered, it changes no issue.
+- A retry inside the package is a change to the package, and is listed there too.
+
+The stages that read a remote file (`fetch`, `long`, `adjudicate`) are now tried three times
+before their failure stops the driver.
+
+### Two counts of one read file are not the same, k-mer for k-mer
+
+HG01943's three read sets were counted again with the command of 13 November, from the same
+files. Each count holds as many reads as before. The databases differ
+(`rehearsal/read_databases_compared.tsv`; `rehearsal/read_databases_kmers_that_differ.tsv` lists
+the k-mers; `rehearsal.py --databases` reads both databases whole and walks them side by side):
+
+| | HG01943 | HG01942 | HG01941 |
+|---|---|---|---|
+| k-mers in the database of the rehearsal | 672,343,851 | 677,244,091 | 685,375,920 |
+| k-mers in the database of 13 November | 672,343,851 | 677,244,127 | 685,375,913 |
+| in both, with the same count | 672,343,750 | 677,243,940 | 685,375,774 |
+| in both, with counts one apart | 59 | 103 | 79 |
+| only in the rehearsal's, each with a count of 2 | 42 | 48 | 67 |
+| only in that of 13 November, each with a count of 2 | 42 | 84 | 60 |
+
+So 143 to 235 k-mers of some 680 million differ between two counts of one file: by one in their
+count, or kept in one database only at the lowest count a database keeps.
+
+`cpk count` keeps a k-mer from its second sighting and remembers first sightings in a filter that
+its threads share (`../../docs/method.md`, section 1; `engine/src/count.rs`). What the filter
+answers for a k-mer can therefore depend on the order in which the threads reach the reads. The
+count of 13 November ran with 6 threads and the rehearsal's with 10. Whether two counts with the
+same number of threads differ was not tried.
+
+- Nothing in the issue lists moved: HG01943's 2,737 issues are the same calls with either set of
+  databases.
+- In the pilot every read set is counted once, and every run of a sample reads that one count. A
+  drawn sample whose databases have gone and that has to be run again gets a new count.
+- `docs/method.md` says that counts are exact but for the filter's false positives. It does not say
+  that two counts can differ; that is listed under "Follow-ups".
+
+### The copy check has a second measure
+
+The first step of the rehearsal was the copy check on the truth genome's own run, where every call
+is on a genome taken as right (`rehearsal/copy_check_trials.tsv`). As first written, the check
+showed 30 of its 49 copy-number issues, all 4 of high confidence among them. At those places the
+long reads are thin on every copy of the stretch, as the short reads are; the truth genome is not
+wrong there. A measure that sets an issue's k-mers against ordinary sequence of the whole release
+cannot tell that from a copy too many.
+
+The check now has a second measure: the k-mers that the release holds once inside the same
+stretches give the depth of the locus itself, and a call is shown only when the two measures do not
+speak against each other (pre-registration, section 4.1). With it, none of the 49 is shown, 18 are
+not shown and 31 are "cannot say". At the planted errors it shows 32 of 40 where the first measure
+alone showed 36, and still none is "not shown". The rule was changed on these two sets of calls, so
+neither tests it.
+
+NA19240 is the first data the changed rule was not changed on. Her 81 high-confidence copy-number
+issues, by what the two HGSVC3 assemblies hold (`rehearsal/copy_check_beside_the_other_assemblies.tsv`):
+
+| The two HGSVC3 assemblies | Issues | Shown | Not shown | Cannot say | Shown by the first measure alone |
+|---|---|---|---|---|---|
+| both confirm it | 46 | 36 | 2 | 8 | 39 |
+| one confirms it | 29 | 15 | 2 | 12 | 23 |
+| neither confirms it | 6 | 1 | 1 | 4 | 3 |
+
+The first measure alone shows 65 of the 81 and the two together 52. The difference is 3 among the
+issues that both assemblies confirm and 10 among the others.
+
+By class the check is uneven. Of the 68 surplus copies it shows 47, and 46 of those are confirmed
+by one assembly or both. Of the 12 collapses it shows 4 and does not show 4, and all 8 are
+confirmed by one assembly or both: for a collapse, "not shown" has not gone with a call that the
+other assemblies contradict. The pre-registration says so (section 4.1).
+
+HG01943 has no other assemblies. Of its 36 high-confidence collapses the check shows 9 and does
+not show 20. At 15 of those 20 the first measure is below zero: the long reads hold the stretch's
+k-mers at fewer copies than the release does, where the short reads count more (3 of the 4 not
+shown on NA19240; `rehearsal/collapses_by_the_two_measures.tsv`). The check cannot say which kind
+of read is right there. Collapses are among the cards of the review.
+
+One case had no rule: an issue at whose locus the release holds 20 k-mers or more once, half or
+more of which are in no long read. No depth can be taken there, and the first measure is not to
+be trusted there either. It is now "cannot say" (one issue of NA19240, which was "cannot say"
+before as well; no answer of the two trials changed).
+
+### The check of missing haplotypes, where the answer is known
+
+The truth genome with planted errors has long reads aligned to it within 50 kb of every planted
+error (record of 2026-11-13). `adjudicate.py` was put to the 65 high-confidence
+`MISSING_HAPLOTYPE` issues of its run (`rehearsal/haplotype_check_at_planted_errors.tsv`,
+`rehearsal/allele_check_trials.tsv`):
+
+| High-confidence missing haplotypes of the planted genome | Issues | Shown | Not shown | Cannot say |
+|---|---|---|---|---|
+| at a planted deletion or overwritten stretch | 30 | 30 | 0 | 0 |
+| at the homologous place of an overwritten stretch | 11 | 10 | 1 | 0 |
+| elsewhere, where no long read was fetched: the truth genome's own calls | 24 | 0 | 0 | 24 |
+
+The one that is not shown lies at the homologous place of a 10-kb overwritten stretch. The
+pipeline names both places, because both now hold the same sequence; the long reads there are
+longer than the stretch, lie on the right haplotype by their flanks, and hold the release's
+sequence. The answer is right for that place.
+
+The same rules were put to the truth genome's own run, whose calls are on a genome taken as
+right. The public alignment of its HiFi reads was read at 219 places, in 131 seconds
+(`rehearsal/remote_fetches.tsv`; the answers in `rehearsal/allele_check_trials.tsv` and
+`rehearsal/haplotype_check_on_the_truth_genome.tsv`):
+
+| High-confidence calls of the truth genome's own run | Issues | Shown | Not shown | Cannot say |
+|---|---|---|---|---|
+| `MISSING_HAPLOTYPE` | 21 | 3 | 15 | 3 |
+| `MISSING_ALLELE` | 62 | 42 | 20 | 0 |
+| `BASE_ERROR` | 2 | 2 | 0 | 0 |
+
+- **Missing haplotypes.** 15 of the 18 that get an answer are not shown. Of the 3 that are shown,
+  2 lie inside an interval of the truth genome's own list of known issues
+  (`DATA/hg002/annot/hg002v1.1_issues.v4.bed`) and the third 14 kb from one; none of the other 18
+  lies inside one. With the planted errors, this is the first trial of that rule on both sides:
+  true calls shown, calls on a genome taken as right mostly not.
+- **Missing alleles.** At 42 of the 62 the long reads hold the allele: a minority or about half of
+  them, never nearly all. Part of the reads of both kinds hold sequence that the truth genome
+  lacks. For a missing allele "shown" therefore does not say that the release is wrong, which the
+  pre-registration states for this class.
+- **Base errors.** At both, nearly all long reads hold the reads' allele.
+
+### The two releases, class by class
+
+The answers of the long-read check on NA19240 and HG01943, for every class, are in the
+pre-registration (section 4.1) and in `rehearsal/adjudication.tsv`. Two things in them were not
+known before:
+
+- **Base errors depend on the depth of the long reads.** On NA19240, at a count of 17 per copy,
+  60 of 76 lie where fewer than 10 long reads can be sorted. On HG01943, at 32, it is 9 of 42, and
+  the other 33 are all shown.
+- **The declared check and the package's own rule differ at 8 of those 33**
+  (`rehearsal/base_errors_by_two_checks.tsv`). There 26 to 33 long reads hold the reads' allele
+  and 2 to 8 the release's sequence. The declared check goes by the share and answers "shown"; the
+  package's rule finds the release's k-mers in long reads and calls them carried. Both are
+  reported side by side in the pilot, as declared.
+
+In ordinary sequence taken as a call, the copy check shows none of 124 windows on NA19240 and
+none of 89 on HG01943, in either direction (`rehearsal/controls_as_calls.tsv`).
+
+### What was changed in the scripts of this folder
+
+All of it before the push, and none of it under `src/` or `engine/`:
+
+- `adjudicate.py`: the second measure of the copy check, and "cannot say" where the locus gives no
+  depth (above).
+- `scripts/run_pilot.py` and `complete_fetches.py`: failed places are asked again, and a stage that
+  reads a remote file is tried three times (above).
+- `tables.py`: the answers on missing alleles and haplotypes are also counted place by place
+  (`locus`, `twin`), and each run with long reads lists how many places were asked again.
+- `budget.py`: the sizes measured in the rehearsal (below).
+
+`tables.py pilot` and `review.py select` were run on the two samples as if they were a pilot of
+two: every table of the record was written, and 115 cards were drawn.
+
+### Time and disk, as measured
+
+The driver's own list of the stages it finished is `rehearsal/stages_as_they_ran.tsv`, with the
+seconds of each and the free space after it; `rehearsal/remote_fetches.tsv` has the fetches of
+long reads.
+
+| Stage | NA19240, as a named trio | HG01943, as a drawn sample |
+|---|---|---|
+| `check` | 139 s | 123 s |
+| `count` | on the drive | 2,175 s: 722, 720 and 731 s for the three people |
+| `labels` | on the drive | |
+| `short` | 973 s | 912 s |
+| `score` | 133 s | |
+| `long` | 1,712 s for 3,082 places; 567 s more to ask 10 of them again and to make the issue list again | 724 s for 2,235 places |
+| `score_long` | 250 s | |
+| `adjudicate` | 2,570 s, of which 1,998 s are its two remote fetches | 2,799 s, of which 2,078 s |
+| `review`, `tables` | 19 s | 18 s |
+| `plant` | 1,741 s | |
+| `verkko` | 353 s, with the exact counts of the release's two haplotypes on the drive | |
+
+Sizes, from the free space after each stage and from the driver's log of what its `clean` removed
+(`rehearsal/removed_by_the_clean.tsv`):
+
+- the scored run: 20.8 GiB with five read sets (NA19240), of which the track is 18.4, and 15.1 GiB
+  with three (HG01943), of which the track is 12.5;
+- three read databases: 19.1 GiB;
+- the planted genome and its run: 22.7 GiB, of which the FASTA is 5.6 and the track 14.1;
+- the audit on the Verkko assembly: 22.0 GiB, of which the track is 19.9;
+- on HG01943, the run with long reads 0.4 GiB and the adjudication 0.5 GiB.
+
+The `clean` removed 58.0 GiB of NA19240's files and 31.5 GiB of HG01943's. `budget.py` now uses
+these sizes.
+
+Between 14:33 and 15:01 the free space on the drive rose by 127 GiB. That was not the rehearsal:
+something outside this project's folder was removed. The free space named under "Disk" is what
+was measured at the time, and it may not stay.
+
+## Downloads
+
+Every file is in `downloads.tsv` with its address, its size and, where a table publishes one, its
+MD5 (`downloads.py` made it from public file lists and header-only requests;
+`downloads_by_sample.tsv` sums it).
+
+| What | Source | Files | Size |
+|---|---|---|---|
+| NYGC 30x CRAMs: 20 samples, 19 mothers, 19 fathers | `1000genomes.s3.amazonaws.com/1000G_2504_high_coverage/` | 58 | 862.2 GiB |
+| HPRC release 2: two haplotype files per sample, with `.fai` and `.md5` | `s3-us-west-2.amazonaws.com/human-pangenomics/` | 120 | 33.4 GiB |
+| HGSVC3 Verkko and hifiasm assemblies of the three named samples | `ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC3/working/` | 27 | 8.9 GiB |
+| HPRC's segmental-duplication and satellite annotation of the three named samples; its Flagger and NucFlag calls of all 20 | `human-pangenomics`, as above | 92 | 0.1 GiB |
+| **To the drive, over the whole pilot** | | 297 | **904.6 GiB** |
+| ... of that in part 1 (five samples) | | 102 | 218.3 GiB |
+| ... and in part 2 (fifteen samples) | | 195 | 686.3 GiB |
+| HPRC's HiFi-to-release alignments, read by region and never stored whole (82 to 164 GiB each) | `human-pangenomics`, as above | 20, with their indexes | under 1 GiB kept per sample (0.9 GiB on HG01943, with the files of the run with long reads) |
+
+A trio is 43 to 52 GiB, NA19036 28 GiB. The total is what is fetched over the pilot, not what is
+on the drive at one time. The CRAMs are there only while they are needed: both parents' go when
+their reads are counted, the child's when the sample is cleaned, so the reads of two samples at
+most are on the drive together. The CRAMs'
+indexes are not fetched: no stage reads them, and the server lists two of them (HG00619 and
+HG00620, the parents of HG00621) with a size of zero.
+
+## Disk
+
+848 GiB were free on the data drive on 2026-12-07 at 19:00, after the rehearsal was cleaned.
+`disk_budget.tsv` walks through the driver's stages sample by sample (`budget.py 848`), with the
+sizes measured in the held-out test and in the rehearsal.
+
+| | Part 1 | Both parts |
+|---|---|---|
+| Free before the pilot | 848 | 848 |
+| Fetched | 218 | 905 |
+| The fullest moment, above the start | 272 | 325 |
+| Free at the fullest moment | 576 | 523 |
+| On the drive at the pause after part 1, the fifth sample not yet cleaned | 199 | |
+| Kept when the last sample is cleaned | | 228 |
+| Free then | 649 | 620 |
+| Kept when the record is accepted and the named samples' databases go | | about 120 |
+
+(GiB.) The named samples are the large ones: they keep their databases, so part 1 leaves more on
+the drive than five drawn samples would.
+
+The free space is not the pilot's to count on. In the morning 733 GiB were free; the 115 GiB more
+come from a removal outside this project's folder and from nothing the pilot did. What the pilot
+needs does not depend on the start: 272 GiB above it at the fullest moment of part 1, and 325 GiB
+over both parts. With the 733 GiB of the morning that would leave 461 and 408 GiB free.
+
+**What goes, and when.**
+
+- A parent's CRAM: when its reads are counted and the count holds as many reads as the index lists.
+- When the sample after it has finished its stages: the child's CRAM, every track
+  (`scan.track.bin`: the scored run's, the label scan's, the planted run's, the Verkko run's), the
+  planted genome and, for a drawn sample, the three read databases. Everything that reads a track
+  has run by then: the scorers, `adjudicate.py` and the cards.
+- The one-sample delay keeps a sample's inputs for as long as its tables can be looked over.
+- A named sample keeps its read databases and its exact databases until the record is accepted.
+- **Kept per sample:** the release, the run directories without their tracks, the long reads
+  fetched for the adjudication, the cards and the tables. About 5 GiB for a drawn sample.
+
+A drawn sample that has to be run again needs its CRAMs again: about two hours. Keeping all read
+databases instead would hold 330 GiB more at the end and about 290 GiB more at the fullest moment
+(19.5 GiB for each of 15 drawn samples already cleaned). About 230 GiB would be free then with
+today's free space, and about 115 GiB with the morning's, which is under the driver's floor.
+
+The driver stops when less than 150 GiB are free. It removes only files that it fetched or made
+itself; each sample's list is `DATA/work/pilot/SAMPLE/owned.tsv`. If the pilot should need more
+room than this budget, no older data is removed for it: the session that started this one is asked.
+
+## Time
+
+Per stage, as the rehearsal measured it on this machine ("Time and disk, as measured"). What the
+rehearsal did not run comes from the fetch logs of the two earlier trios and from the held-out
+record (`../2026-11-14_na19240_heldout/README.md`, "Run"). The drive's stalls are in these numbers
+only as far as they were in the measurements.
+
+| Stage | A drawn sample | Where the number comes from |
+|---|---|---|
+| `fetch`, 43 to 49 GiB | 41 to 71 min | not run in the rehearsal: 12.3 MB/s for HG01943's trio, 18.8 MB/s for one file of HG004, each fetched alone |
+| `check` | 2 min | 123 and 139 s |
+| `count`, three people | 36 min | 2,175 s |
+| `short` | 15 to 16 min | 912 and 973 s |
+| `long` | 12 to 29 min | 724 s for 2,235 places, 1,712 s for 3,082 |
+| `adjudicate` | 43 to 47 min | 2,570 and 2,799 s |
+| `review`, `tables` | under 1 min | 18 and 19 s |
+| **A drawn sample** | **2.5 to 3.4 hours** | |
+
+When places of the run with long reads have to be asked again, `long` takes about 10 minutes more
+(567 s on NA19240), and up to 38 minutes of waiting if they keep failing.
+
+A named trio adds about 1.2 hours: `labels` 22 min and the two exact counts of `verkko` about 11
+min, neither of which ran in the rehearsal (the held-out record's 22 min for two assemblies);
+`score` and `score_long` 6 to 7 min; `plant` 29 min; `verkko` 6 min. NA19036 takes 2.8 to 3.5
+hours. So **part 1 takes 15 to 20 hours** (15.5 to 19.3) and **part 2 38 to 49 hours** of machine
+time, with the machine awake, on the network and the drive connected throughout. Of that, 3.5 to
+5.3 hours of part 1 and 11 to 17 hours of part 2 are downloads, which run alone because the drive
+takes one heavy job at a time. The review's estimate was about 40 hours for all 20; the difference
+is the downloads and the adjudication.
+
+## The driver
+
+`scripts/run_pilot.py` (its header lists the options).
+
+- **One heavy job at a time.** Samples and stages run one after the other; a lock keeps a second
+  driver out; before each stage the driver waits while another copyproof job runs on the machine.
+- **Stop and resume.** A finished stage leaves a marker (`DATA/work/pilot/SAMPLE/done/STAGE`).
+  Killing the driver loses the running stage only; `touch DATA/work/pilot/STOP` stops it after the
+  running stage. The same command starts it again.
+- **It refuses to run** when the code differs from the tag in `FROZEN_TAG`, and a pilot sample when
+  `DATA/work/pilot/prereg_pushed` is not there. That note is written by hand once GitHub's
+  activity record shows the push.
+- **Exit status:** 0 done, 2 a stage failed, 3 the drive is short of space, 4 stopped on request,
+  5 refused.
+- **It never removes** a file it did not fetch or make.
+- **A stage that reads a remote file** (`fetch`, `long`, `adjudicate`) is tried three times, two
+  minutes apart, before its failure stops the driver. Each takes up where it stopped.
+- **In the run with long reads** it asks again at the places where a request failed, up to six
+  times over 38 minutes, and keeps the first issue list beside the one made from the completed
+  table (`issues.before_asking_again.tsv`), so that the record can say what the asking changed.
+  A place that stays without an answer stops the sample's stage.
+
+## Where outputs go
+
+| What | Where |
+|---|---|
+| Downloads | `DATA/nygc`, `DATA/hprc_r2/SAMPLE`, `DATA/hgsvc3/SAMPLE` |
+| Read and assembly databases | `DATA/kmerdb` |
+| Runs, adjudication, cards, logs, markers, per-sample tables | `DATA/work/pilot/SAMPLE` (`short`, `long`, `adjudication`, `review`, `plant`, `verkko`, `logs`, `done`, `tables`) |
+| The driver's log and progress | `DATA/work/pilot/driver.log`, `progress.tsv` |
+| The small tables of the record | this folder, copied by `tables.py pilot` at stage 3 |
+
+`LOCAL_NOTES.md` of the main checkout, which is not in git, gets a section on the pilot's files
+when the first of them is written.
+
+## Files of this folder
+
+| File | What |
+|---|---|
+| `PREREGISTRATION.md`, `PLAN.md` | what is declared; how it is run |
+| `FROZEN_TAG`, `prereg.sha256`, `hashes.py` | the code under test; the checksum of every declared file, block by block; the script that writes a block |
+| `draw.py`, `draw.tsv`, `samples.tsv` | the draw; the 117 eligible samples in its order; the 20 samples in the order they are run |
+| `downloads.py`, `downloads.tsv`, `downloads_by_sample.tsv` | every file with its address, size and published MD5 |
+| `budget.py`, `disk_budget.tsv` | the disk, sample by sample |
+| `predictions.py`, `predictions.tsv` | every declared number with its source |
+| `adjudicate.py` | what the release's own long reads hold at every high-confidence issue |
+| `complete_fetches.py` | asks the long reads again at the places where a request of the run with long reads failed |
+| `review.py` | the cards of the blind review |
+| `tables.py` | a sample's tables; the pilot's tables and verdicts |
+| `rehearsal.py`, `rehearsal/` | the rehearsal's results beside the earlier records' numbers; the trials of the long-read check where the answer is known; two counts of one read file, k-mer by k-mer; times and sizes |
+| `rehearsal_samples.tsv`, `rehearsal_downloads.tsv` | the two people of the rehearsal, and their files, all of which are on the drive |
+| `../../scripts/run_pilot.py`, `../../tests/test_pilot.py` | the driver; tests of the draw, the driver's order of work and the rules that need no data |
+
+## To decide
+
+For the maintainer:
+
+1. **The downloads of part 1:** 218.3 GiB to the drive, from the three sources above, and regions
+   of five HPRC alignments. Part 2's 686.3 GiB are asked for when part 2 is.
+2. **Who reviews the cards**, and with that whether the reviewer sees the long reads in a genome
+   browser or as pictures. At most 136 cards after part 1; at 2 to 3 minutes a card that is 4 to 7
+   hours.
+3. **The delay before a drawn sample's databases go** (one sample), or keeping them all.
+
+Decided on 2026-12-07: the rehearsal before the push (step 0), with its reads of three public
+alignments; and to start with five samples.
+
+Decided on 2026-12-08: the plan and the pre-registration are committed and pushed as they stand,
+with NOTEBOOK entry `2026-12-07 (y)`, which names the pre-registration and reports the rehearsal;
+the entry on the result comes with the record. And the held-out record's count is corrected in a
+change of its own (under "Follow-ups").
+
+Noted, with no decision needed unless the maintainer wants one: two of the drawn samples are named
+elsewhere in the repository, outside the sample table (HG02145 in the review of 2026, HG01978 in a
+population panel of a litmus test). copyproof was run on neither. Those lines were not read
+(pre-registration, section 5), and both samples stay in the draw.
+
+## Follow-ups, not part of the pilot
+
+Found on the way and left as they are:
+
+- **The package does not ask again after a failed request** (`copyproof.joins.audit_points`). The
+  driver completes the table from outside; the repair belongs in the package, after the pilot, as
+  a change of its own.
+- **The held-out record's count was one short, and is corrected.** Its run with long reads had 3
+  places without an answer. With every request answered that run gives 2,971 issues, not 2,970:
+  one high-confidence `BASE_ERROR` more, 561 instead of 560. The record was corrected on
+  2026-12-08 in a change of its own (commit `149e628`, merged as `0869c9a`), in the form the
+  maintainer chose: the stored run's tables are kept as that run wrote them, the record gives
+  both numbers, and the run made again with the frozen code of the test is set beside them
+  (`../2026-11-14_na19240_heldout/README.md`, "Corrected on 8 December 2026"). It finds the one
+  issue more at the place where the rehearsal found it with 0.1.1. None of the seven declared
+  comparisons and no count of the scored run is touched: those are of the run without long
+  reads. This change holds none of that correction.
+- **HG01943's run of 13 November** had 1 place without an answer. Answered in the rehearsal, it
+  makes no issue, and the two issue lists are the same (2,737 issues). No committed number changes.
+- **Two counts of one read file differ in some hundreds of k-mers** ("What the rehearsal found").
+  `docs/method.md`, section 1, says that counts are exact but for the filter's false positives; it
+  does not say that a count made with several threads is not repeatable k-mer for k-mer. Whether to
+  say so there, or to make the count repeatable, is a change of its own.
+- **`scripts/fetch_manifest.sh` ends with an error when the server lists a file with a size of
+  zero.** Two CRAM indexes of the NYGC set are listed so (HG00619, HG00620). The pilot fetches no
+  index.
+
+## Not in scope
+
+The full scan; any change to a threshold or a call; the three changes to the long-read audit; the
+two items under "To correct" in the README; the landing page and the README of the repository
+root.

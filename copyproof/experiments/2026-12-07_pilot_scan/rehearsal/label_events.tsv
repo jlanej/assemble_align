@@ -1,0 +1,21 @@
+sample	events_are	long_reads	events	labelled
+NA19240	in neither parent's reads	no long read holds the allele	2	1
+NA19240	in neither parent's reads	a minority do	42	41
+NA19240	in neither parent's reads	about half do	399	383
+NA19240	in neither parent's reads	nearly all do	2	2
+NA19240	in neither parent's reads	too few reads to say	15	14
+NA19240	in a parent's reads	no long read holds the allele	24	0
+NA19240	in a parent's reads	a minority do	19	0
+NA19240	in a parent's reads	about half do	68	0
+NA19240	in a parent's reads	nearly all do	79	0
+NA19240	in a parent's reads	too few reads to say	277	0
+HG01943	in neither parent's reads	no long read holds the allele	1	1
+HG01943	in neither parent's reads	a minority do	31	31
+HG01943	in neither parent's reads	about half do	244	239
+HG01943	in neither parent's reads	nearly all do	0	0
+HG01943	in neither parent's reads	too few reads to say	0	0
+HG01943	in a parent's reads	no long read holds the allele	15	0
+HG01943	in a parent's reads	a minority do	3	0
+HG01943	in a parent's reads	about half do	458	0
+HG01943	in a parent's reads	nearly all do	227	0
+HG01943	in a parent's reads	too few reads to say	28	0

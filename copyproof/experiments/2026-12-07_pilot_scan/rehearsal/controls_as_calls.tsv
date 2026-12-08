@@ -1,0 +1,9 @@
+sample	windows_taken_as_a_call_of	windows	the long reads show it	the long reads do not show it	cannot say	long_read_count_of_one_copy
+NA19240	one copy fewer than the release holds	124	0	114	10	17.0
+NA19240	one copy more than the release holds	124	0	114	10	17.0
+HG01943	one copy fewer than the release holds	89	0	83	6	32.0
+HG01943	one copy more than the release holds	89	0	87	2	32.0
+HG002, the truth genome's own run	one copy fewer than the release holds	105	0	98	7	34.0
+HG002, the truth genome's own run	one copy more than the release holds	105	0	97	8	34.0
+HG002, the truth genome with planted errors	one copy fewer than the release holds	39	0	39	0	34.0
+HG002, the truth genome with planted errors	one copy more than the release holds	39	0	39	0	34.0
