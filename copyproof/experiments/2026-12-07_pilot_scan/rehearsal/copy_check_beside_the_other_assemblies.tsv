@@ -1,0 +1,25 @@
+sample	rule	class	the_two_other_assemblies	high_confidence_copy_number_issues	the long reads show it	the long reads do not show it	cannot say
+NA19240	both measures	every class	both confirm it	46	36	2	8
+NA19240	both measures	every class	one confirms it	29	15	2	12
+NA19240	both measures	every class	neither confirms it	6	1	1	4
+NA19240	both measures	COLLAPSE	both confirm it	2	0	2	0
+NA19240	both measures	COLLAPSE	one confirms it	9	4	2	3
+NA19240	both measures	COLLAPSE	neither confirms it	1	0	0	1
+NA19240	both measures	EXPANSION	both confirm it	43	35	0	8
+NA19240	both measures	EXPANSION	one confirms it	20	11	0	9
+NA19240	both measures	EXPANSION	neither confirms it	5	1	1	3
+NA19240	both measures	UNSUPPORTED	both confirm it	1	1	0	0
+NA19240	both measures	UNSUPPORTED	one confirms it	0	0	0	0
+NA19240	both measures	UNSUPPORTED	neither confirms it	0	0	0	0
+NA19240	the first measure alone	every class	both confirm it	46	39	2	5
+NA19240	the first measure alone	every class	one confirms it	29	23	2	4
+NA19240	the first measure alone	every class	neither confirms it	6	3	1	2
+NA19240	the first measure alone	COLLAPSE	both confirm it	2	0	2	0
+NA19240	the first measure alone	COLLAPSE	one confirms it	9	5	2	2
+NA19240	the first measure alone	COLLAPSE	neither confirms it	1	1	0	0
+NA19240	the first measure alone	EXPANSION	both confirm it	43	38	0	5
+NA19240	the first measure alone	EXPANSION	one confirms it	20	18	0	2
+NA19240	the first measure alone	EXPANSION	neither confirms it	5	2	1	2
+NA19240	the first measure alone	UNSUPPORTED	both confirm it	1	1	0	0
+NA19240	the first measure alone	UNSUPPORTED	one confirms it	0	0	0	0
+NA19240	the first measure alone	UNSUPPORTED	neither confirms it	0	0	0	0

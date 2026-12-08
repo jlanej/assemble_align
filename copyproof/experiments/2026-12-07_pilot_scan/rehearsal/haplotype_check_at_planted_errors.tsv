@@ -1,0 +1,66 @@
+id	sequence	start	end	role	confidence	alleles	alleles_sorted	long_reads_hold_the_allele_at	of_them_nearly_all	of_them_beside_the_release	in_a_parents_reads	in_neither	answer	planted_missing_haplotype_here	homologous_place_of_an_overwritten_stretch	where
+cp000012	chr10_MATERNAL	126022886	126079108	locus	high	54	54	54	0	54	0	0	the long reads show it		plant101|swap|200000|unique	at the homologous place of an overwritten stretch
+cp000013	chr10_MATERNAL	126104643	126127321	locus	high	7	7	7	0	7	0	0	the long reads show it		plant101|swap|200000|unique	at the homologous place of an overwritten stretch
+cp000014	chr10_MATERNAL	126137755	126198808	locus	high	102	102	96	0	96	0	0	the long reads show it		plant101|swap|200000|unique	at the homologous place of an overwritten stretch
+cp000028	chr10_PATERNAL	95554081	95695349	locus	high	126	126	126	0	126	0	0	the long reads show it	plant069|del|200000|unique		at a planted deletion or overwritten stretch
+cp000030	chr10_PATERNAL	95731284	95736689	locus	high	7	7	7	0	7	0	0	the long reads show it	plant069|del|200000|unique		at a planted deletion or overwritten stretch
+cp000032	chr10_PATERNAL	125914046	125970268	twin	high	54	54	54	0	54	0	0	the long reads show it	plant101|swap|200000|unique		at a planted deletion or overwritten stretch
+cp000033	chr10_PATERNAL	125995803	126018481	twin	high	7	7	7	0	7	0	0	the long reads show it	plant101|swap|200000|unique		at a planted deletion or overwritten stretch
+cp000034	chr10_PATERNAL	126028915	126089968	twin	high	102	102	102	45	57	0	0	the long reads show it	plant101|swap|200000|unique		at a planted deletion or overwritten stretch
+cp000036	chr11_MATERNAL	10550825	10553014	twin	high	5	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000049	chr11_PATERNAL	10573794	10575981	twin	high	5	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000054	chr11_PATERNAL	11634168	11655540	locus	high	16	16	16	0	16	0	0	the long reads show it	plant054|del|50000|unique		at a planted deletion or overwritten stretch
+cp000071	chr12_MATERNAL	127551331	127749310	locus	high	232	232	232	28	204	0	0	the long reads show it	plant103|swap|200000|unique		at a planted deletion or overwritten stretch
+cp000078	chr12_PATERNAL	102867480	102874819	locus	high	11	11	11	0	11	0	0	the long reads show it	plant038|del|10000|unique		at a planted deletion or overwritten stretch
+cp000081	chr12_PATERNAL	127522311	127720290	twin	high	232	232	232	0	232	0	0	the long reads show it		plant103|swap|200000|unique	at the homologous place of an overwritten stretch
+cp000091	chr13_MATERNAL	101768129	101966114	locus	high	218	218	218	0	218	0	0	the long reads show it	plant072|del|200000|unique		at a planted deletion or overwritten stretch
+cp000126	chr14_MATERNAL	108522717	108524421	locus	high	5	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000130	chr14_MATERNAL	108657166	108671323	locus	high	11	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000132	chr14_MATERNAL	108776190	108788503	locus	high	5	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000139	chr14_PATERNAL	49764769	49770515	locus	high	7	7	7	0	7	0	0	the long reads show it	plant037|del|10000|unique		at a planted deletion or overwritten stretch
+cp000149	chr14_PATERNAL	105690892	105699936	twin	high	5	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000155	chr15_MATERNAL	27823496	27857088	locus	high	56	56	56	0	56	0	0	the long reads show it		plant095|swap|50000|unique	at the homologous place of an overwritten stretch
+cp000167	chr15_PATERNAL	23462488	23496080	twin	high	56	56	56	15	41	0	0	the long reads show it	plant095|swap|50000|unique		at a planted deletion or overwritten stretch
+cp000184	chr16_PATERNAL	27528143	27531583	locus	high	9	9	9	0	9	0	0	the long reads show it	plant021|del|5000|unique		at a planted deletion or overwritten stretch
+cp000197	chr17_MATERNAL	21264411	21310000	locus	high	28	28	28	0	28	0	0	the long reads show it	plant063|del|50000|SD		at a planted deletion or overwritten stretch
+cp000200	chr17_MATERNAL	23212125	23213985	twin	high	6	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000201	chr17_MATERNAL	34890499	35074687	locus	high	142	141	141	1	140	0	0	the long reads show it	plant102|swap|200000|unique		at a planted deletion or overwritten stretch
+cp000215	chr17_PATERNAL	23020066	23031191	twin	high	8	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000216	chr17_PATERNAL	23046030	23051206	twin	high	9	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000218	chr17_PATERNAL	23086602	23088462	twin	high	6	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000219	chr17_PATERNAL	35627077	35811265	twin	high	142	141	141	0	141	0	0	the long reads show it		plant102|swap|200000|unique	at the homologous place of an overwritten stretch
+cp000235	chr18_PATERNAL	5892095	5899691	locus	high	14	14	14	0	14	0	0	the long reads show it	plant053|del|50000|unique		at a planted deletion or overwritten stretch
+cp000244	chr19_MATERNAL	31162950	31170386	locus	high	14	14	0	0	0	0	0	the long reads do not show it		plant086|swap|10000|unique	at the homologous place of an overwritten stretch
+cp000256	chr19_PATERNAL	31311613	31319049	twin	high	14	14	14	14	0	0	0	the long reads show it	plant086|swap|10000|unique		at a planted deletion or overwritten stretch
+cp000269	chr1_MATERNAL	1416333	1419444	locus	high	6	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000271	chr1_MATERNAL	2180340	2202346	locus	high	5	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000295	chr1_PATERNAL	1421762	1424873	twin	high	6	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000297	chr1_PATERNAL	2244467	2272925	twin	high	5	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000321	chr20_MATERNAL	33519120	33566588	locus	high	33	33	33	1	32	0	0	the long reads show it	plant092|swap|50000|unique		at a planted deletion or overwritten stretch
+cp000324	chr20_MATERNAL	48578578	48580294	locus	high	5	5	5	0	5	0	0	the long reads show it	plant007|del|2000|unique		at a planted deletion or overwritten stretch
+cp000326	chr20_MATERNAL	59553190	59751290	locus	high	248	248	248	0	248	0	0	the long reads show it	plant070|del|200000|unique		at a planted deletion or overwritten stretch
+cp000329	chr20_PATERNAL	17110119	17114698	locus	high	11	11	11	0	11	0	0	the long reads show it	plant023|del|5000|unique		at a planted deletion or overwritten stretch
+cp000332	chr20_PATERNAL	34369139	34416607	twin	high	33	33	32	0	32	0	0	the long reads show it		plant092|swap|50000|unique	at the homologous place of an overwritten stretch
+cp000338	chr21_PATERNAL	25626612	25635866	locus	high	10	10	10	0	10	0	0	the long reads show it	plant047|del|10000|SD		at a planted deletion or overwritten stretch
+cp000355	chr22_PATERNAL	42832717	42850451	locus	high	8	8	8	0	8	0	0	the long reads show it	plant062|del|50000|SD		at a planted deletion or overwritten stretch
+cp000368	chr2_MATERNAL	90324379	90338058	locus	high	5	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000397	chr2_PATERNAL	90249664	90263344	twin	high	5	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000447	chr4_MATERNAL	153313646	153321090	locus	high	8	8	8	0	8	0	0	the long reads show it		plant094|swap|50000|unique	at the homologous place of an overwritten stretch
+cp000456	chr4_PATERNAL	154105107	154112551	twin	high	8	8	8	7	1	0	0	the long reads show it	plant094|swap|50000|unique		at a planted deletion or overwritten stretch
+cp000461	chr5_MATERNAL	82380802	82382250	twin	high	6	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000465	chr5_MATERNAL	136679243	136683010	twin	high	9	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000480	chr5_PATERNAL	87980287	87981735	twin	high	6	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000484	chr5_PATERNAL	142306118	142309885	twin	high	9	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000504	chr6_MATERNAL	127471409	127494960	locus	high	7	7	7	3	4	0	0	the long reads show it	plant100|swap|200000|unique		at a planted deletion or overwritten stretch
+cp000515	chr6_MATERNAL	161151855	161179957	locus	high	11	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000525	chr6_PATERNAL	93474996	93494728	locus	high	22	22	22	0	22	0	0	the long reads show it	plant055|del|50000|unique		at a planted deletion or overwritten stretch
+cp000527	chr6_PATERNAL	93516561	93522153	locus	high	5	5	5	0	5	0	0	the long reads show it	plant055|del|50000|unique		at a planted deletion or overwritten stretch
+cp000528	chr6_PATERNAL	127142025	127165576	twin	high	7	7	7	0	7	0	0	the long reads show it		plant100|swap|200000|unique	at the homologous place of an overwritten stretch
+cp000540	chr6_PATERNAL	160826640	160850253	twin	high	6	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000551	chr7_MATERNAL	56621848	56630725	twin	high	8	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls
+cp000575	chr7_PATERNAL	55859191	55867889	locus	high	9	9	9	0	9	0	0	the long reads show it	plant048|del|10000|SD		at a planted deletion or overwritten stretch
+cp000583	chr7_PATERNAL	143378441	143380598	locus	high	6	6	6	0	6	0	0	the long reads show it	plant064|del|50000|SD		at a planted deletion or overwritten stretch
+cp000597	chr8_MATERNAL	15100779	15284943	locus	high	235	235	235	0	235	0	0	the long reads show it	plant071|del|200000|unique		at a planted deletion or overwritten stretch
+cp000603	chr8_MATERNAL	105024399	105070264	locus	high	40	40	40	7	33	0	0	the long reads show it	plant093|swap|50000|unique		at a planted deletion or overwritten stretch
+cp000614	chr8_PATERNAL	104904032	104949897	twin	high	40	40	40	0	40	0	0	the long reads show it		plant093|swap|50000|unique	at the homologous place of an overwritten stretch
+cp000639	chrX_MATERNAL	124932453	124933852	twin	high	10	0	0	0	0	0	0	cannot say			elsewhere, where no long read was fetched: the truth genome's own calls

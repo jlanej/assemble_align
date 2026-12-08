@@ -1,0 +1,6 @@
+sample	contig	start	end	class	role	in_the_first_list	in_the_list_from_the_completed_table	in_the_stored_run
+NA19240	NA19240#1#JAHEOM020000054.1	0	260000	EXPANSION	locus	high, S1, score 1009.47	low, S1+S4, score 1009.47	low, S1+S4, score 1009.47
+NA19240	NA19240#2#CM099615.1	171961000	171963000	EXPANSION	locus	low, S1, score 41.58	no such issue	no such issue
+NA19240	NA19240#2#CM099617.1	106941000	106942000	EXPANSION	locus	low, S1, score 28.32	low, S1+S4, score 28.32	low, S1+S4, score 28.32
+NA19240	NA19240#2#JAHEOL020000043.1	989463	989539	BASE_ERROR	locus	high, S1+S4, score 6.0	high, S1+S4, score 6.0	no such issue
+NA19240	NA19240#1#JAHEOM020000003.1	94313046	94313129	BASE_ERROR	locus	no such issue	high, S1+S4, score 7.0	high, S1+S4, score 7.0

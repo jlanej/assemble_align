@@ -22,7 +22,7 @@ Next:      the next step
 | D3 | Coordinate frame | the release's own sequences; nothing is projected to a reference | a |
 | D4 | Segmentation | HMM over 1-kb windows with additive and depth-factor states, then classification per segment with one shared regional factor | e, i, j |
 | D5 | Negative-control denominator | fixed in g before the run; result 0.11% | g, h |
-| D6 | Thresholds and score | rules with log-likelihood margins; changed on rungs 1 to 4, then frozen at commit 1465496 and tested on NA19240 with the scores fixed beforehand: all seven declared comparisons hold, without a truth genome. 0.1.0 ships these values, `min_seg_class` 20 and `margin` 3 among them. 0.1.1 adds a label for missing alleles that part of the cells carry and changes no value and no call. Every value and its origin: `docs/thresholds.md` | e, h, i, j, l, m, n, p, s, w, x |
+| D6 | Thresholds and score | rules with log-likelihood margins; changed on rungs 1 to 4, then frozen at commit 1465496 and tested on NA19240 with the scores fixed beforehand: all seven declared comparisons hold, without a truth genome. 0.1.0 ships these values, `min_seg_class` 20 and `margin` 3 among them. 0.1.1 adds a label for missing alleles that part of the cells carry and changes no value and no call. Every value and its origin: `docs/thresholds.md` | e, h, i, j, l, m, n, p, s, w, x, y |
 | D7 | Non-trio assemblies | S1, S2 and S4 need no parents. S3 needs both, readable; it is specific for misplaced pieces and weak for switches under 50 kb, which S2 finds without parents | c, h, l, m |
 | D8 | Reuse or build | built one engine (`cpk`) | a |
 | D9 | Cost | measured: about 5 minutes to count 36x of FASTQ (30 from CRAM), 5 to 10 minutes per assembly after that when the disk keeps up. A scan ends by writing a 10- to 13-GB file; on the USB disk used here that step took 1 to 20 minutes | b, l, m, o |
@@ -62,9 +62,82 @@ Entry u fixed how its placements are sorted before any long read was searched an
 it was written within the hour of its tables. Entry v reports no experiment: it lists what was open when work
 stopped for a review. Entry w records a decision and the changes made with it, and was written on the day,
 before they were committed. Entry x does the same for the label of 0.1.1; its counts are from stored tables of
-finished runs and were written within the hour of the tabulation.
+finished runs and were written within the hour of the tabulation. Entry y, like g and p, was written before the
+runs it declares; the rehearsal it reports was made on the same day, on people that had been run before, and
+was written within the hour of its last table.
 The experiment folders are regenerated from the run directories by the scripts named in each, and are the
 reference where a number here and a number there differ.
+
+### 2026-12-07 (y): a pilot scan of 20 release-2 samples, fixed before the first run; its rehearsal
+
+Note:      written on the day, before the pre-registration was committed and before any read, assembly or
+           quality-control file of a pilot sample was downloaded or opened. This entry names what is fixed
+           and where; it reports no result of the pilot. The rehearsal it reports was made on people that
+           had been run before, and every number of it is in-sample.
+           Brought up to date on 2026-12-08, before it was committed with the pre-registration: by then
+           the count of entry s had been corrected in a change of its own (149e628, merged as 0869c9a),
+           which also brought 11 tests. The lines on the tests, on that count and under Next say so.
+Question:  the third step of the review (`UPDATE_2026-11-16.md`; D6, D9): do the thresholds of commit 1465496
+           and the label of 0.1.1 hold on people they were not made or tested on, how many issues of each
+           class does a release carry, and what do the release's own long reads hold at them?
+Run:       none on a pilot sample. `experiments/2026-12-07_pilot_scan/`: `PREREGISTRATION.md` (what is
+           declared), `PLAN.md` (how it is run), `draw.py` (the draw), `predictions.tsv` (every declared
+           number with its source), `adjudicate.py`, `complete_fetches.py`, `review.py`, `tables.py`,
+           `scripts/run_pilot.py` (the driver), `tests/test_pilot.py`. The code under test is the tag
+           `copyproof-0.1.1` (425f397); nothing under `src/` or `engine/` changes. The rehearsal: the driver
+           on NA19240 as a named sample and on HG01943 as a drawn one, with HG01943's reads counted again,
+           and `adjudicate.py` on the truth genome with and without planted errors (`rehearsal.py DATA
+           --trials --databases`; tables in `rehearsal/`). `cargo test --release --locked` in `engine/` and
+           `python -m pytest -rs` (Rust 1.93.0, Python 3.14.6 on macOS, minimap2 2.30, samtools 1.22.1).
+Seen:      16 engine tests and 69 Python tests pass, none skipped: the 57 of `main` and 12 for the pilot's
+           scripts (58 on 7 December, when `main` had 46). The engine built from the tag is the binary of
+           every earlier run, by SHA-256.
+           Both people give back their stored runs: the 95 numbers that an earlier record gives for them
+           come out the same. NA19240: the scored run's 2,438 issues are the same calls, and the seven
+           numbers of entry s are 46 of 81, 2 of 14, 64 of 76, 47 of 48, 28 of 31, 41 of 43 and 8 of 12.
+           HG01943: 2,737 issues with long reads, the same calls as on 13 November, and 535 of 1,085
+           high-confidence missing alleles labelled, as in entry x.
+           A request to the alignment file that fails is not asked again by the package, and the issue
+           list then depends on which requests failed: 10 of 3,082 places on NA19240 in the rehearsal, 3
+           others in the stored run of entry s, and 1 of 2,235 in HG01943's stored run. The driver now
+           asks again from outside the package and has the issue list made from the completed table. With
+           every request answered, NA19240's run with long reads has 2,971 issues: the 2,970 of the
+           stored run and one high-confidence `BASE_ERROR` more. The count 2,970 in the record of entry s
+           was therefore one short. The record was corrected on 8 December, apart from this change, with
+           the run made again by the frozen code of the test: the same issue at the same place (entry s,
+           note). The seven comparisons and every count of the scored run are of the run without long
+           reads and are untouched by it.
+           Two counts of one read file are not the same k-mer for k-mer: 143 to 235 of some 680 million
+           k-mers differ between the counts of 13 November (6 threads) and of the rehearsal (10), by one
+           in their count or by being kept in one database only. No issue changed.
+           The long-read check, where the answer is known. Copies: with one measure of one copy it showed
+           30 of the 49 copy-number issues of the truth genome's own run. A second measure, the depth of
+           the locus, was added; with both it shows none of the 49, and 32 of 40 at planted errors. On
+           NA19240 it shows 36 of the 46 issues that both HGSVC3 assemblies confirm and 1 of the 6 that
+           neither does. For a collapse "not shown" is frequent and has not gone with a contradicted
+           call: 4 of 12 on NA19240, all confirmed by another assembly, and 20 of 36 on HG01943. Missing
+           haplotypes: all 30 at planted deletions or overwritten stretches are shown; of 21 on the truth
+           genome's own run 3 are shown, 15 are not, and 3 are "cannot say". Missing alleles on the truth
+           genome: at 42 of 62 a minority or about half of the long reads hold the allele, so "shown"
+           does not say that a release is wrong. Base errors: 60 of 76 are "cannot say" on NA19240, where
+           the long reads count 17 per copy, and 9 of 42 on HG01943, where they count 32. Of the control
+           windows taken as calls, none of 124 and none of 89 is shown.
+           Time: HG01943 took 1.9 hours as a drawn sample, without its downloads; counting a 30x CRAM
+           took 12 minutes with nothing else on the drive. From the measured stages, part 1 (five
+           samples, 218 GiB of downloads) is put at 15 to 20 hours and part 2 (fifteen samples, 686 GiB)
+           at 38 to 49.
+Decision:  D6. Twenty samples: HG00733, HG02818 and NA19036, which have HGSVC3 assemblies, and 17 drawn by
+           hash (seed 20261207) from the 117 other release-2 samples with both parents in the NYGC 30x set.
+           Two parts: the first five of the fixed order, then the other fifteen on the maintainer's word.
+           Declared: an estimate per class and haplotype from the drawn samples; the seven comparisons of
+           entry p on the three named samples, by the rule of entry p; the label's 694 of 698; the phase
+           audit on two Verkko assemblies phased without the parents. The release's own long reads are asked
+           at every high-confidence issue by rules fixed beforehand, and a blind review of at most 136
+           cards calibrates them. HPRC's own calls of a pilot sample are not opened before its scored run is
+           done. The checksums of every declared file are in `prereg.sha256`; the block that counts is
+           added at the push, with GitHub's time for it.
+Next:      the push, on the maintainer's word of 8 December; then part 1, whose downloads need the
+           maintainer's word as well. The follow-ups that the rehearsal left are listed in `PLAN.md`.
 
 ### 2026-12-04 (x): a label for missing alleles that part of the cells carry (0.1.1)
 

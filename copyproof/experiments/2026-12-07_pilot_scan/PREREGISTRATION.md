@@ -1,0 +1,583 @@
+# Pilot scan of 20 HPRC release-2 samples: what is fixed before the first run
+
+**Status.** Written on 2026-12-07 and committed on 2026-12-08, before any read, assembly or
+quality-control file of a pilot sample was downloaded or opened. It takes effect with its push:
+the driver does not run a pilot sample before that. `prereg.sha256` holds the checksum of every
+file named here as it was committed, and GitHub's time for the push is added to it as soon as
+GitHub's record shows it. What changes after the push is listed in section 7, with the time and
+the reason.
+
+This is step 3 of the review ([`../../UPDATE_2026-11-16.md`](../../UPDATE_2026-11-16.md)): a pilot
+scan with rung 5 of the guide inside it. [`PLAN.md`](PLAN.md) holds the logistics: downloads, disk,
+time, the driver, and the rehearsal that comes before the push.
+
+**The code under test** is the tag `copyproof-0.1.1` (`FROZEN_TAG`; commit `425f397`), with every
+default it carries ([`../../docs/thresholds.md`](../../docs/thresholds.md)). The driver refuses to
+run when `src/`, `engine/` or one of the scripts whose rule an earlier record fixed differs from
+the tag. Nothing under `src/` or `engine/` changes during the pilot. A fault there that blocks a
+run stops the pilot; it is not repaired.
+
+**What the pilot tests for the first time.**
+
+- The thresholds of commit `1465496` on people other than HG002, HG01943 and NA19240.
+- The label `part_of_cells` on people it was not made on. Its rule reached GitHub with commit
+  `46849b6` at 2026-12-05T13:18:31Z.
+- A run of 0.1.1 on real data. None exists: the label's record made the calls again from stored
+  tables.
+
+## 1. Samples
+
+Twenty samples of HPRC release 2 (`samples.tsv`).
+
+- **Three are named**, because they have HGSVC3 assemblies as well: HG00733, HG02818 and NA19036.
+  HG00733 and HG02818 have both parents in the NYGC 30x set and trio-phased releases. NA19036 has
+  no parents in the set, and its release was phased with Hi-C.
+- **Seventeen are drawn at random** by `draw.py` from `../../../data/sample_overlap.tsv`: the 121
+  release-2 samples with both parents in the NYGC 30x set, without HG01943 and NA19240, on which
+  copyproof has been run, and without HG00733 and HG02818. That leaves 117. Each gets the SHA-256
+  of `20261207:SAMPLE`; the 17 with the lowest numbers are drawn. The seed is the day the pilot was
+  asked for and was fixed before the script first ran. `draw.tsv` lists all 117 in the order of
+  the draw.
+
+  Drawn, in that order: HG01175, HG01109, HG03704, HG01981, HG03834, HG02258, HG01884, HG01940,
+  HG02622, HG00621, HG02145, HG00438, HG01978, HG03098, HG01993, HG00735, HG02015. All 17 releases
+  are hifiasm assemblies phased with the parents; 12 samples are female and 5 male.
+- **Reserves.** A sample that cannot be run for a reason that has nothing to do with its results
+  (a file that is not public, or that does not match its published checksum after a second fetch)
+  is replaced by the next in the order of the draw: HG04228, then HG00673. The record names every
+  replacement. No sample is replaced for what a run shows.
+- **Order.** The three named samples first, then the 17 in the order of the draw.
+- **Two parts.** Part 1 is the first five samples of that order: HG00733, HG02818, NA19036,
+  HG01175 and HG01109. Then the driver stops. Part 2, the other fifteen, runs on the maintainer's
+  word. The results of part 1 are seen before part 2 runs. So everything in this document is fixed
+  for both parts now, every number is given for part 1 when it ends and for all samples when
+  part 2 ends, and neither replaces the other. A change made between the parts is listed in
+  section 7 with what had been seen by then. If part 2 is not run, the record says so, and the
+  pilot is the five samples.
+
+## 2. What is run on each sample
+
+`scripts/run_pilot.py` runs the stages below for one sample after the other
+(`scripts/run_pilot.py DATA --dry-run` prints every command). `DATA` is the data root.
+
+**Reads.** The NYGC 30x CRAM of the sample and, where they are in the set, of both parents, each
+checked against its published MD5 and counted once with the command `copyproof run` uses:
+
+    samtools fastq -@ 4 -F 0x900 --reference GRCh38_full_analysis_set_plus_decoy_hla.fa P.final.cram \
+      | cpk count --out DATA/kmerdb/P.nygc --k 31 --sample 4 --threads 10 --genome-size 3.1g -
+
+The count must hold as many reads as the NYGC index lists for the file.
+
+Each read set is counted once, and every run of a sample reads that one count. Two counts of one
+file are not the same k-mer for k-mer: when three read sets were counted again, 143 to 235 of some
+680 million k-mers differed, by one in their count or by being kept in one database only, and no
+issue changed (`PLAN.md`, "What the rehearsal found"). A sample whose reads have to be counted a
+second time is named in the record.
+
+**The scored run** (`short`). The release's two haplotype files, the sample's reads and both
+parents' reads, no long reads:
+
+    scripts/run_sample.py --out DATA/work/pilot/S/short \
+      --asm pat=S_pat_hprc_r2_v1.0.1.fa.gz --asm mat=S_mat_hprc_r2_v1.0.1.fa.gz \
+      --db sample=S.nygc.cpkdb --db mother=M.nygc.cpkdb --db father=F.nygc.cpkdb \
+      --reads S.final.cram --reference GRCh38_full_analysis_set_plus_decoy_hla.fa --threads 10
+
+This is the run of the held-out test: no long reads, because nothing that the thresholds were set
+or tested on had any. Every count of section 3 is of this run unless it says otherwise.
+
+- For HG00733 and HG02818 the exact k-mer counts of the two HGSVC3 assemblies ride along as two
+  more read sets (`--db verkko=... --db hifiasm=...`), as in the held-out test: the scoring reads
+  them, the calls do not.
+- NA19036 has no parents' reads. Its run is `--asm hap1=... --asm hap2=... --db sample=...`: the
+  copy-number and the missing-sequence channel, no phase audit and no label. The pipeline takes
+  the second and third read set for the parents, so the two label sets cannot ride along; the
+  release is scanned once more with them, for the scoring alone (`labelscan`).
+
+**The run with the release's own long reads** (`long`). The same command with
+`--long-read-bam ADDRESS --cards 150`, where `ADDRESS` is HPRC's alignment of the release's HiFi
+reads to the release (`downloads.tsv`). It is read remotely, by region. Scan, windows and recruited
+reads are those of the scored run. This run adds the join audit and what 0.1.1 lets long reads
+settle; it is reported beside the scored run and scores nothing of section 3, except the two
+classes that only it has.
+
+In this run copyproof asks the alignment file about some 3,000 places with one request each, and
+a place whose request fails is marked and not asked again. The issue list then depends on which
+requests failed (`PLAN.md`, "What the rehearsal found"). So the driver asks those places again
+(`complete_fetches.py`: the package's own function, with the k-mers the package asks about, up to
+six times over 38 minutes) and runs the same command once more, which makes the issue list from
+the completed table. No rule and no code of the package changes by this. The places asked again
+are listed per sample (`fetches_asked_again.tsv`); a place that stays without an answer stops the
+sample's stage.
+
+**Adjudication** (`adjudicate.py`, section 4) and the cards the review may be drawn from
+(`review.py`).
+
+**Rung 5, on the three named samples only.**
+
+- `scripts/eval_assemblies.py --run short --refs verkko hifiasm`, the frozen scorer; for the run
+  with long reads also `scripts/eval_assemblies_all_channels.py`.
+- Errors planted in the release with the design of rung 2 (`scripts/plant_errors.py`: seed
+  20261113, the same kinds, sizes and number per cell, 3 Mb apart, on sequences of at least 12 Mb,
+  outside HPRC's satellite annotation, outside HPRC's Flagger and NucFlag calls and outside what
+  the scored run could not assess). The planted genome is run like the scored run and scored by
+  `scripts/eval_planted.py` against it.
+- For HG00733 and HG02818: the hapmer audit on the HGSVC3 Verkko assembly, with the release's two
+  haplotypes as label sets, scored by `../2026-11-14_na19240_heldout/hapmers_against_hprc.py`.
+
+The files of an HGSVC3 Verkko assembly that are counted and run are the seven kinds of the
+held-out test: both haplotypes, unassigned and disconnected sequence, rDNA, and the EBV and
+mitochondrial exemplars. The batch that holds the three named samples also ships every EBV and
+mitochondrial contig and the sequences set aside as contaminants; these are not used.
+
+## 3. What is declared
+
+`predictions.tsv` holds every number below with its source; `predictions.py` reads them from the
+committed tables of the earlier records. `tables.py pilot` sets the pilot's numbers beside them.
+
+**The rule for "holds"** is the held-out test's: a count holds unless its share is below the
+predicted one by a one-sided Fisher exact test at 5%. No correction is made for the number of
+comparisons. A count without a denominator is "no count". Every comparison is reported with its
+counts, whether it holds or not.
+
+### 3.1 The frequent classes, per haplotype
+
+*What is counted.* For each class, the high-confidence issues of the scored run that lie on the
+sequences of one haplotype of the release, of any role. A sample's value is the mean of its two
+haplotypes. `MISSING_ALLELE` is also counted with and without the issues labelled `part_of_cells`.
+`UNSUPPORTED_JOIN` and `FALSE_JOIN` exist only with long reads and are counted in that run.
+
+*The estimate.* From the 17 drawn samples, which are a random sample of the 117: the mean per
+haplotype with a 95% interval (bootstrap over samples, 10,000 resamples, seed 20261207,
+percentiles), the median, the lowest and the highest. The three named samples are listed beside
+the estimate and are not part of it: they were chosen, and one of them is of another pipeline.
+Part 1 holds two drawn samples. Their two values are given with their mean and without an
+interval: an interval is given from five drawn samples up.
+
+*What is expected.* Two releases have been run. The median of the drawn samples is expected
+between half of the lower and twice the higher of their two values. This is an expectation made
+from two people, not a test; a median outside it is reported as such.
+
+| Class, high confidence | NA19240 | HG01943 | Expected median per haplotype |
+|---|---|---|---|
+| `MISSING_ALLELE` | 629 | 542.5 | 271 to 1,258 |
+| ... labelled `part_of_cells` | 442 | 267.5 | 134 to 884 |
+| ... without the labelled | 187 | 275 | 94 to 550 |
+| `MISSING_HAPLOTYPE` | 38 | 22 | 11 to 76 |
+| `EXPANSION` | 34 | 43.5 | 17 to 87 |
+| `BASE_ERROR` | 38 | 21 | 10.5 to 76 |
+| `COLLAPSE` | 6 | 18 | 3 to 36 |
+| `PHASE_SWITCH` | 9 | 3.5 | 1.75 to 18 |
+| `UNSUPPORTED_JOIN`, with long reads | 3.5 | 5.5 | 1.75 to 11 |
+| `FALSE_JOIN`, with long reads | 1.5 | 2.5 | 0.75 to 5 |
+
+(`predictions.tsv`, rows "per haplotype"; `rehearsal/per_haplotype.tsv`. Both releases as the
+rehearsal ran them again, with 0.1.1 and without long reads. NA19240's numbers are those of the
+held-out test's scored run. HG01943 had only a run with long reads; counted without the issues the
+long reads had made or changed, it gave the numbers above but for one: 41.5 surplus copies per
+haplotype, where its scored run has 43.5. The table takes the scored run's number.)
+
+*Rare classes.* `UNSUPPORTED`, `MISPLACED_PIECE` and `MISSING_JUNCTION` had 0 or 1 high-confidence
+issue per release. For these the pilot gives the number of drawn samples with one or more and a
+one-sided 95% upper bound on that share (Clopper-Pearson); the full scan gives the estimate.
+
+### 3.2 The seven comparisons of the held-out test, on the three named samples
+
+The scores, their denominators and the predictions are those of NOTEBOOK entry p, unchanged
+(`../2026-11-14_na19240_heldout/predictions.tsv`, from HG002):
+
+| Score | Predicted |
+|---|---|
+| 1. High-confidence copy-number issues confirmed by both other assemblies | 74 of 119 |
+| 2. Assessable discordances of 5 kb and more found: the others hold more (collapse) | 1 of 3 |
+| 2. The same, the others hold fewer (surplus copy) | 117 of 127 |
+| 3. Planted false duplications found, from 5 kb | 46 of 47 |
+| 3. Planted deletions found as a collapse on the homologue, from 5 kb | 25 of 28 |
+| 3. Planted deleted or overwritten stretches found as a missing haplotype, from 5 kb | 34 of 40 |
+| 3. Planted swaps found as a phase switch | 7 of 12 |
+
+Each of the three samples gets each comparison, by the rule above: 20 in all, because NA19036 has
+no parents' reads and so no phase switch to find. The three samples' counts are also summed and
+tested the same way; that sum is a second reading, declared here, and changes no verdict of a
+sample. All three samples are in part 1, so these verdicts are complete when part 1 ends.
+
+Known beforehand, from the held-out record:
+
+- With 20 comparisons at 5% each, one "does not hold" is expected by chance when every true share
+  equals its prediction.
+- The comparison on collapses can show next to nothing: its prediction is 1 of 3.
+- "Both other assemblies" depends on the second judge. On NA19240 the HGSVC3 hifiasm assembly
+  carried surplus copies of its own and confirmed 44 of 69 surplus copies where the Verkko
+  assembly confirmed 64. Every count is therefore also given for the Verkko assembly alone, the
+  hifiasm assembly alone, and either.
+- NA19036 differs in three ways at once: no parents, a release phased with Hi-C, and short reads
+  at about 54x. A comparison that does not hold there cannot be assigned to one of them.
+- The prediction is an anchor from one person and another pair of assemblies, not a guarantee.
+
+### 3.3 The label `part_of_cells`
+
+*The declared number.* Of the labelled events that the release's own long reads can sort, the
+share that they hold beside the release's sequence. Predicted: 694 of 698
+(`../2026-12-04_part_of_cells_label/events_by_long_reads.tsv`, the two releases the rule was made
+on). The pilot's number is the sum over the samples with parents' reads, and it holds by the rule
+above. It is given twice: when part 1 ends, over its four such samples (HG00733, HG02818, HG01175,
+HG01109), and when part 2 ends, over all 19. Both verdicts are reported.
+
+- An *event* is the placements of one allele (`twin_group`) with at least one strong
+  `MISSING_ALLELE` placement. It is *labelled* when one of its strong placements carries the label
+  in the run's `issues.tsv`.
+- The long reads sort an event as section 4 says, from all its rows. *Can sort* is every group but
+  "too few reads to say"; *beside the release's sequence* is "a minority do" or "about half do".
+- Events of one sample are not independent draws, and the prediction was made on the samples it
+  describes. So the share is also given sample by sample, with the lowest named, and the 95%
+  interval of the sum is given beside the verdict.
+
+*Reported with it, without a verdict* (`label_terms.tsv`, `label_by_sample.tsv`):
+
+- how many strong placements pass each term of the rule, and how the long reads sort them: no
+  k-mer in either parent's reads and read below one copy (labelled); no k-mer in either parent's
+  reads and read at one copy or more (term b; the long reads held all 8 such events beside the
+  release's sequence on the two releases); in a parent's reads (none can be labelled);
+- the labelled events that the long reads sort against the label, one by one;
+- the share of high-confidence `MISSING_ALLELE` issues that carry the label, per sample (49% and
+  70% on the two releases, 8% on HG002's `hprc_year2`);
+- the events in a parent's reads that the long reads can sort, and how many of them the long reads
+  hold: 854 of 893 on the two releases.
+
+The pilot decides nothing about the rule. Whether long reads enter it, and whether its second term
+stays, is for after the pilot ([`../../README.md`](../../README.md), "To decide").
+
+### 3.4 The phase audit where it is independent
+
+HG00733 and HG02818 have Verkko assemblies in HGSVC3 that were phased with Strand-seq, without the
+parents. The audit is run on each with the trio's reads, and every call is held against the
+release's two trio-phased haplotypes by the rule of entry p (20 k-mers and three to one). So far
+this rests on one person: NA19240's Verkko assembly
+(`../2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv`).
+
+Both samples are in part 1. Two comparisons get a verdict, for each of the two samples:
+
+| | Predicted, from NA19240 |
+|---|---|
+| Switch calls with 10 sites or more that the trio-phased haplotypes confirm, of those they confirm or contradict | 7 of 7 |
+| Assessed sequences of the two haplotype files for which hapmers and the trio-phased haplotypes name the same parent, of those the haplotypes can name | 103 of 103 |
+
+Expected beside them, without a verdict: some tens of switch calls per assembly, about a fifth of
+them with 10 sites or more (NA19240: 65 and 13); about half of those unclear by the trio-phased
+haplotypes (6 of 13); calls with under 10 sites contradicted at about a third of those that get a
+verdict (8 of 24); no misplaced piece.
+
+The counts of 50-kb bins are reported and not tested. On NA19240, 482 of the 660 bins that follow
+the other parent were flagged, and nearly all of them lie in two stretches of 12.4 Mb. Whether
+another assembly has such stretches decides its bin counts, so a share of bins cannot be predicted
+from one person.
+
+Not independent, as before: the release's haplotypes were phased with the same parents' k-mers.
+And the three named samples' Verkko assemblies are of an earlier batch than NA19240's, phased with
+an earlier release of the Strand-seq pipeline.
+
+The phase switches called on the trio-phased releases themselves are counted (3.1) and not tested:
+there the audit reads the evidence the assembler used.
+
+## 4. Adjudication
+
+### 4.1 What the release's own long reads check
+
+`adjudicate.py` asks, for every high-confidence issue of the scored run, what the long reads the
+release was built from hold at that place. HPRC's alignment of those reads to the release is read
+by region. Each issue gets one of three answers: **the long reads show it**, **the long reads do
+not show it**, **cannot say**. One class is **not checked**.
+
+| Class | What is asked | The long reads show it when | They do not show it when |
+|---|---|---|---|
+| `MISSING_ALLELE` | the reads that cover the allele's place, sorted by whether they hold the allele's k-mers or the release's | a minority, about half or nearly all hold the allele | 10 reads or more hold one of the two, and none the allele |
+| `MISSING_HAPLOTYPE` | the same, at each of its alleles | 3 or more alleles are sorted, and the long reads hold the allele at half of them or more | 3 or more are sorted, and at none |
+| `BASE_ERROR` | the same, at the allele beside the run of unread k-mers | nearly all hold the allele: the release's sequence there is not in its reads | the long reads hold the release's sequence there |
+| `COLLAPSE`, `EXPANSION`, `UNSUPPORTED` | the copies of the issue's k-mers in the long reads, by two measures of one copy | one measure stands near the call's number of copies and the other is not against it | one stands near the release's number and the other is not against it |
+| `MISSING_JUNCTION` | whether the junction's k-mers are in the long reads there | 80% or more of them are in two long reads or more | 20% or fewer are, with 5 long reads or more there |
+| `MISPLACED_PIECE` | the joins at the piece's two ends, from the join audit of the run with long reads | no long read links one of them, and none is linked | every join that could be assessed is linked |
+| `PHASE_SWITCH` | not checked | | |
+
+The rules in full:
+
+- **Alleles.** The sorting is the block "Sorting" of NOTEBOOK entry u, by the functions of
+  `../2026-11-14_missing_alleles_long_reads/placements.py`, which are not changed: a read covers a
+  placement with 100 bases to spare on either side; it holds the allele, or the release's
+  sequence, when its stretch there holds one or more of those k-mers; fewer than 10 reads that hold
+  either is "too few reads to say"; a share under 0.25 is a minority, up to 0.75 about half, above
+  that nearly all. An event is sorted from every row that carries its number. A missing allele
+  takes the group of its event.
+
+  For a missing allele, "the long reads show it" has two meanings that the tables keep apart.
+  *Nearly all*: the release's sequence at that place is not what its own reads hold. *A minority or
+  about half*: the long reads hold both. For an allele in a parent's reads that is inherited
+  sequence which the release lacks at a place where reads of both haplotypes lie; for an allele in
+  neither parent's reads it is what a change in part of the cells gives, and no error of the
+  release.
+- **A missing haplotype** is asked at each allele of its run, strong or weak, as
+  `issues_from_missing` forms the run. Fewer than 3 sorted alleles, or some but under half held, is
+  "cannot say".
+- **A base error** is a run of the release's k-mers that no short read holds, with an allele of
+  the reads within 60 bases. It takes the highest group among those alleles. What the run with
+  long reads found at the same run of k-mers by its own rule is given beside it.
+- **Copies.** The tracked k-mers of the issue that the release holds as often as the issue's
+  commonest class, each with every place of the release where it lies (the run's own lookup of
+  other copies). Long reads are fetched at all those places, each read once, primary records only,
+  and the k-mers are counted in them. Their median count is set against the count of one copy in
+  two ways.
+
+  - *By the whole release.* The count of one copy is the median, over 200 windows of 10 kb of
+    ordinary sequence, of the median count of the k-mers that the release holds once (windows the
+    run could assess, 50 kb or more from every issue, on sequences of 1 Mb or more, taken in the
+    order of a hash of the sample, the sequence and the window).
+  - *By the locus.* The count of one copy is the median count of the k-mers that the release
+    holds once inside the same stretches. It is used when there are 20 or more of them and the
+    issue's own class is held more than once.
+
+  Each measure puts the long reads between the release's number of copies (0) and the call's (1).
+  The long reads show the call when one measure stands at two thirds or more and the other above a
+  third. They do not show it when one stands at a third or less and the other below two thirds.
+  Anything else is "cannot say": the two measures are on either side, or both in the middle.
+
+  Without the second measure, a call of fewer copies is "cannot say" unless the first measure
+  stands at a third or less: fewer reads cannot be told from sequence that is read thinly. Where
+  the issue's own k-mers are held once (`UNSUPPORTED`, and a collapse of sequence held once),
+  nothing at the locus can be that measure, and the first stands alone.
+
+  "Cannot say" as well: an issue with fewer than 50 such k-mers, with k-mers at more than 300
+  stretches or 3 Mb of the release, or without located copies; and an issue at whose locus the
+  release holds 20 k-mers or more once, half or more of which are in no long read: no depth can be
+  taken there, and the first measure is not trusted there either. An issue longer than 1 Mb is
+  asked over its first 1 Mb.
+
+  The first measure is put to ordinary sequence in every sample: each control window is taken once
+  as a call of one copy fewer and once as a call of one copy more. A sample in which more than 1 in
+  20 of the windows is answered "the long reads show it" has its answers on copies reported apart.
+- **Classes that only the run with long reads has** (`UNSUPPORTED_JOIN`, `FALSE_JOIN`, and the
+  base errors it adds) are made from these long reads, so the long reads cannot check them. They
+  are counted (3.1) and go to the review.
+
+*What the answers are worth, as far as it was tried before the push* (`rehearsal/`; `PLAN.md`,
+"What the rehearsal found"). All of it is on genomes that had been run before. It describes the
+check and tests no rule.
+
+**Alleles.** The sorting gives back the published table of the long-read record on NA19240, and
+the label record's table on HG01943, cell by cell, with the alignment read remotely.
+
+**Copies.** The copy check was changed once, before any pilot sample was run. As first written it
+had the first measure only. It was put to two sets of calls in the truth genome, with real HiFi
+reads at a count of 34 per copy:
+
+| Calls | Rule | Shown | Not shown | Cannot say |
+|---|---|---|---|---|
+| 49 copy-number issues of the truth genome's own run, of either confidence: calls on a genome taken as right | first measure alone | 30 | 15 | 4 |
+| | both measures | 0 | 18 | 31 |
+| 40 high-confidence copy-number issues at errors planted in the truth genome, whose k-mers all lie where reads had been fetched: true calls | first measure alone | 36 | 0 | 4 |
+| | both measures | 32 | 0 | 8 |
+
+Where the first measure showed a call on the truth genome, the long reads are thin on every copy
+of the stretch, as the short reads are: both kinds of read hold some short stretches poorly, and
+by the alignment alone the depth there is 0.2 to 0.7 of ordinary sequence. All 4 high-confidence
+issues of that run were among the 30. The second measure was added for this. Of 39 control windows
+of the planted genome taken as calls, none is shown by the first measure. These numbers are of the
+data the rule was changed on.
+
+NA19240, at a count of 17 per copy, is the first data the changed rule was not changed on. She has
+no truth genome; the two HGSVC3 assemblies stand in, by the frozen scorer's table
+(`rehearsal/copy_check_beside_the_other_assemblies.tsv`):
+
+| The two HGSVC3 assemblies | Issues | Shown | Not shown | Cannot say | Shown by the first measure alone |
+|---|---|---|---|---|---|
+| both confirm it | 46 | 36 | 2 | 8 | 39 |
+| one confirms it | 29 | 15 | 2 | 12 | 23 |
+| neither confirms it | 6 | 1 | 1 | 4 | 3 |
+
+By class the picture differs. Of her 68 high-confidence surplus copies (`EXPANSION`) the check
+answers 48 and shows 47; 46 of the 47 are confirmed by one assembly or both, and the one it does
+not show by neither. Of her 12 collapses it shows 4 and does not show 4, and all 8 are confirmed
+by one assembly or both; at the two not shown that both confirm, the long reads hold 0.65 and 0.71
+of one copy. So for a collapse "the long reads do not show it" has not gone with a call that the
+other assemblies contradict. The check asks where the release holds its one copy. The reads of a
+copy that the release lacks need not lie there, and where a release lost a copy its long reads may
+have been thin.
+
+HG01943, at a count of 32 per copy, has no other assemblies. Of its 36 high-confidence collapses
+the check shows 9 and does not show 20. At 15 of the 20 the long reads hold the stretch's k-mers
+at fewer copies than the release does, where the short reads count more (3 of the 4 not shown on
+NA19240; `rehearsal/collapses_by_the_two_measures.tsv`). So "not shown" is expected often for
+this class, and by itself it does not say that a collapse call is wrong.
+
+**Missing haplotypes.** The truth genome with planted errors has long reads aligned to it within
+50 kb of every planted error. Of the 65 high-confidence `MISSING_HAPLOTYPE` issues of its run
+(`rehearsal/haplotype_check_at_planted_errors.tsv`), 41 lie where those reads are:
+
+| High-confidence missing haplotypes of the planted genome | Issues | Shown | Not shown | Cannot say |
+|---|---|---|---|---|
+| at a planted deletion or overwritten stretch | 30 | 30 | 0 | 0 |
+| at the homologous place of an overwritten stretch | 11 | 10 | 1 | 0 |
+| elsewhere, where no long read was fetched: the truth genome's own calls | 24 | 0 | 0 | 24 |
+
+The pipeline names a missing allele or haplotype at two places when two haplotypes could hold it
+(`locus` and `twin`). The long reads can tell the two apart: the one planted case that is not
+shown is the homologous place of a 10-kb overwritten stretch, where reads longer than the stretch
+lie on the right haplotype by their flanks and hold the release's sequence. So an issue that is
+not shown may be the other place of one that is shown, and the answers on these two classes are
+counted place by place as well. On NA19240, 11 of the 16 high-confidence missing
+haplotypes that are not shown are a `twin`, and 6 of the 8 that are shown are a `locus`; on
+HG01943, 10 of the 14 and 17 of the 23.
+
+The same rules on the truth genome's own run, whose calls are on a genome taken as right and
+which has no parents' reads (`rehearsal/allele_check_trials.tsv`):
+
+| High-confidence calls of the truth genome's own run | Issues | Shown | Not shown | Cannot say |
+|---|---|---|---|---|
+| `MISSING_HAPLOTYPE` | 21 | 3 | 15 | 3 |
+| `MISSING_ALLELE` | 62 | 42 | 20 | 0 |
+| `BASE_ERROR` | 2 | 2 | 0 | 0 |
+
+Of the 18 missing haplotypes that get an answer, 15 are not shown. Of the 3 that are shown, 2 lie
+inside an interval of the truth genome's own list of known issues and the third 14 kb from one
+(`rehearsal/haplotype_check_on_the_truth_genome.tsv`). So this rule has been tried on both sides:
+it shows planted errors, and mostly does not show calls on a genome taken as right.
+
+The missing alleles differ. At 42 of the 62 the long reads hold the allele, a minority or about
+half of them and never nearly all: part of the reads of both kinds hold sequence that the truth
+genome lacks. For a missing allele "the long reads show it" does not say that the release is
+wrong, as the rule above states; the tables keep "nearly all" apart from "a minority or about
+half".
+
+**Base errors.** On NA19240, 60 of the 76 high-confidence base errors lie where fewer than 10 long
+reads can be sorted, and get "cannot say": wrong bases gather where the long reads are few. Of the
+other 16, nearly all long reads hold the reads' allele at 12 (shown) and about half at 4 (not
+shown). The run with long reads finds, by its own rule, the release's k-mers in no long read at 14
+of these 16 and is unclear at 2 (`rehearsal/base_errors_by_two_checks.tsv`). On the truth genome
+both high-confidence base errors are shown.
+
+On HG01943, at a count of 32 per copy, 9 of the 42 get "cannot say" and the other 33 are shown.
+At 8 of the 33 the run with long reads, by its own rule, calls the release's k-mers carried: 2 to
+8 long reads there hold the release's sequence and 26 to 33 the reads' allele. The two rules
+differ at such a place. The declared check goes by the share of the reads; the package's rule asks
+whether long reads hold the release's k-mers. The pilot reports both, side by side.
+
+**Junctions and pieces.** Not tried where the answer is known: the run of the planted genome has
+no high-confidence `MISSING_JUNCTION`, and the truth genome, which has no parents' reads, can have
+no `MISPLACED_PIECE`. HG01943 has one of each (table below), and both are shown.
+
+**The answers on the two releases that had been run**, per class, for the high-confidence issues
+of the scored run (`rehearsal/adjudication.tsv`):
+
+| Class, high confidence | NA19240: issues | shown | not shown | cannot say | HG01943: issues | shown | not shown | cannot say |
+|---|---|---|---|---|---|---|---|---|
+| `MISSING_ALLELE`, labelled `part_of_cells` | 884 | 855 | 2 | 27 | 535 | 533 | 2 | 0 |
+| `MISSING_ALLELE`, not labelled | 374 | 246 | 27 | 101 | 550 | 509 | 27 | 14 |
+| ... of them at a `locus` | 187 | 124 | 12 | 51 | 287 | 267 | 13 | 7 |
+| ... of them at a `twin` | 187 | 122 | 15 | 50 | 263 | 242 | 14 | 7 |
+| `MISSING_HAPLOTYPE` | 76 | 8 | 16 | 52 | 44 | 23 | 14 | 7 |
+| ... of them at a `locus` | 41 | 6 | 5 | 30 | 25 | 17 | 4 | 4 |
+| ... of them at a `twin` | 35 | 2 | 11 | 22 | 19 | 6 | 10 | 3 |
+| `EXPANSION` | 68 | 47 | 1 | 20 | 87 | 51 | 0 | 36 |
+| `COLLAPSE` | 12 | 4 | 4 | 4 | 36 | 9 | 20 | 7 |
+| `BASE_ERROR` | 76 | 12 | 4 | 60 | 42 | 33 | 0 | 9 |
+| `UNSUPPORTED` | 1 | 1 | 0 | 0 | 1 | 1 | 0 | 0 |
+| `MISSING_JUNCTION` | 0 |  |  |  | 1 | 1 | 0 | 0 |
+| `MISPLACED_PIECE` | 0 |  |  |  | 1 | 1 | 0 | 0 |
+| `PHASE_SWITCH` | 18, not checked |  |  |  | 7, not checked |  |  |  |
+
+The count of one copy in the long reads is 17 on NA19240 and 32 on HG01943. Of the control windows
+taken as calls, none is shown: 124 windows on NA19240 and 89 on HG01943, each in both directions
+(`rehearsal/controls_as_calls.tsv`).
+
+Both are releases that copyproof had been run on, and the label's rule was made on both. These
+numbers say what the check has answered so far. None of them is a prediction, and no answer of
+the pilot is tested against them.
+
+*What is reported* (`adjudication.tsv`). Per class, over the drawn samples and over all: the
+high-confidence issues, the three answers, and of the answered the share shown, with its 95%
+interval. For `MISSING_ALLELE` and `MISSING_HAPLOTYPE` also place by place (`locus`, `twin`); for
+`MISSING_ALLELE` also by "in a parent's reads" or not and by group.
+
+An answer is not a verdict on the release. The long reads are of the same cell line as the short
+reads, and a release holds what the larger part of its own reads held. What "the long reads show
+it" excludes is that the issue is something only short reads see.
+
+### 4.2 The blind review that calibrates the check
+
+A person looks at a small sample of issues and records what they see, without the check's answer.
+
+- **Which issues** (`review.py`). Per class of the scored run, by the answer of the check:
+  `MISSING_ALLELE`, `MISSING_HAPLOTYPE`, `EXPANSION`, `COLLAPSE` and `BASE_ERROR` 16 cards each (8
+  shown, 6 not shown, 2 cannot say); `PHASE_SWITCH` 16; `UNSUPPORTED`, `MISPLACED_PIECE` and
+  `MISSING_JUNCTION` up to 8 each; and from the run with long reads `UNSUPPORTED_JOIN` and
+  `FALSE_JOIN` 8 each. At most 136 cards. Where an answer has fewer issues than its share, the
+  class's other answers fill it. A missing allele or haplotype is taken once, at its `locus`.
+- **How they are drawn.** Within a sample, issues of one class and answer are put in the order of
+  the SHA-256 of `20261207-review:SAMPLE:RUN:ISSUE`. Cards are taken turn by turn through the
+  samples in the order they were run: every sample's first, then every sample's second. Nothing but
+  the issue lists, the answers and the hash decides.
+- **When.** Once, when part 1 has ended, from its five samples: the check is calibrated before
+  fifteen more samples are put to it. Part 2 gets no second review unless the maintainer asks for
+  one; it would be drawn from the fifteen by the same rule.
+- **What the reviewer gets.** The evidence card that 0.1.1 draws for the issue from the scored
+  run (class, place, summary sentence, the copies in the reads by k-mer class, the parents' hapmer
+  sites, where reads and release differ), under a card number in a hashed order; the place; and
+  the release's own long reads at that place, in a genome browser or as a picture drawn from the
+  alignment alone. Which of the two is fixed with the decision of who reviews, before the first
+  card is shown.
+- **What the reviewer does not get.** The score, the confidence, the answer of the check, the
+  counts behind it, and what other assemblies or HPRC's own calls hold.
+- **What the reviewer records**, per card (`review_sheet.tsv`): *do the short reads show what the
+  call names?* (yes, no, cannot tell); *do the long reads show it?* (yes; no, they agree with the
+  release; both, some hold the release's sequence and some the other; cannot tell); a few words on
+  what it is; a note.
+- **What is made of it.** Per class, the reviewer's reading of the long reads against the check's
+  answer, as counts: agree, disagree, and one or both cannot say. No threshold is set for it. The
+  cards on which they disagree are listed one by one.
+- **Who reviews** is decided by the maintainer before the first card is shown, and the record
+  names the kind of reviewer. A review by a language model is named as such.
+
+## 5. What is not looked at before the scored runs are done
+
+HPRC's Flagger and NucFlag calls of a pilot sample are not opened before that sample's scored run
+is done. Only the tables that say where the files are were read, to list addresses and sizes. For
+the three named samples the calls are fetched in the stage that plants errors, which comes after
+the scored run and reads them only to keep planted errors away from them. For the other samples
+they are fetched when every scored run is done.
+
+The repository holds per-sample summaries of HPRC's published calls for every release-2 sample
+(`../../../reviews/assembly_qc_baseline/`), and its review of 2026 names some release-2 samples.
+Neither was read for a pilot sample, and both stay unread until the scored runs are done.
+
+## 6. What stops the pilot, and what is reported whatever the outcome
+
+**Nothing that a run shows changes a rule, a number of this document or the list of samples.**
+The pilot pauses once by plan, after part 1; whether part 2 runs is the maintainer's decision, and
+the record says what was known when it was taken. Otherwise it stops, and the maintainer is told,
+when:
+
+- a fault under `src/` or `engine/` blocks a run;
+- the rehearsal does not give back the held-out record's numbers on NA19240 (before the push);
+- a stage fails, or a file does not match its published checksum after a second fetch;
+- the data drive has less than 150 GiB free;
+- the release's own long reads cannot be reached for a sample: its scored run stands, and its
+  adjudication waits.
+
+**Reported whatever the outcome** (the record of stage 3):
+
+- every sample that was started, with what happened to it, and every replacement; which part each
+  ran in, and when part 2 was decided;
+- every comparison of section 3 with its counts and its verdict, those that do not hold among them;
+- the estimates of 3.1 for every class, and the bounds for the rare ones;
+- the answers of the long-read check for every class, the control windows of every sample, and the
+  review's sheet beside its key;
+- what was run and how long it took; what went differently from this document;
+- everything that was looked at after the results were seen, marked as such and kept apart.
+
+**Reported without a prediction:** issues by class, role and confidence; the run with long reads
+beside the scored run; for the named samples the strong missing-allele calls that the other
+assemblies hold, the assembly k-mers that no read holds, and the scores of the run with long reads
+with every channel counted; the overlap of the issues with HPRC's Flagger and NucFlag calls, by
+the two tables of the held-out record.
+
+## 7. Changed after this was fixed
+
+Nothing yet. Every later change to a file named in `prereg.sha256` gets a line there with its time
+and its reason, and a line here.

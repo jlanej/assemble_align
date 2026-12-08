@@ -1,0 +1,21 @@
+order	part	sample	chosen	fetched_gib	written_by_the_runs_gib	parents_reads_removed_after_counting_gib	fullest_gib_above_the_start	least_free_gib	removed_when_the_next_sample_is_done_gib	kept_gib	on_the_drive_when_it_has_finished_gib	kept_until
+1	1	HG00733	named	47.6	108.5	28.6	127.5	720.5	70.8	56.7	127.5	the record is accepted; its databases go then (see PLAN.md)
+2	1	HG02818	named	51.6	108.5	31.3	256.3	591.7	72.2	56.5	185.5	the record is accepted; its databases go then (see PLAN.md)
+3	1	NA19036	named	28.0	58.4	0.0	271.9	576.1	57.4	29.0	199.7	the record is accepted; its databases go then (see PLAN.md)
+4	1	HG01175	drawn	44.0	35.6	28.7	250.6	597.4	45.8	5.1	193.2	the record is accepted
+5	1	HG01109	drawn	47.0	35.6	30.9	244.9	603.1	46.7	5.0	199.1	the record is accepted
+6	2	HG03704	drawn	46.0	35.6	29.2	251.5	596.5	47.3	5.1	204.8	the record is accepted
+7	2	HG01981	drawn	44.4	35.6	28.2	256.6	591.4	46.7	5.1	209.3	the record is accepted
+8	2	HG03834	drawn	45.9	35.6	30.1	260.6	587.4	46.3	5.1	213.9	the record is accepted
+9	2	HG02258	drawn	45.1	35.6	28.5	266.1	581.9	47.1	5.0	219.8	the record is accepted
+10	2	HG01884	drawn	46.3	35.6	30.1	271.6	576.4	46.7	5.1	224.5	the record is accepted
+11	2	HG01940	drawn	46.4	35.6	31.1	275.4	572.6	45.9	5.1	228.7	the record is accepted
+12	2	HG02622	drawn	45.7	35.6	29.1	280.9	567.1	47.1	5.1	235.0	the record is accepted
+13	2	HG00621	drawn	48.1	35.6	32.6	286.3	561.7	46.0	5.0	239.0	the record is accepted
+14	2	HG02145	drawn	48.5	35.6	32.8	290.6	557.4	46.3	5.0	244.3	the record is accepted
+15	2	HG00438	drawn	43.6	35.6	27.8	295.7	552.3	46.3	5.1	249.4	the record is accepted
+16	2	HG01978	drawn	44.2	35.6	27.5	301.7	546.3	47.2	5.1	255.4	the record is accepted
+17	2	HG03098	drawn	47.7	35.6	30.7	308.0	540.0	47.5	5.1	260.7	the record is accepted
+18	2	HG01993	drawn	43.2	35.6	26.1	313.5	534.5	47.6	5.1	265.9	the record is accepted
+19	2	HG00735	drawn	47.4	35.6	29.6	319.3	528.7	48.3	5.1	271.7	the record is accepted
+20	2	HG02015	drawn	43.9	35.6	26.2	324.9	523.1	48.2	5.0	276.6	the record is accepted

@@ -1,0 +1,96 @@
+sample	what	an_earlier_record_gives	the_rehearsal_gives	same	source
+NA19240	copyproof version of the run	0.1.1	0.1.1	yes	FROZEN_TAG
+NA19240	high-confidence MISSING_ALLELE issues	1258	1258	yes	2026-12-04_part_of_cells_label/issues_with_and_without.tsv
+NA19240	... of them labelled part_of_cells	884	884	yes	2026-12-04_part_of_cells_label/issues_with_and_without.tsv
+NA19240	labelled issues in the whole list	1167	1167	yes	2026-12-04_part_of_cells_label/issues_with_and_without.tsv
+NA19240	labelled issues of another class than MISSING_ALLELE	0	0	yes	2026-12-04_part_of_cells_label/checks.tsv
+NA19240	labelled issues in summary.json	1167	1167	yes	the run's own issue list
+NA19240	events in neither parent's reads: no long read holds the allele	2	2	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+NA19240	... of them labelled	1	1	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+NA19240	events in neither parent's reads: a minority do	42	42	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+NA19240	... of them labelled	41	41	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+NA19240	events in neither parent's reads: about half do	399	399	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+NA19240	... of them labelled	383	383	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+NA19240	events in neither parent's reads: nearly all do	2	2	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+NA19240	... of them labelled	2	2	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+NA19240	events in neither parent's reads: too few reads to say	15	15	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+NA19240	... of them labelled	14	14	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+NA19240	events in a parent's reads: no long read holds the allele	24	24	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+NA19240	... of them labelled	0	0	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+NA19240	events in a parent's reads: a minority do	19	19	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+NA19240	... of them labelled	0	0	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+NA19240	events in a parent's reads: about half do	68	68	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+NA19240	... of them labelled	0	0	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+NA19240	events in a parent's reads: nearly all do	79	79	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+NA19240	... of them labelled	0	0	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+NA19240	events in a parent's reads: too few reads to say	277	277	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+NA19240	... of them labelled	0	0	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+NA19240	rows of the cluster table recovered the same	3812	3812	yes	2026-11-14_missing_alleles_long_reads/checks.tsv (all rows)
+NA19240	the scorer's table of the scored run, cell by cell	the stored table	the stored table	yes	2026-11-14_na19240_heldout/na19240_short_cn_scores.tsv
+NA19240	the planted errors' table, cell by cell	the stored table	the stored table	yes	2026-11-14_na19240_heldout/planted_sensitivity.tsv
+NA19240	score 1: high-confidence copy-number issues confirmed by both other assemblies	46 of 81	46 of 81	yes	2026-11-14_na19240_heldout/verdicts.tsv
+NA19240	score 2 gain: assessable discordances of 5 kb and more found: the other assemblies hold more (collapse)	2 of 14	2 of 14	yes	2026-11-14_na19240_heldout/verdicts.tsv
+NA19240	score 2 loss: assessable discordances of 5 kb and more found: the other assemblies hold fewer (surplus copy)	64 of 76	64 of 76	yes	2026-11-14_na19240_heldout/verdicts.tsv
+NA19240	score 3a: planted false duplications found, from 5 kb	47 of 48	47 of 48	yes	2026-11-14_na19240_heldout/verdicts.tsv
+NA19240	score 3b: planted deletions found as a collapse on the homologue, from 5 kb	28 of 31	28 of 31	yes	2026-11-14_na19240_heldout/verdicts.tsv
+NA19240	score 3c: planted deleted or overwritten stretches found as a missing haplotype, from 5 kb	41 of 43	41 of 43	yes	2026-11-14_na19240_heldout/verdicts.tsv
+NA19240	score 3d: planted swaps found as a phase switch	8 of 12	8 of 12	yes	2026-11-14_na19240_heldout/verdicts.tsv
+NA19240	run with long reads, every channel counted: high-confidence copy-number issues; confirmed by both; by the Verkko assembly	79; 44; 72	79; 44; 72	yes	2026-11-14_na19240_heldout/after_long_reads_score1.tsv
+NA19240	the audit on the Verkko assembly: sequences	1120	1120	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: sequences assessed by the audit	177	177	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: bases in them	6072733046	6072733046	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: parent agrees with the trio-phased haplotypes	127	127	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: parent disagrees	20	20	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: unclear by the trio-phased haplotypes	30	30	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: PHASE_SWITCH calls	65	65	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: bases	27199000	27199000	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: confirmed	23	23	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: contradicted	8	8	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: unclear	34	34	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: PHASE_SWITCH calls with 10 sites or more	13	13	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: bases with 10 sites or more	25847000	25847000	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: confirmed with 10 sites or more	7	7	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: contradicted with 10 sites or more	0	0	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: unclear with 10 sites or more	6	6	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: PHASE_SWITCH calls with under 10 sites	52	52	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: bases with under 10 sites	1352000	1352000	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: confirmed with under 10 sites	16	16	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: contradicted with under 10 sites	8	8	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: unclear with under 10 sites	28	28	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: MISPLACED_PIECE calls	0	0	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: bases	0	0	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: confirmed	0	0	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: contradicted	0	0	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: unclear	0	0	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: 50-kb bins of assessed sequences	121547	121547	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: bins that follow the other parent by the trio-phased haplotypes	660	660	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: of those, flagged by the audit	482	482	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: bins flagged by the audit	542	542	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+NA19240	the audit on the Verkko assembly: of those, following the other parent by the trio-phased haplotypes	482	482	yes	2026-11-14_na19240_heldout/verkko_hapmers_summary.tsv
+HG01943	copyproof version of the run	0.1.1	0.1.1	yes	FROZEN_TAG
+HG01943	high-confidence MISSING_ALLELE issues	1085	1085	yes	2026-12-04_part_of_cells_label/issues_with_and_without.tsv
+HG01943	... of them labelled part_of_cells	535	535	yes	2026-12-04_part_of_cells_label/issues_with_and_without.tsv
+HG01943	labelled issues in the whole list	726	726	yes	2026-12-04_part_of_cells_label/issues_with_and_without.tsv
+HG01943	labelled issues of another class than MISSING_ALLELE	0	0	yes	2026-12-04_part_of_cells_label/checks.tsv
+HG01943	labelled issues in summary.json	726	726	yes	the run's own issue list
+HG01943	events in neither parent's reads: no long read holds the allele	1	1	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+HG01943	... of them labelled	1	1	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+HG01943	events in neither parent's reads: a minority do	31	31	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+HG01943	... of them labelled	31	31	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+HG01943	events in neither parent's reads: about half do	244	244	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+HG01943	... of them labelled	239	239	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+HG01943	events in neither parent's reads: nearly all do	0	0	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+HG01943	... of them labelled	0	0	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+HG01943	events in neither parent's reads: too few reads to say	0	0	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+HG01943	... of them labelled	0	0	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+HG01943	events in a parent's reads: no long read holds the allele	15	15	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+HG01943	... of them labelled	0	0	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+HG01943	events in a parent's reads: a minority do	3	3	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+HG01943	... of them labelled	0	0	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+HG01943	events in a parent's reads: about half do	458	458	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+HG01943	... of them labelled	0	0	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+HG01943	events in a parent's reads: nearly all do	227	227	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+HG01943	... of them labelled	0	0	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+HG01943	events in a parent's reads: too few reads to say	28	28	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+HG01943	... of them labelled	0	0	yes	2026-12-04_part_of_cells_label/events_by_long_reads.tsv
+HG01943	rows of the cluster table recovered the same	3339	3339	yes	2026-11-14_missing_alleles_long_reads/checks.tsv (all rows)

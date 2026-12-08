@@ -1,0 +1,22 @@
+id	sequence	start	end	role	confidence	alleles	alleles_sorted	long_reads_hold_the_allele_at	of_them_nearly_all	of_them_beside_the_release	in_a_parents_reads	in_neither	answer	bases_to_the_nearest_known_issue_of_the_truth_genome	its_kind
+cp000013	chr11_MATERNAL	10550825	10553014	twin	high	5	5	0	0	0	0	0	the long reads do not show it	738258	HapSwitch
+cp000023	chr11_PATERNAL	10573794	10575981	twin	high	5	5	0	0	0	0	0	the long reads do not show it	3388055	DeepPolish
+cp000070	chr14_MATERNAL	108282717	108284421	locus	high	5	5	4	0	4	0	0	the long reads show it	0	NucFlag
+cp000074	chr14_MATERNAL	108417166	108431323	locus	high	11	11	9	0	9	0	0	the long reads show it	0	NucFlag
+cp000076	chr14_MATERNAL	108536190	108548503	locus	high	5	5	0	0	0	0	0	the long reads do not show it	92362	NucFlag
+cp000087	chr14_PATERNAL	105683892	105692936	twin	high	5	5	0	0	0	0	0	the long reads do not show it	147655	NucFlag
+cp000114	chr17_MATERNAL	23212125	23213985	twin	high	6	6	1	0	1	0	0	cannot say	2104435	DeepTrio
+cp000120	chr17_PATERNAL	23146602	23148462	twin	high	6	6	0	0	0	0	0	the long reads do not show it	6887264	DeepTrio
+cp000149	chr1_MATERNAL	1416333	1419444	locus	high	6	3	0	0	0	0	0	the long reads do not show it	328492	NucFlag
+cp000151	chr1_MATERNAL	2180340	2202346	locus	high	5	5	0	0	0	0	0	the long reads do not show it	400787	NucFlag
+cp000170	chr1_PATERNAL	1421762	1424873	twin	high	6	3	0	0	0	0	0	the long reads do not show it	327537	NucFlag
+cp000172	chr1_PATERNAL	2244467	2272925	twin	high	5	5	0	0	0	0	0	the long reads do not show it	153601	DeepTrio
+cp000214	chr2_MATERNAL	90324379	90338058	locus	high	5	5	1	0	1	0	0	cannot say	179000	DeepTrio
+cp000238	chr2_PATERNAL	90249664	90263344	twin	high	5	5	3	0	3	0	0	the long reads show it	14468	NucFlag
+cp000281	chr5_MATERNAL	82380802	82382250	twin	high	6	6	1	0	1	0	0	cannot say	1471029	DeepTrio
+cp000284	chr5_MATERNAL	136679243	136683010	twin	high	9	9	0	0	0	0	0	the long reads do not show it	628799	DeepTrio
+cp000297	chr5_PATERNAL	87980087	87981535	twin	high	6	6	0	0	0	0	0	the long reads do not show it	50231	HapSwitch
+cp000301	chr5_PATERNAL	142305918	142309685	twin	high	9	9	0	0	0	0	0	the long reads do not show it	1234022	DeepTrio
+cp000320	chr6_MATERNAL	161201889	161229991	locus	high	11	11	0	0	0	0	0	the long reads do not show it	455461	NucFlag
+cp000330	chr6_PATERNAL	160824640	160848253	twin	high	6	6	0	0	0	0	0	the long reads do not show it	455758	NucFlag
+cp000396	chrX_MATERNAL	124932453	124933852	twin	high	10	10	0	0	0	0	0	the long reads do not show it	304732	HapSwitch

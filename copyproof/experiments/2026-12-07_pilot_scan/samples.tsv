@@ -1,0 +1,21 @@
+order	sample	chosen	rank_in_the_draw	population	superpopulation	sex	father	mother	both_parents_in_nygc_30x	nygc_set	hprc_assembly	hgsvc3_assemblies
+1	HG00733	named		PUR	AMR	F	HG00731	HG00732	yes	698	hifiasm/trio	yes
+2	HG02818	named		GWD	AFR	F	HG02816	HG02817	yes	698	hifiasm/trio	yes
+3	NA19036	named		LWK	AFR	F			no	2504	hifiasm/hic	yes
+4	HG01175	drawn	1	PUR	AMR	F	HG01173	HG01174	yes	698	hifiasm/trio	no
+5	HG01109	drawn	2	PUR	AMR	M	HG01107	HG01108	yes	698	hifiasm/trio	no
+6	HG03704	drawn	3	PJL	SAS	F	HG03702	HG03703	yes	698	hifiasm/trio	no
+7	HG01981	drawn	4	PEL	AMR	F	HG01979	HG01980	yes	698	hifiasm/trio	no
+8	HG03834	drawn	5	BEB	SAS	F	HG03833	HG03832	yes	698	hifiasm/trio	no
+9	HG02258	drawn	6	ACB	AFR	M	HG02314	HG02315	yes	698	hifiasm/trio	no
+10	HG01884	drawn	7	ACB	AFR	F	HG01885	HG01956	yes	698	hifiasm/trio	no
+11	HG01940	drawn	8	PEL	AMR	F	HG01938	HG01939	yes	698	hifiasm/trio	no
+12	HG02622	drawn	9	GWD	AFR	F	HG02620	HG02621	yes	698	hifiasm/trio	no
+13	HG00621	drawn	10	CHS	EAS	M	HG00619	HG00620	yes	698	hifiasm/trio	no
+14	HG02145	drawn	11	ACB	AFR	M	HG02143	HG02144	yes	698	hifiasm/trio	no
+15	HG00438	drawn	12	CHS	EAS	F	HG00436	HG00437	yes	698	hifiasm/trio	no
+16	HG01978	drawn	13	PEL	AMR	F	HG01977	HG01976	yes	698	hifiasm/trio	no
+17	HG03098	drawn	14	MSL	AFR	M	HG03096	HG03097	yes	698	hifiasm/trio	no
+18	HG01993	drawn	15	PEL	AMR	F	HG01991	HG01992	yes	698	hifiasm/trio	no
+19	HG00735	drawn	16	PUR	AMR	F	HG01047	HG00734	yes	698	hifiasm/trio	no
+20	HG02015	drawn	17	KHV	EAS	M	HG02017	HG02016	yes	698	hifiasm/trio	no
