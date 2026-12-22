@@ -2,6 +2,7 @@
 """Do a parent's reads hold the release's bases where the sample's own short reads do not?
 
   parents_as_a_witness.py SAMPLE SAMPLE_DIR OUT.tsv [--long-run long] [--scan PREFIX] [--parents MOTHER FATHER] [--summary-only]
+                          [--others-from PREFIX [--others NAME ...]]
 
 Added on 2026-12-21, after the pre-registration (PREREGISTRATION.md, section 7), at the maintainer's
 word after a review of the method. It makes no call and changes no rule: it reads counts that the
@@ -31,8 +32,17 @@ It needs the scored run's track, so it runs before the sample is cleaned. A samp
 in its scored run gets a table without rows. A named sample without parents has its two other
 assemblies in a scan of their own, which the driver makes for the scoring (`labels/scan`): given
 with --scan, it gives a row a place with what those assemblies hold, and nothing for the parents
-(added on 2026-12-22, before the first such sample, NA19036, had finished its stages). Writes
-OUT.tsv, a row a place, and beside it
+(added on 2026-12-22, before the first such sample, NA19036, had finished its stages).
+
+A chosen sample has its parents in its scored run and its other assemblies in a second scan, the
+one that `second_judge.py` makes of the release with the sample's reads and those assemblies. With
+--others-from that scan is read as well, and the sets named with --others (every further set when
+none is named) are added to the table as `held_by_...`, beside the parents: the third witness for
+such a sample. The two scans track the same k-mers of the same release, so a place has the same
+number of unread k-mers in both; the script stops if one does not (added on 2026-12-22, after
+HG01258 had finished its declared stages and before a list of it was made).
+
+Writes OUT.tsv, a row a place, and beside it
 OUT.by_the_long_reads.tsv: the places by what the long reads said and what the parents' reads say,
 and, where the run carries further sets, at how many of them all of those sets hold the k-mers and
 at how many none does, by the same two bounds. With --summary-only the second table is made again
@@ -88,6 +98,28 @@ def witness(sample: str, sc, points: pd.DataFrame, mother: int | None, father: i
     return rows
 
 
+def sets_of(reads: list[str], parents: list[str], named: list[str]) -> dict[str, int]:
+    """The further sets of a scan by name and column: those named, or every set but the first (the sample's) and the parents'."""
+    missing = [name for name in named if name not in reads]
+    if missing:
+        raise SystemExit(f"the scan has no set named {', '.join(missing)} (its sets: {', '.join(reads)})")
+    return {name: i for i, name in enumerate(reads) if i > 0 and name not in parents and (not named or name in named)}
+
+
+def with_the_sets_of(rows: list[dict], second: list[dict]) -> list[dict]:
+    """The rows of the scored run's scan with the further sets of a second scan beside them. Both scans track the same
+    k-mers of the same release and count the same reads of the sample, so a place's unread k-mers are the same in both."""
+    by_name = {r["name"]: r for r in second}
+    out = []
+    for r in rows:
+        x = by_name.get(r["name"])
+        if x is None or int(x["unread_kmers"]) != int(r["unread_kmers"]):
+            raise SystemExit(f"{r['name']}: {r['unread_kmers']} unread k-mers in the scored run's scan and "
+                             f"{'no row' if x is None else x['unread_kmers']} in the second scan: the two are not of the same release and reads")
+        out.append({**r, **{k: v for k, v in x.items() if k.startswith("held_by_")}})
+    return out
+
+
 def by_the_long_reads(sample: str, rows: list[dict]) -> list[dict]:
     """The places by what the long reads said and what the parents' reads say; with further sets of k-mers in the
     table, at how many places all of them hold the place's k-mers and at how many none does."""
@@ -114,6 +146,8 @@ def main() -> int:
     ap.add_argument("--scan", help="the scored run's scan, as a prefix (default SAMPLE_DIR/short/scan)")
     ap.add_argument("--parents", nargs=2, default=["mother", "father"], help="the names of the parents' read sets in the scan")
     ap.add_argument("--summary-only", action="store_true", help="make the second table again from OUT.tsv, without the track")
+    ap.add_argument("--others-from", help="a second scan of the release, as a prefix, whose further sets of k-mers are added to the table (second_judge.py's scan)")
+    ap.add_argument("--others", nargs="*", default=[], help="the sets of that scan to take, by name (default: every set but the sample's and the parents')")
     a = ap.parse_args()
     out = Path(a.out)
     if a.summary_only:
@@ -135,6 +169,9 @@ def main() -> int:
     else:
         others = {name: i for i, name in enumerate(sc.reads) if i > 0 and name not in a.parents}
         rows = witness(a.sample, sc, points, sc.reads.index(a.parents[0]), sc.reads.index(a.parents[1]), others)
+    if a.others_from and rows:
+        second = Scan(a.others_from)
+        rows = with_the_sets_of(rows, witness(a.sample, second, points, None, None, sets_of(second.reads, a.parents, a.others)))
     with open(out, "w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=COLUMNS + [k for k in (rows[0] if rows else {}) if k.startswith("held_by_")], delimiter="\t", lineterminator="\n")
         wr.writeheader()

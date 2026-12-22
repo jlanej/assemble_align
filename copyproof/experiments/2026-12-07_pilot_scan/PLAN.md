@@ -538,7 +538,7 @@ when the first of them is written.
 | `cards_for_every_issue.py` | since 2026-12-21: the card of every high-confidence issue, drawn before a sample's track goes |
 | `the_list.py`, `evidence_sheet.py` | since 2026-12-21: per release, the places its own reads do not support; and the long reads at a place, base by base, or their depth along the copies |
 | `checks_after_the_scored_run.py` | since 2026-12-21: two failures of a scored run that would pass unnoticed, and how many places the run with long reads leaves out |
-| `parents_as_a_witness.py` | since 2026-12-21: what the parents' reads, and a named sample's other assemblies, hold of the release's k-mers at the places asked of the long reads |
+| `parents_as_a_witness.py` | since 2026-12-21: what the parents' reads, and a named sample's other assemblies, hold of the release's k-mers at the places asked of the long reads; since 2026-12-22 also a chosen sample's other assembly that can judge bases, from the second judge's scan |
 | `collapse_candidates.py` | since 2026-12-21: stretches of excess depth, counted where the truth is known and listed apart for a sample |
 | `after_a_sample.py` | since 2026-12-21: the scripts above and the two below for one finished sample, in a fixed order, each step once |
 | `nanopore_trial.py` | since 2026-12-21: the release's nanopore reads asked what its HiFi reads were asked; a trial on NA19240, run that day, and since then run on the pilot samples beside the list |
@@ -684,6 +684,11 @@ Added after the three named samples' results (pre-registration, section 7, the e
   NAME` counts the nanopore reads' answers from the tables of the two scripts above and of
   `wrong_bases_by_their_support.py`. It reads tables only and takes seconds; it is run when a
   sample's nanopore reading is done, into the folder of that reading.
+- A chosen sample's second judge runs before `after_a_sample.py`, and with `--keep-track` where
+  `judges.tsv` names an assembly of it that can judge bases (HG01258: `hifi_trio`): the witness
+  step then reads that scan too (`parents_as_a_witness.py --others-from`), and the list and the
+  table of witnesses have the other assembly beside the parents. The kept scan, about 20 GiB, is
+  removed when the steps after the sample are done.
 - `discordances_by_the_reads.py SAMPLE SEGMENTS DATA/work/pilot/SAMPLE/short OUT --release
   DATA/hprc_r2/SAMPLE --indexes SHEETS_DIR --reference GRCh38` takes the scorer's table of
   discordances (`short.eval.segments.tsv` of a named sample; the second judge's table of a chosen

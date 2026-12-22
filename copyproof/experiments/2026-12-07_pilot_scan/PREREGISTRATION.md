@@ -1091,3 +1091,18 @@ hold the k-mers and the HiFi reads cannot say, in neither a repeat nor a run of 
 nanopore reads carry them at 5 places, do not at 9 and cannot say at 4; where the HiFi reads carry
 them, at 137 of 139. A listed place is matched to the place asked by its first base, since the
 scored run and the run with long reads give a place's end differently.
+
+**A chosen sample's other assembly as a witness** (`parents_as_a_witness.py`, `after_a_sample.py`;
+14:02 to 14:05 CST, after HG01258 had finished its declared stages at 14:00 and its declared tables
+had been made and read as a preview, and before a list of it existed). A named sample's two HGSVC3
+assemblies are a witness at every place asked of the long reads, because they are in its scored
+run or in the scan made for its scoring. A chosen sample's other assemblies are in the second
+judge's scan only, which that script removes when it has scored. So that a chosen sample's listed
+wrong bases have that witness as well, the scan is kept until the witness step has read it, and
+the step sets beside the parents what those other assemblies hold of which `judges.tsv` says that
+they can judge bases. That table was written on 2026-12-21, before any sample ran: for HG01258 it
+names one assembly, of other HiFi reads (`hifi_trio`), and for HG02615 none, whose table of
+witnesses then says that it has no such witness. The two scans are of the same release and the
+same reads of the sample, and the step stops if a place has another number of unread k-mers in the
+second. For HG01258 the scan was kept by writing the second judge's own marker of its last step
+before that step ran (14:02), the script being under way without `--keep-track`.

@@ -30,6 +30,12 @@ HPRC's own calls and its annotation of the release are given to the list where t
 the drive (DATA/hprc_r2/SAMPLE/qc and annot): a named sample's are, after its stages; a chosen
 sample's are fetched by hand when they may be opened (section 5, and the maintainer's word).
 
+A chosen sample's other assemblies are in the second judge's scan (`judges/scan`). Where that scan
+is on the drive, the witness step also asks it about the assemblies of which `judges.tsv` says
+that they can judge bases, and sets what they hold beside the parents (added on 2026-12-22, after
+HG01258 had finished its declared stages and before a list of it was made). So the second judge is
+run before this script, and its scan kept until this script is done.
+
 The steps read the sample's track and its reads' databases, so they run before the sample is
 cleaned. They may run while the driver works on the next sample. Only the second pass starts the
 engine, for the moment it takes to cut the places' sequences out of the release; the driver, which
@@ -39,6 +45,7 @@ waits for other engine jobs, may wait that long before a stage.
 from __future__ import annotations
 
 import argparse
+import csv
 import shlex
 import subprocess
 import sys
@@ -48,6 +55,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 EVERY = "long_every_place"
 STEPS = ["cards", "witness", "list", "mito", "depth", "sheets", "support", "every", "again", "asked"]
+FOR_BASES = "copies and bases"  # how judges.tsv starts what an assembly can judge when it can judge bases
+
+
+def judges_for_bases(sample: str, table: Path = HERE / "judges.tsv") -> list[str]:
+    """The other assemblies of a chosen sample of which judges.tsv says that they can judge bases and not copies alone."""
+    with open(table, newline="") as f:
+        return [r["judge"] for r in csv.DictReader(f, delimiter="\t") if r["sample"] == sample and r["what_it_can_judge"].startswith(FOR_BASES)]
 
 
 def commands(data: Path, sample: str, work: str) -> dict[str, list[list]]:
@@ -72,6 +86,10 @@ def commands(data: Path, sample: str, work: str) -> dict[str, list[list]]:
     first, second = w / "list", w / "list_every_place"
     # a named sample without parents: its two other assemblies are in a scan of their own, made for the scoring
     of_labels = ["--scan", w / "labels" / "scan"] if (w / "labels" / "scan.track.bin").is_file() else []
+    # a chosen sample: its other assemblies are in the second judge's scan. Those that judges.tsv says can judge bases are a witness
+    fit = judges_for_bases(sample)
+    if fit and (w / "judges" / "scan.track.bin").is_file():
+        of_labels += ["--others-from", w / "judges" / "scan", "--others"] + fit
     fullest = (w / "done" / EVERY).is_file()  # the second pass has made its run
     asked = [py, HERE / "reads_at_every_place_asked.py", sample, w, release, w / ("asked_every_place" if fullest else "asked"),
              "--long-run", EVERY if fullest else "long", "--witness", (second if fullest else first) / f"{sample}.parents_as_a_witness.tsv"]

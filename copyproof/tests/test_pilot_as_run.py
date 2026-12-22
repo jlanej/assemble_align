@@ -624,6 +624,27 @@ def test_the_parents_reads_are_asked_about_the_k_mers_that_the_samples_short_rea
     assert [(r["unread_kmers"], r["the_parents_reads"], r["in_the_mothers_reads"], r["held_by_verkko"]) for r in alone] == [(4, "", "", 3), (1, "", "", 0)]
     assert [(r["the_parents_reads"], r["places"], r["no_other_set_holds_them"]) for r in P.by_the_long_reads("S", alone)] == [("", 1, 0), ("", 1, 1)]
 
+    # a chosen sample: its other assemblies are in a second scan of the same release and reads; the sets named are set beside the parents
+    class Second:
+        reads = ["sample", "hifi_trio", "ont_shasta"]
+
+        def records(self, contig):
+            pos, m, c = Track().records(contig)
+            return pos, m, np.array([[0, 3, 0], [0, 3, 1], [0, 0, 0], [9, 9, 9], [0, 3, 0], [0, 0, 5], [0, 6, 6]], dtype=np.uint16)
+
+    assert P.sets_of(Second.reads, ["mother", "father"], ["hifi_trio"]) == {"hifi_trio": 1}
+    assert P.sets_of(Second.reads, ["mother", "father"], []) == {"hifi_trio": 1, "ont_shasta": 2} and P.sets_of(Track.reads, ["mother", "father"], []) == {"verkko": 3}
+    with pytest.raises(SystemExit, match="no set named"):
+        P.sets_of(Second.reads, ["mother", "father"], ["verkko"])
+    of_the_second = P.witness("S", Second(), points, None, None, P.sets_of(Second.reads, ["mother", "father"], ["hifi_trio"]))
+    merged = P.with_the_sets_of([a, b], of_the_second)
+    assert [(r["held_by_verkko"], r["held_by_hifi_trio"], r["in_a_parents_reads"], r["the_parents_reads"]) for r in merged] == [(3, 3, 3, "hold some"), (0, 0, 0, "do not hold them")]
+    assert "held_by_ont_shasta" not in merged[0] and list(merged[0])[:len(a)] == list(a)
+    with pytest.raises(SystemExit, match="not of the same release and reads"):  # a place with another number of unread k-mers in the second scan
+        P.with_the_sets_of([dict(a, unread_kmers=5), b], of_the_second)
+    with pytest.raises(SystemExit, match="no row"):
+        P.with_the_sets_of([a, dict(b, name="run7")], of_the_second)
+
 
 def test_excess_depth_is_counted_where_the_truth_is_known(tmp_path):
     K = load("collapse_candidates")
@@ -677,6 +698,19 @@ def test_what_is_made_of_a_finished_sample_is_run_in_one_order(tmp_path, capsys,
         cmd = [str(c) for c in cmd]
         assert cmd[cmd.index("--scan") + 1] == str(tmp_path / "work" / "pilot" / "S" / "labels" / "scan")
     (tmp_path / "work" / "pilot" / "S" / "labels" / "scan.track.bin").unlink()
+    # a chosen sample: the other assemblies of which judges.tsv says that they can judge bases are asked of the second judge's scan
+    assert A.judges_for_bases("HG01258") == ["hifi_trio"] and A.judges_for_bases("HG02615") == [] and A.judges_for_bases("S") == []
+    (tmp_path / "work" / "pilot" / "HG01258" / "judges").mkdir(parents=True)
+    assert "--others-from" not in [str(c) for c in A.commands(tmp_path, "HG01258", "pilot")["witness"][0]]  # not before that scan is made
+    (tmp_path / "work" / "pilot" / "HG01258" / "judges" / "scan.track.bin").write_text("")
+    chosen = A.commands(tmp_path, "HG01258", "pilot")
+    for cmd in (chosen["witness"][0], chosen["again"][1]):
+        cmd = [str(c) for c in cmd]
+        assert cmd[cmd.index("--others-from") + 1] == str(tmp_path / "work" / "pilot" / "HG01258" / "judges" / "scan")
+        assert cmd[cmd.index("--others") + 1:] == ["hifi_trio"] and "--scan" not in cmd
+    (tmp_path / "work" / "pilot" / "HG02615" / "judges").mkdir(parents=True)
+    (tmp_path / "work" / "pilot" / "HG02615" / "judges" / "scan.track.bin").write_text("")
+    assert "--others-from" not in [str(c) for c in A.commands(tmp_path, "HG02615", "pilot")["witness"][0]]  # its one other assembly is not for bases
     # nothing runs before the driver has finished the sample
     monkeypatch.setattr(sys, "argv", ["after_a_sample.py", str(tmp_path), "S"])
     assert A.main() == 3 and "has not finished its stages" in capsys.readouterr().out
