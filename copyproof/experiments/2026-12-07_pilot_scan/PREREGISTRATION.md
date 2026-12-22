@@ -1010,3 +1010,84 @@ and are kept; copies fetched over one connection, each with its published MD5, w
 place; and the driver's check stage, unchanged, found all twelve of the sample's files to match
 their published MD5 (08:27 CST) before anything of the sample was counted or run. The two files
 of the first fetch had been removed to make the second.
+
+### 2026-12-22: after results of the three named samples
+
+What follows was added on 2026-12-22 after the three named samples had finished their declared
+stages (NA19036 at 10:43 CST) and after the comparisons of section 3.2 had been computed for them
+with the declared script. It was written from 12:08 to 12:19 CST, while HG01258's reads were being
+counted and no result of the fourth or the fifth sample existed, but for one paragraph, which gives
+its own time. As in the entry above, none of it changes a rule, a threshold, a prediction, a
+declared script or a declared table, and none of it is a declared number.
+
+**What the sample's own reads hold where the other assemblies differ from the release**
+(`discordances_by_the_reads.py`). The comparison "2 loss" of section 3.2, of the surplus copies of
+5 kb and more that both other assemblies lack, those that the package finds, did not hold on any
+of the three named samples: 42 of 52, 87 of 114 and 43 of 82, against the 117 of 127 predicted. The
+verdicts stand as they are. The script was written to see what the missed ones are: errors that
+the package does not call, or places where both other assemblies are wrong. For every assessable
+discordance of 5 kb and more it takes, from the windows that the scored run keeps, the sample's
+short reads over the release's copies (1 where the reads hold what the release holds), sets beside
+it the other assemblies' copies over the release's, and says where the reads lie between the two:
+"the other assemblies' number" up to a quarter of the way to the release's, "the release's number"
+from three quarters, "between" otherwise, and "beyond" one of them where the reads lie outside the
+two by more than half the distance between them. It also says whether one of the package's own
+copy-number segments of that direction, issue or anomaly of depth, covers half of the discordance.
+The bounds were fixed on the three samples' tables. Seen on them when the script was written: at
+the 248 assessable discordances of that kind the reads hold the other assemblies' number, or still
+fewer copies, at 206, lie between at 39 and hold the release's number at 3; of the 76 that the
+package missed, at 58, 15 and 3. A discordance is no finding by itself: the scorer marks every
+stretch whose k-mers the other assemblies hold at another number, the copy that is surplus and the
+copies that are not, so that neither the number of discordances nor their bases is that of errors.
+
+**The script was brought in line with the record of 2026-11-14** (13:07 to 13:15 CST, after
+HG01258's scored run had finished at 13:05:47; nothing of that sample was read for it, and its
+discordances cannot exist before its second judge, which had not run). The record of the held-out
+test on NA19240 had looked at her twelve missed discordances in the same way, with the same two
+ratios (`../2026-11-14_na19240_heldout/after.py`, `after_missed_summary.tsv`,
+`after_reads_as_referee.tsv`). Three things follow that record now. The depth of one copy is the
+run's own, from its summary, where the script first took the first estimate that the windows' file
+holds, which is up to 1.3% lower. Two columns go by that record's rules: to which of the two the
+reads are nearer, by the midpoint, and the kind of the package's own segments, of either direction,
+that covers most of the discordance, with "no segment" under a tenth. Run on the rehearsal's run of
+NA19240, the script gives that record's two tables row for row, counts, bases and medians. With
+the run's own depth the counts of the paragraph above are, as the script stands: 209, 36 and 3 at
+the 248, and 59, 14 and 3 at the 76 missed. By that record's rules the reads are nearer to the
+other assemblies at 236 of the 248 and at 68 of the 76 missed, and at the 76 missed the package
+holds a segment judged a change of depth at 40, an irregular one at 22, an ambiguous one at 5, a
+change of copies at 2, and no segment at 7. It makes no issue of the first two kinds.
+
+**The immunoglobulin loci are named for a discordance** (the same script). The samples are B-cell
+lines. In the three immunoglobulin loci a B cell removes DNA when it rearranges them, and the
+cells of a line need not all carry one rearrangement, so that a difference there between
+assemblies, or between an assembly and the reads, is no plain error of an assembly. A discordance
+is said to lie in a locus when half or more of it aligns inside the locus on GRCh38 (the reference
+that the pilot already holds; minimap2 2.30 with `-x asm20`, alignments of 1 kb or more at 95%
+identity or more; the loci by NCBI Gene on GRCh38.p14: IGK, chromosome 2, 88,857,361 to 90,235,368;
+IGH, chromosome 14, 105,586,437 to 106,879,844; IGL, chromosome 22, 22,026,076 to 22,922,913).
+This was added when NA19036's largest missed discordances were seen to lie where those loci are.
+Seen then: 43 of NA19036's 82 assessable discordances of that kind lie in a locus, and the package
+found 9 of the 43; outside the loci it found 34 of 39. Seven sequences of its release of under
+1 Mb, 2.6 Mb together, carry such discordances and lie in a locus over their whole length. None of
+HG00733's 52 or HG02818's 114 lies in a locus. So the loci account for what NA19036 falls short by
+beyond the other two samples, and not for the shortfall: outside the loci the three samples
+together are 163 of 205, which by the test of section 3 still does not hold (p = 0.0013), and
+NA19036 alone is 34 of 39 (p = 0.26). The lists do not name the loci; of the 2,704 listed places of the
+three samples 17 lie in one by the same measure on the place and 5 kb either side, counted once by
+hand and by no script of this folder.
+
+**The nanopore reads' answers are counted by a script** (`nanopore_as_a_second_witness.py`). The
+entry above says that a nanopore answer is a second witness where the HiFi reads answer and none
+where they do not, from one table of NA19240. For the pilot samples the counts behind that were
+first made by hand. The script makes them, the same way for each sample: the nanopore reads'
+answers at every place asked by the HiFi reads' answer; at places whose sequence is taken as real
+because a parent's reads or both other assemblies hold its k-mers, where the HiFi reads carry them
+and where the HiFi reads cannot say; at the listed wrong bases; and at the places of the table of
+what only part of the long reads hold; each also by what lies around the place. The break-down by
+what lies around was added on NA19036's table: of its 40 places taken as real at which the HiFi
+reads cannot say, 32 are in telomere repeats, so that its own table says little of other
+sequence. On HG02818 the sentence above does not rest on telomere repeats: where a parent's reads
+hold the k-mers and the HiFi reads cannot say, in neither a repeat nor a run of one base, the
+nanopore reads carry them at 5 places, do not at 9 and cannot say at 4; where the HiFi reads carry
+them, at 137 of 139. A listed place is matched to the place asked by its first base, since the
+scored run and the run with long reads give a place's end differently.

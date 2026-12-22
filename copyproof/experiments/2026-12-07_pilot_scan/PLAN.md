@@ -545,6 +545,8 @@ when the first of them is written.
 | `wrong_bases_by_their_support.py` | since 2026-12-21, after the first sample's results: the listed wrong bases with every witness, counted step by step |
 | `reads_at_every_place_asked.py` | since 2026-12-21, after the first sample's results: the long reads read by read at every place a run with long reads asked about, and the release's bases that only part of them hold |
 | `stalled_remote_reads.py` | since 2026-12-21: a watch that stops a read of a remote alignment that no longer moves, so that its step asks again |
+| `nanopore_as_a_second_witness.py` | since 2026-12-22, after the three named samples' results: the nanopore reads' answers counted where a place's sequence is taken as real, at the listed wrong bases and at what only part of the long reads hold, each by what lies around the place |
+| `discordances_by_the_reads.py` | since 2026-12-22, after the three named samples' results: every assessable discordance of 5 kb and more with what the sample's own short reads hold there, whether the package's own segments cover it, and whether it lies in an immunoglobulin locus |
 | `long_run_every_place.py` | since 2026-12-21: a second pass that asks the long reads at every qualifying place, beside the declared run |
 | `mitochondrial.py` | since 2026-12-21: whether a release's sequence of 16 to 17 kb, on which the list names no place, is the mitochondrial genome |
 | `../../tests/test_pilot_as_run.py` | tests of what was added on 2026-12-21 and 2026-12-22 |
@@ -675,6 +677,20 @@ Added after the first sample's results (pre-registration, section 7, the entry o
 - A named sample without parents (NA19036) gets its two other assemblies as a witness from the
   scan that the driver makes for its scoring (`labels/scan`); `after_a_sample.py` passes it.
 
+Added after the three named samples' results (pre-registration, section 7, the entry of
+2026-12-22); looked at afterwards as well, and neither is a step of `after_a_sample.py`:
+
+- `nanopore_as_a_second_witness.py SAMPLE NANOPORE_DIR ASKED_DIR OUT --support TABLE --chemistry
+  NAME` counts the nanopore reads' answers from the tables of the two scripts above and of
+  `wrong_bases_by_their_support.py`. It reads tables only and takes seconds; it is run when a
+  sample's nanopore reading is done, into the folder of that reading.
+- `discordances_by_the_reads.py SAMPLE SEGMENTS DATA/work/pilot/SAMPLE/short OUT --release
+  DATA/hprc_r2/SAMPLE --indexes SHEETS_DIR --reference GRCh38` takes the scorer's table of
+  discordances (`short.eval.segments.tsv` of a named sample; the second judge's table of a chosen
+  one) and the windows and the summary of the scored run, so it is run before a sample is cleaned. It reads about
+  half a gigabyte from the drive, cuts the discordances out of the release and aligns them to the
+  three immunoglobulin loci of GRCh38 with minimap2 (2.30 here; samtools 1.22.1): under a minute.
+
 **Disk.** `disk_budget_as_run.tsv` (`as_run.py --free 848`) has the list as run without the other
 assemblies, and with the declared cleaning: the fullest moment of part 1 is then that of the three
 named samples, 272 GiB above the start. With nothing cleaned, part 1 ends with 447 GiB on the
@@ -796,6 +812,18 @@ Found on the way and left as they are:
   The driver's check stage caught it by the published MD5. A file without a published MD5 is not
   guarded so: those of the first three samples were compared with the MD5 that the server gives
   for them. A check of what a request returned belongs in the fetch script, after the pilot.
+- **The package keeps most missed surplus copies as anomalies of depth, and the lists do not name
+  the immunoglobulin loci.** Found on 2026-12-22, when the comparison of the surplus copies did not
+  hold on any named sample (`discordances_by_the_reads.py`). Of the 76 assessable discordances
+  of that kind that the package missed on the three samples, the package holds a segment of
+  its own at 69, at 62 of them of the kinds `DEPTH` and `IRREGULAR`, which it keeps as anomalies
+  of depth and makes no issue of, and the sample's short reads hold the other assemblies' number
+  of copies, or fewer, at 59 of the 76: the reads' deficit is seen and not made an issue. The
+  record of 2026-11-14 saw the same at 10 of NA19240's 12. And 34 of NA19036's 39 missed
+  ones lie in the three immunoglobulin loci, where a B-cell line's DNA differs from the person's
+  by the cells' own rearrangements. Whether a deficit of that kind is to be called, and a column
+  that names those loci (and the T-cell receptor loci for a sample that is no B-cell line), are for
+  the package and the list, after the pilot.
 
 ## Not in scope
 

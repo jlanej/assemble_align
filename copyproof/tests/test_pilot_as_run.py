@@ -698,6 +698,100 @@ def test_the_nanopore_reads_are_set_beside_the_hifi_reads_place_by_place():
     assert N.REACH == 2000 and N.PLACE == ["name", "contig", "start", "end"]
 
 
+def test_the_nanopore_answers_are_counted_where_the_sequence_is_taken_as_real():
+    W = load("nanopore_as_a_second_witness")
+    names = [f"run{i}" for i in range(8)]
+    asked = pd.DataFrame({
+        "sample": "S", "name": names, "contig": "c", "start": [100 * i for i in range(8)], "end": [100 * i + 60 for i in range(8)],
+        "the_run_with_long_reads_said": ["carried", "carried", "carried", "unclear", "unclear", "not_carried", "not_carried", "carried"],
+        "around_it": ["none of these", "a run of 8 or more of one base", "none of these", "telomere repeats", "none of these", "none of these", "none of these",
+                      "none of these"],
+        "long_reads_over_the_place": [30, 28, 31, 1, 2, 20, 22, 25],
+        "the_parents_reads": ["hold them", "hold them", "do not hold them", "hold them", "do not hold them", "do not hold them", "do not hold them", "hold some"],
+        "the_other_assemblies": ["hold them", "do not hold them", "hold them", "hold them", "hold them", "do not hold them", "do not hold them", None]})
+    points = pd.DataFrame({"name": names[:7], "kmers": 10, "nanopore_reads": ["carried", "not_carried", "carried", "not_carried", "unclear", "not_carried", "carried"],
+                           "nanopore_reads_over": [30, 31, 29, 19, 3, 33, 35], "nanopore_kmers_carried": [10, 0, 10, 0, 4, 0, 9]})
+    m = W.beside(asked, points)
+    assert len(m) == 8 and pd.isna(m["nanopore_reads"].iloc[7]) and m["the_other_assemblies"].iloc[7] == ""  # a place without a nanopore answer stays
+    # a listed place is the place asked that starts at the same base (the scored run gives another end); one listed place was not asked
+    support = pd.DataFrame({"contig": "c", "start": ["500", "600", "9999"], "end": ["530", "660", "10030"], "where": ["none of these", "rDNA", "none of these"],
+                            "passes_every_step_the_sample_has_a_witness_for": ["yes", "no", "no"]})
+    held = pd.DataFrame({"place": ["run0", "run0", "run2"], "what_it_is_taken_for": ["a base", "a base", "a length"]})
+    c = W.counts("S", "R1041", m, support, held)
+
+    def answers(words: str, around: str = "every") -> tuple:
+        r = c[(c["the_places"] == words) & (c["around_it"] == around)].iloc[0]
+        return tuple(int(r[x]) for x in ("places", "nanopore_carried", "nanopore_not_carried", "nanopore_unclear", "without_a_nanopore_answer"))
+
+    assert answers("every place asked at which the HiFi reads carry the release's k-mers") == (4, 2, 1, 0, 1)
+    assert answers("every place asked at which the HiFi reads cannot say") == (2, 0, 1, 1, 0)
+    real = "taken as real: the HiFi reads carry them and a parent's reads hold them"
+    assert answers(real) == (2, 1, 1, 0, 0) and answers(real, "none of these") == (1, 1, 0, 0, 0) and answers(real, "a run of 8 or more of one base") == (1, 0, 1, 0, 0)
+    assert answers("taken as real: the HiFi reads carry them and both other assemblies hold them") == (2, 2, 0, 0, 0)
+    assert answers("taken as real: the HiFi reads carry them, and a parent's reads and both other assemblies hold them") == (1, 1, 0, 0, 0)
+    assert answers("taken as real where the HiFi reads cannot say: a parent's reads hold them") == (1, 0, 1, 0, 0)
+    thin = "taken as real where the HiFi reads cannot say: both other assemblies hold them"
+    assert answers(thin) == (2, 0, 1, 1, 0) and answers(thin, "telomere repeats") == (1, 0, 1, 0, 0)
+    assert not len(c[(c["the_places"] == real) & (c["around_it"] == "telomere repeats")])  # what lies around no such place has no row
+    assert answers("a listed wrong base") == (3, 1, 1, 0, 1) and answers("a listed wrong base in ordinary sequence") == (2, 0, 1, 0, 1)
+    assert answers("a listed wrong base with the fullest support") == (1, 0, 1, 0, 0)
+    assert answers("a place with a base") == (1, 1, 0, 0, 0) and answers("a place with a length") == (1, 1, 0, 0, 0)  # a place counts once for a kind
+    assert list(c.columns) == W.COLUMNS and set(c["chemistry"]) == {"R1041"} and set(c["kind"]) == {"asked", "real", "thin", "listed", "part"}
+    # a sample without parents: the kinds of place that need them have one row that says so, and the others are counted as before
+    alone = W.counts("S", "R1041", m.assign(the_parents_reads=""))
+    said = alone[alone["witness"] == W.NO_WITNESS]
+    assert len(said) == 3 and said["places"].isna().all() and set(said["around_it"]) == {"every"}
+    assert int(alone[(alone["the_places"] == thin) & (alone["around_it"] == "every")]["places"].iloc[0]) == 2 and set(alone["kind"]) == {"asked", "real", "thin"}
+
+
+def test_a_discordance_is_set_beside_what_the_samples_own_reads_hold():
+    D = load("discordances_by_the_reads")
+    W, lam = 1000, 10.0
+    n, S = np.zeros((10, 4)), np.zeros((10, 4))  # ten windows of one sequence; column m: the k-mers that the release holds m times
+    n[:, 3] = 100
+    S[0:5, 3] = 100 * 2 * lam  # over the first five windows the reads hold two copies of what the release holds three times
+    S[5:10, 3] = 100 * 3 * lam  # over the last five, three
+    seg = pd.DataFrame({"contig": "c", "start": [0, 5000], "end": [5000, 10000], "direction": "loss", "kmers": [500, 500], "mean_delta": [-1.0, -1.0]})
+    r = D.by_the_reads(seg, W, lam, n, S, {"c": 0})
+    assert list(r["mean_copies_in_the_release"]) == [3.0, 3.0] and list(r["reads_over_the_releases_copies"]) == [0.667, 1.0]
+    assert list(r["the_other_assemblies_over_the_releases_copies"]) == [0.667, 0.667] and list(r["towards_the_release"]) == [0.0, 1.0]
+    assert list(r["the_reads_hold"]) == ["the other assemblies' number", "the release's number"]
+    assert list(r["reads_nearer_to"]) == ["the other assemblies", "the release"]  # the rule of the record of 2026-11-14, by the midpoint
+    assert [D.the_reads_hold(x) for x in (-0.6, -0.5, 0.25, 0.5, 0.75, 1.5, 1.6, float("nan"))] == [D.HOLD[0], D.HOLD[1], D.HOLD[1], D.HOLD[2], D.HOLD[3], D.HOLD[3], D.HOLD[4], ""]
+    # the package's own segments of the same direction: the share of a discordance that they cover, and the kind of the one that covers most
+    cn = pd.DataFrame({"contig": "c", "start": [0, 2000, 9000], "end": [1000, 4000, 10000], "direction": ["loss", "loss", "gain"], "kind": ["CN", "DEPTH", "CN"]})
+    c = D.covered(seg, cn)
+    assert list(c["covered_by_the_packages_own_segments"]) == [0.6, 0.0] and list(c["kind_of_the_one_that_covers_most"]) == ["DEPTH", ""]
+    assert list(c["copy_number_channel_holds"]) == ["DEPTH", "CN"]  # the kind that covers most, of either direction as in the record of 2026-11-14
+    few = D.covered(seg, pd.DataFrame({"contig": "c", "start": [0], "end": [400], "direction": ["loss"], "kind": ["CN"]}))
+    assert list(few["copy_number_channel_holds"]) == ["no segment", "no segment"] and list(few["kind_of_the_one_that_covers_most"]) == ["CN", ""]
+    # in a locus: half or more of a stretch aligns inside it; alignments in the padding beside it, short ones and unlike ones do not count
+    name = "chr2:88607361-90485368"
+    paf = ["\t".join(map(str, row)) for row in (
+        ("0", 10000, 0, 6000, "+", name, 1878008, 300000, 306000, 5900, 6000, 60),  # 88,907,361 and on: inside
+        ("1", 10000, 0, 9000, "+", name, 1878008, 1000, 10000, 9000, 9000, 60),  # in the padding before the locus
+        ("2", 10000, 0, 9000, "+", name, 1878008, 300000, 309000, 8100, 9000, 60),  # 90% alike
+        ("3", 10000, 0, 900, "+", name, 1878008, 300000, 300900, 900, 900, 60),  # short
+        ("4", 10000, 2000, 6000, "-", name, 1878008, 400000, 404000, 4000, 4000, 60))]
+    best = D.in_a_locus(paf, {name: ("IGK", 88607360)})
+    assert best == {"0": ("IGK", 0.6), "4": ("IGK", 0.4)} and D.LOCI["IGK"] == ("chr2", 88_857_361, 90_235_368)
+    # the counts: by direction, found or missed, and in a locus or not
+    t = pd.DataFrame({"sample": "S", "direction": ["loss", "loss", "loss", "gain"], "found": [True, False, False, False], "len": [5000, 6000, 7000, 8000],
+                      "the_reads_hold": [D.HOLD[1], D.HOLD[0], D.HOLD[3], D.HOLD[2]], "covered_by_the_packages_own_segments": [1.0, 0.6, 0.1, 0.0],
+                      "reads_nearer_to": ["the other assemblies", "the other assemblies", "the release", "the release"],
+                      "copy_number_channel_holds": ["CN", "DEPTH", "no segment", "no segment"],
+                      "in_an_immunoglobulin_locus": ["no", "IGH", "part of it", "no"]})
+    k = D.counts(t).set_index(["direction", "found_by_the_package", "where"])
+    assert k.at[("loss", "every", "every"), "discordances"] == 3 and k.at[("loss", "missed", "every"), "bases"] == 13000
+    assert k.at[("loss", "missed", "in an immunoglobulin locus"), "discordances"] == 1 and k.at[("loss", "missed", "in none"), "discordances"] == 1
+    assert k.at[("loss", "missed", "every"), "the_reads_hold_beyond_the_other_assemblies_number"] == 1 and k.at[("loss", "missed", "every"), "the_reads_hold_the_releases_number"] == 1
+    assert k.at[("loss", "missed", "every"), "half_or_more_covered_by_the_packages_own_segments"] == 1 and k.at[("gain", "missed", "every"), "the_reads_hold_between"] == 1
+    assert k.at[("loss", "missed", "every"), "channel_holds_DEPTH"] == 1 and k.at[("loss", "missed", "every"), "channel_holds_no_segment"] == 1
+    assert k.at[("loss", "found", "every"), "channel_holds_CN"] == 1 and k.at[("loss", "every", "every"), "reads_nearer_to_the_release"] == 1
+    bare = D.counts(t.assign(in_an_immunoglobulin_locus=D.NOT_LOOKED))  # without the reference the loci are not looked at, and no row speaks of them
+    assert set(bare["where"]) == {"every"} and len(bare) == 6
+
+
 def test_the_witnesses_of_a_wrong_base_are_counted_step_by_step():
     S = load("wrong_bases_by_their_support")
     parents, others = "the parents' reads {}: of 8 k-mers ...", "the other assemblies {}: of 8 k-mers, verkko holds 0, hifiasm holds 0"
