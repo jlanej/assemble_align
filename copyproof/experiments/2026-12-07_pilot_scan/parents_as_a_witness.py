@@ -28,7 +28,11 @@ HGSVC3 assemblies for the scoring, the table also says how many of a place's k-m
 holds (`held_by_...`): a third witness, for the samples that have one.
 
 It needs the scored run's track, so it runs before the sample is cleaned. A sample without parents
-in its scored run gets a table without rows. Writes OUT.tsv, a row a place, and beside it
+in its scored run gets a table without rows. A named sample without parents has its two other
+assemblies in a scan of their own, which the driver makes for the scoring (`labels/scan`): given
+with --scan, it gives a row a place with what those assemblies hold, and nothing for the parents
+(added on 2026-12-22, before the first such sample, NA19036, had finished its stages). Writes
+OUT.tsv, a row a place, and beside it
 OUT.by_the_long_reads.tsv: the places by what the long reads said and what the parents' reads say,
 and, where the run carries further sets, at how many of them all of those sets hold the k-mers and
 at how many none does, by the same two bounds. With --summary-only the second table is made again
@@ -59,9 +63,10 @@ def in_words(n: int, held: int) -> str:
     return "hold them" if held >= HOLD * n else ("do not hold them" if held <= DO_NOT * n else "hold some")
 
 
-def witness(sample: str, sc, points: pd.DataFrame, mother: int, father: int, others: dict[str, int] | None = None) -> list[dict]:
+def witness(sample: str, sc, points: pd.DataFrame, mother: int | None, father: int | None, others: dict[str, int] | None = None) -> list[dict]:
     """Per place, its unread tracked k-mers and how many of them each parent's reads hold. `sc` is the scored run's
-    scan; `mother` and `father` are the columns of their read sets in it, `others` those of further sets by name."""
+    scan; `mother` and `father` are the columns of their read sets in it, `others` those of further sets by name.
+    Without parents (None) the parents' columns stay empty and the further sets alone are counted."""
     rows = []
     for contig, g in points.groupby("contig", sort=False):
         pos, m, c = sc.records(contig)
@@ -69,11 +74,15 @@ def witness(sample: str, sc, points: pd.DataFrame, mother: int, father: int, oth
         for r in g.itertuples(index=False):
             a, b = np.searchsorted(pos, [int(r.start), int(r.end)])
             sel = unread[a:b]
-            mo, fa = c[a:b][sel, mother] > 0, c[a:b][sel, father] > 0
-            n, either = int(sel.sum()), int((mo | fa).sum())
-            rows.append({"sample": sample, "name": r.name, "contig": contig, "start": int(r.start), "end": int(r.end), "unread_kmers": n,
-                         "in_the_mothers_reads": int(mo.sum()), "in_the_fathers_reads": int(fa.sum()), "in_a_parents_reads": either,
-                         "share_in_a_parents_reads": f"{either / n:.2f}" if n else "", "the_parents_reads": in_words(n, either),
+            n = int(sel.sum())
+            if mother is None or father is None:
+                parents = {"in_the_mothers_reads": "", "in_the_fathers_reads": "", "in_a_parents_reads": "", "share_in_a_parents_reads": "", "the_parents_reads": ""}
+            else:
+                mo, fa = c[a:b][sel, mother] > 0, c[a:b][sel, father] > 0
+                either = int((mo | fa).sum())
+                parents = {"in_the_mothers_reads": int(mo.sum()), "in_the_fathers_reads": int(fa.sum()), "in_a_parents_reads": either,
+                           "share_in_a_parents_reads": f"{either / n:.2f}" if n else "", "the_parents_reads": in_words(n, either)}
+            rows.append({"sample": sample, "name": r.name, "contig": contig, "start": int(r.start), "end": int(r.end), "unread_kmers": n, **parents,
                          "what_the_long_reads_said": getattr(r, "long_read_kmers", ""), "long_reads_over_the_place": getattr(r, "long_reads_over", ""),
                          **{f"held_by_{name}": int((c[a:b][sel, i] > 0).sum()) for name, i in (others or {}).items()}})
     return rows
@@ -119,8 +128,10 @@ def main() -> int:
     points = points[points["name"].str.startswith("run")]
     out.parent.mkdir(parents=True, exist_ok=True)
     if not all(p in sc.reads for p in a.parents):
-        print(f"{a.sample}: the scored run has no reads of {' and '.join(a.parents)} (its read sets: {', '.join(sc.reads)}): no witness")
-        rows = []
+        others = {name: i for i, name in enumerate(sc.reads) if i > 0 and name not in a.parents}
+        print(f"{a.sample}: the scan has no reads of {' and '.join(a.parents)} (its read sets: {', '.join(sc.reads)}): "
+              + ("no witness" if not others else f"the further sets alone ({', '.join(others)})"))
+        rows = witness(a.sample, sc, points, None, None, others) if others else []
     else:
         others = {name: i for i, name in enumerate(sc.reads) if i > 0 and name not in a.parents}
         rows = witness(a.sample, sc, points, sc.reads.index(a.parents[0]), sc.reads.index(a.parents[1]), others)

@@ -92,6 +92,14 @@ Note:      written on the day, before the pre-registration was committed and bef
            cleaned during part 1, two checks stand beside the driver, and a second pass asks the long
            reads at every qualifying place (section 7, "after a review of the method"). The faults
            found in the package are listed in the plan for a later version.
+           Added on 2026-12-22: after results of the first two samples had been seen, section 7 has an
+           entry more. The nanopore trial ran on NA19240 and is reported there, with the control that
+           limits it to a second witness where the HiFi reads answer. Two tables are added per sample
+           without a prediction: the witnesses of each listed wrong base side by side, and what only
+           part of a release's long reads hold. The list names telomere repeats, lists a labelled
+           allele where no long read holds the release's sequence, and gives a sample without parents
+           its other assemblies as a witness. No rule, threshold or prediction changed, and no declared
+           script or table. The result of part 1 comes with its record.
 Question:  the third step of the review (`UPDATE_2026-11-16.md`; D6, D9): do the thresholds of commit 1465496
            and the label of 0.1.1 hold on people they were not made or tested on, how many issues of each
            class does a release carry, and what do the release's own long reads hold at them?

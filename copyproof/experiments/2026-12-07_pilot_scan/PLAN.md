@@ -540,11 +540,14 @@ when the first of them is written.
 | `checks_after_the_scored_run.py` | since 2026-12-21: two failures of a scored run that would pass unnoticed, and how many places the run with long reads leaves out |
 | `parents_as_a_witness.py` | since 2026-12-21: what the parents' reads, and a named sample's other assemblies, hold of the release's k-mers at the places asked of the long reads |
 | `collapse_candidates.py` | since 2026-12-21: stretches of excess depth, counted where the truth is known and listed apart for a sample |
-| `after_a_sample.py` | since 2026-12-21: the scripts above for one finished sample, in a fixed order, each step once |
-| `nanopore_trial.py` | since 2026-12-21: a trial on NA19240, not run yet: the release's nanopore reads asked what its HiFi reads were asked |
+| `after_a_sample.py` | since 2026-12-21: the scripts above and the two below for one finished sample, in a fixed order, each step once |
+| `nanopore_trial.py` | since 2026-12-21: the release's nanopore reads asked what its HiFi reads were asked; a trial on NA19240, run that day, and since then run on the pilot samples beside the list |
+| `wrong_bases_by_their_support.py` | since 2026-12-21, after the first sample's results: the listed wrong bases with every witness, counted step by step |
+| `reads_at_every_place_asked.py` | since 2026-12-21, after the first sample's results: the long reads read by read at every place a run with long reads asked about, and the release's bases that only part of them hold |
+| `stalled_remote_reads.py` | since 2026-12-21: a watch that stops a read of a remote alignment that no longer moves, so that its step asks again |
 | `long_run_every_place.py` | since 2026-12-21: a second pass that asks the long reads at every qualifying place, beside the declared run |
 | `mitochondrial.py` | since 2026-12-21: whether a release's sequence of 16 to 17 kb, on which the list names no place, is the mitochondrial genome |
-| `../../tests/test_pilot_as_run.py` | tests of what was added on 2026-12-21 |
+| `../../tests/test_pilot_as_run.py` | tests of what was added on 2026-12-21 and 2026-12-22 |
 | `../../scripts/run_pilot.py`, `../../tests/test_pilot.py` | the driver; tests of the draw, the driver's order of work and the rules that need no data |
 
 ## To decide
@@ -650,6 +653,28 @@ last, since it takes longest:
   the release's sequence of 16 to 17 kb, on which the list names no place, is the mitochondrial
   genome: the share of its 31-mers in the mitochondrial sequence of GRCh38, which is on the drive.
 
+Added after the first sample's results (pre-registration, section 7, the entry of 2026-12-21 and
+2026-12-22); what these give was looked at afterwards:
+
+- `wrong_bases_by_their_support.py SAMPLE LIST_DIR SHEETS_DIR OUT` puts every witness of a listed
+  wrong base in one table and counts the places step by step. It reads tables only and takes a
+  second. `after_a_sample.py` runs it after the sheets, and again after the second pass.
+- `reads_at_every_place_asked.py SAMPLE DATA/work/pilot/SAMPLE DATA/hprc_r2/SAMPLE OUT --long-run
+  RUN` reads the long reads at every place that the run asked about and writes, beside its counts,
+  the table of what only part of the long reads hold. One request to HPRC's alignment for some
+  thousands of short stretches, of which under 1 GB of reads is kept: 76 minutes for HG00733's
+  5,019 places and 31 for HG02818's 4,569. `after_a_sample.py` runs it last, at the
+  places of the second pass where there is one. With `--no-fetch` it makes its tables again from
+  the reads on the drive.
+- `nanopore_trial.py ask SAMPLE DATA/work/pilot/SAMPLE/long_every_place OUT --bam ADDRESS
+  --witness TABLE` asks HPRC's nanopore alignment of the release at the same places: 6 to 15 GiB
+  read and nothing kept but two tables, 86 minutes for HG00733 and 112 for HG02818. Not a step of
+  `after_a_sample.py`: it is started by hand when a sample's second pass is done. What it gives
+  is a second witness at places where the HiFi reads answer, and stays beside the list.
+- `stalled_remote_reads.py LOG --root PID` runs beside all of it since 2026-12-21, 20:33 CST.
+- A named sample without parents (NA19036) gets its two other assemblies as a witness from the
+  scan that the driver makes for its scoring (`labels/scan`); `after_a_sample.py` passes it.
+
 **Disk.** `disk_budget_as_run.tsv` (`as_run.py --free 848`) has the list as run without the other
 assemblies, and with the declared cleaning: the fullest moment of part 1 is then that of the three
 named samples, 272 GiB above the start. With nothing cleaned, part 1 ends with 447 GiB on the
@@ -665,10 +690,12 @@ has finished: the lists and the sheets are made on it first.
 
 Decided on 2026-12-21: the downloads of part 1 as it is run, 237.7 GiB; its fourth and fifth
 samples; that the method is reviewed as built and the review's findings are acted on before the
-first report; and, with that, that nothing is cleaned during part 1. Still open: who reviews the
-cards; HPRC's annotation of the two chosen samples, about 35 MB a sample, without which their
-lists do not say where a place lies; and what is cleaned before part 2, which as declared needs
-the cleaning.
+first report; and, with that, that nothing is cleaned during part 1. Later that day: that the
+pilot's downloads from the sources it already uses need no asking, each report saying what was
+fetched (with that, HPRC's annotation of the two chosen samples, 72.2 MiB, was fetched, and the
+nanopore alignments are read by region); and a table per sample of the release's bases that only
+part of its long reads hold. Still open: who reviews the cards; and what is cleaned before part
+2, which as declared needs the cleaning.
 
 ## Follow-ups, not part of the pilot
 
@@ -713,7 +740,7 @@ Found on the way and left as they are:
   - The run with long reads asks the long reads at 3,000 runs of unread k-mers and no more
     (`Config.max_points`), and the run script has no option for it: 1,377 of NA19240's 4,377 were
     never asked.
-  - e mitochondrial sequence is known by name only (next item), and NA19240's issue list has one
+  - The mitochondrial sequence is known by name only (next item), and NA19240's issue list has one
     row on it whose end lies before its start (cp002419, a low-confidence `MISSING_SEQUENCE` from
     0 to -40); the review reports one in HG01943's as well.
   - Nothing stops a run whose missing-sequence step reached its cap of reads, or whose reads are
@@ -748,6 +775,27 @@ Found on the way and left as they are:
 - **`scripts/fetch_manifest.sh` ends with an error when the server lists a file with a size of
   zero.** Two CRAM indexes of the NYGC set are listed so (HG00619, HG00620). The pilot fetches no
   index.
+- **The run with long reads calls a place carried when two long reads hold its k-mers, however
+  many lie there** (`copyproof.joins.audit_points`). Found on 2026-12-21, when the long reads at
+  every place asked were counted. On HG00733 about half of the long reads hold the release's
+  sequence at most carried places, and at 91 places of its 5,019 a quarter or fewer hold it while
+  over three quarters hold one other version: wrong bases in all but that rule
+  (`reads_at_every_place_asked.py` sets them apart, beside the list). A rule by the share of the
+  reads is for the long-read audit, after the pilot.
+- **The label `part_of_cells` and the long reads' three-quarter line.** The declared comparison
+  counts a labelled allele that nearly all long reads hold against the label. On HG02818 the long
+  reads hold a labelled allele at about six in ten on average, and by chance alone some places
+  come out over three quarters: six of its eight such alleles, with the release's sequence in 3 to
+  12 of its long reads. The comparison stands as declared; what the line should be is for the
+  decision on the label, after the pilot.
+- **A fetch that goes by size cannot see a server's error text inside a file.** On 2026-12-22 two
+  of NA19036's files from the HGSVC3 collection came out, twice each, with the published size and
+  another MD5: the server had written 199 bytes of its own error message
+  (`ConnectionClosedException`, "Premature end of Content-Length delimited message body") into the
+  body in place of the file's bytes, and `scripts/fetch_manifest.sh` went on from its byte count.
+  The driver's check stage caught it by the published MD5. A file without a published MD5 is not
+  guarded so: those of the first three samples were compared with the MD5 that the server gives
+  for them. A check of what a request returned belongs in the fetch script, after the pilot.
 
 ## Not in scope
 

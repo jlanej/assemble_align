@@ -289,6 +289,23 @@ def test_the_list_names_every_finding_once_and_where_its_own_reads_point(tmp_pat
         "satellite: HSat1A", "rDNA", "rDNA", "between the satellites of a centromere")
     assert (where[("S#2#b", 7000)], where[("S#2#b", 200)], where[("S#2#b", 9650)], where[("S#1#s", 0)]) == ("segmental duplication", "satellite: hor", "none of these", "none of these")
     assert set(L.the_list("S", w)["where"]) == {"not looked at"}
+    # telomere repeats, which the annotation does not name, are named from the release's own sequence where the run cut the place out:
+    # at a place for which the annotation names nothing, or was not given; where it names something, that stays
+    assert L.telomere_share("TTAGGG" * 10) == 1.0 and L.telomere_share("ccctaa" * 5 + "ACGT" * 15) == 1 / 3 and L.telomere_share("") == 0.0
+    assert L.stretches_asked(w, "long") == {}
+    (w / "long" / "joins").mkdir()
+    (w / "long" / "joins" / "points.regions.bed").write_text("S#2#b\t9650\t9731\trun0\nS#1#a\t6000\t6111\trun1\nS#1#a\t6050\t6161\trun2\nS#2#b\t7000\t7131\tcn0\n")
+    (w / "long" / "joins" / "points.regions.fa").write_text(">run0\n" + "TTAGGG" * 13 + "\n>run1\n" + "CCCTAA" * 18 + "\n>run2\n" + "ACGT" * 27 + "\n>cn0\n" + "ACGGT" * 26 + "\n")
+    assert L.stretches_asked(w, "long")[("S#2#b", 9650)] == "TTAGGG" * 13 and len(L.stretches_asked(w, "long")) == 4
+    named = {(r["contig"], r["start"]): r["where"] for r in L.the_list("S", w, w / "annot", witness=w / "witness.tsv").to_dict("records")}
+    assert (named[("S#2#b", 9650)], named[("S#1#a", 6000)], named[("S#1#a", 6050)], named[("S#2#b", 7000)]) == (L.TELOMERE_REPEATS, "rDNA", "rDNA", "segmental duplication")
+    assert {k: v for k, v in named.items() if v != where.get(k, v)} == {("S#2#b", 9650): L.TELOMERE_REPEATS}  # nothing else of the list changes
+    bare = L.the_list("S", w)
+    assert set(bare["where"]) == {"not looked at", L.TELOMERE_REPEATS} and set(zip(bare.loc[bare["where"] == L.TELOMERE_REPEATS, "contig"],
+                                                                                 bare.loc[bare["where"] == L.TELOMERE_REPEATS, "start"])) == {("S#2#b", 9650), ("S#1#a", 6000)}
+    for f in (w / "long" / "joins").iterdir():
+        f.unlink()
+    (w / "long" / "joins").rmdir()
     # what the parents' reads and the other assemblies hold at a wrong base: said, counted, and no reason to list or not to
     says = {(r["run"], r["start"]): (r["the_parents_reads_there"], r["the_other_assemblies_there"]) for r in t[t["class"] == "BASE_ERROR"].to_dict("records")}
     assert says[("short", 3000)] == ("the parents' reads do not hold them: of 10 k-mers of the release that no short read of the sample holds, the mother's reads hold 0 "
@@ -602,6 +619,10 @@ def test_the_parents_reads_are_asked_about_the_k_mers_that_the_samples_short_rea
     summary = P.by_the_long_reads("S", [dict(a, held_by_verkko=4), dict(a, name="run9", held_by_verkko=1), b])
     assert [(r["what_the_long_reads_said"], r["the_parents_reads"], r["places"], r["all_the_other_sets_hold_them"], r["no_other_set_holds_them"]) for r in summary] == [
         ("not_carried", "hold some", 2, 1, 0), ("unclear", "do not hold them", 1, 0, 1)]
+    # a sample without parents, whose other assemblies are in a scan of their own: what those hold, and nothing of parents
+    alone = P.witness("S", Track(), points, None, None, {"verkko": 3})
+    assert [(r["unread_kmers"], r["the_parents_reads"], r["in_the_mothers_reads"], r["held_by_verkko"]) for r in alone] == [(4, "", "", 3), (1, "", "", 0)]
+    assert [(r["the_parents_reads"], r["places"], r["no_other_set_holds_them"]) for r in P.by_the_long_reads("S", alone)] == [("", 1, 0), ("", 1, 1)]
 
 
 def test_excess_depth_is_counted_where_the_truth_is_known(tmp_path):
@@ -628,13 +649,34 @@ def test_what_is_made_of_a_finished_sample_is_run_in_one_order(tmp_path, capsys,
     A = load("after_a_sample")
     (tmp_path / "hprc_r2" / "S" / "annot").mkdir(parents=True)  # the annotation is on the drive, HPRC's calls are not
     steps = A.commands(tmp_path, "S", "pilot")
-    assert list(steps) == A.STEPS == ["cards", "witness", "list", "mito", "depth", "sheets", "every", "again"]
+    assert list(steps) == A.STEPS == ["cards", "witness", "list", "mito", "depth", "sheets", "support", "every", "again", "asked"]
+    assert "--scan" not in [str(c) for c in steps["witness"][0]]
     first = [str(c) for c in steps["list"][0]]
     assert "--annot" in first and "--qc" not in first and first[first.index("--long-run") + 1] == "long"
     assert first[first.index("--witness") + 1] == [str(c) for c in steps["witness"][0]][-1]  # the list reads the table that the step before wrote
     again = [[str(c) for c in cmd] for cmd in steps["again"]]
-    assert [Path(cmd[1]).name for cmd in again] == ["cards_for_every_issue.py", "parents_as_a_witness.py", "the_list.py", "evidence_sheet.py"]
+    assert [Path(cmd[1]).name for cmd in again] == ["cards_for_every_issue.py", "parents_as_a_witness.py", "the_list.py", "evidence_sheet.py",
+                                                    "wrong_bases_by_their_support.py"]
     assert all("long_every_place" in " ".join(cmd) or "list_every_place" in " ".join(cmd) for cmd in again)
+    # the support table reads the list and the sheets' tables of its own run; the long reads are counted at the places of the
+    # declared run until the second pass has made its run, and at those of the second pass from then on
+    assert [str(c) for c in steps["support"][0]][-3:] == [str(tmp_path / "work" / "pilot" / "S" / x) for x in ("list", "evidence", "list")]
+    asked = [str(c) for c in steps["asked"][0]]
+    assert asked[asked.index("--long-run") + 1] == "long" and asked[5].endswith("/asked") and "--annot" in asked and "--qc" not in asked
+    (tmp_path / "work" / "pilot" / "S" / "done").mkdir(parents=True)
+    (tmp_path / "work" / "pilot" / "S" / "done" / "long_every_place").write_text("")
+    later = [str(c) for c in A.commands(tmp_path, "S", "pilot")["asked"][0]]
+    assert later[later.index("--long-run") + 1] == "long_every_place" and later[5].endswith("/asked_every_place")
+    assert "list_every_place" in later[later.index("--witness") + 1]
+    (tmp_path / "work" / "pilot" / "S" / "done" / "long_every_place").unlink()
+    # a named sample without parents: the witness is asked of the scan that holds its two other assemblies
+    (tmp_path / "work" / "pilot" / "S" / "labels").mkdir()
+    (tmp_path / "work" / "pilot" / "S" / "labels" / "scan.track.bin").write_text("")
+    alone = A.commands(tmp_path, "S", "pilot")
+    for cmd in (alone["witness"][0], alone["again"][1]):
+        cmd = [str(c) for c in cmd]
+        assert cmd[cmd.index("--scan") + 1] == str(tmp_path / "work" / "pilot" / "S" / "labels" / "scan")
+    (tmp_path / "work" / "pilot" / "S" / "labels" / "scan.track.bin").unlink()
     # nothing runs before the driver has finished the sample
     monkeypatch.setattr(sys, "argv", ["after_a_sample.py", str(tmp_path), "S"])
     assert A.main() == 3 and "has not finished its stages" in capsys.readouterr().out
@@ -654,3 +696,192 @@ def test_the_nanopore_reads_are_set_beside_the_hifi_reads_place_by_place():
     assert [(r["all_the_other_sets_hold_them"], r["no_other_set_holds_them"]) for r in with_them] == [(1, 0), (0, 1), (0, 0)]
     # the stretches that the pipeline cut out are read as the package reads them
     assert N.REACH == 2000 and N.PLACE == ["name", "contig", "start", "end"]
+
+
+def test_the_witnesses_of_a_wrong_base_are_counted_step_by_step():
+    S = load("wrong_bases_by_their_support")
+    parents, others = "the parents' reads {}: of 8 k-mers ...", "the other assemblies {}: of 8 k-mers, verkko holds 0, hifiasm holds 0"
+    base = {"class": "BASE_ERROR", "listed": "yes", "a_change_in_part_of_the_cells": "no", "run": "long", "contig": "c", "start": "100", "end": "180",
+            "found_by": "short and long reads together", "where": "none of these", "size_of_its_sequence": "10 Mb or more",
+            "bases_to_the_end_of_its_sequence": "5000000", "the_parents_reads_there": parents.format("do not hold them"),
+            "the_other_assemblies_there": others.format("do not hold them"), "hprc_flagger_calls_there": "", "hprc_nucflag_calls_there": ""}
+    rows = [dict(base, id="a", group="g1"),
+            dict(base, id="b", group="g2", where="satellite: HSat3"),
+            dict(base, id="c", group="g3", size_of_its_sequence="under 1 Mb", bases_to_the_end_of_its_sequence="900"),
+            dict(base, id="d", group="g4", the_parents_reads_there=parents.format("hold some")),
+            dict(base, id="e", group="g5", the_other_assemblies_there=""),  # the sample has the witness, this place was not asked
+            dict(base, id="f", group="g5", hprc_nucflag_calls_there="misjoin"),
+            dict(base, id="g", **{"class": "MISSING_ALLELE"}),
+            dict(base, id="h", listed="no: the scored run has this place, and it is listed there")]
+    listed = pd.DataFrame(rows).fillna("")
+    evidence = pd.DataFrame({"run": "long", "id": list("abcdef"), "long_reads_over_the_place": ["30", "20", "9", "25", "25", "12"],
+                             "reading_the_releases_sequence": ["0", "1", "0", "2", "0", "1"]})
+    corrections = pd.DataFrame({"run": "long", "id": ["a", "a", "b", "c", "d", "e", "f"],
+                                "how_many": ["nearly all", "nearly all", "nearly all", "nearly all", "nearly all", "nearly all", "about half or fewer"]})
+    p = S.places("S", listed, evidence, corrections)
+    assert list(p["id"]) == list("abcdef")  # a wrong base that is listed: no allele, no row that is left out
+    assert list(p["passes_every_step_the_sample_has_a_witness_for"]) == ["yes", "no", "no", "no", "no", "no"]
+    assert list(p["the_parents_reads"])[3] == "hold some" and list(p["the_other_assemblies"])[4] == "" and list(p["others"])[4] == "no"
+    c = S.counts(p).set_index("step")
+    assert list(c.index) == [s for s, _ in S.STEPS] and list(c["places"]) == [6, 5, 4, 3, 2, 1]
+    assert c.at["listed", "groups"] == 5 and c.at["listed", "no_long_read_holds_the_releases_sequence"] == 3 and c.at["listed", "two_or_more_do"] == 1
+    assert c.at["listed", "within_10_kb_of_the_end_of_their_sequence"] == 1 and c.at["listed", "at_a_nucflag_call_and_no_flagger_call"] == 1
+    assert c.at["agree", "positions_at_which_nearly_all_long_reads_hold_another_version"] == 2 and c.at["agree", "at_no_call_of_hprc"] == 1
+    # a sample without annotation, parents, other assemblies or HPRC's calls skips those steps, and the table says so
+    bare = listed.assign(where=S.NOT_LOOKED, the_parents_reads_there=S.NOT_LOOKED, the_other_assemblies_there=S.NOT_LOOKED,
+                         hprc_flagger_calls_there=S.NOT_LOOKED, hprc_nucflag_calls_there=S.NOT_LOOKED)
+    q = S.places("S", bare, evidence, corrections)
+    k = S.counts(q).set_index("step")
+    assert list(k["witness"]) == ["asked", S.NO_WITNESS, "asked", S.NO_WITNESS, S.NO_WITNESS, "asked"]
+    assert k.at["large", "places"] == 5 and k.at["agree", "places"] == 4 and pd.isna(k.at["ordinary", "places"]) and pd.isna(k.at["agree", "at_no_call_of_hprc"])
+    assert list(q["passes_every_step_the_sample_has_a_witness_for"]) == ["yes", "yes", "no", "yes", "yes", "no"]
+
+
+def test_the_long_reads_are_counted_at_every_place_that_a_run_asked():
+    R = load("reads_at_every_place_asked")
+    assert R.longest_run("ACGTTTTTTTTA") == 8 and R.longest_run("acgt") == 1 and R.longest_run("") == 0
+    assert R.others({"unread_kmers": 10, "held_by_verkko": 9, "held_by_hifiasm": 8}) == "hold them"
+    assert R.others({"unread_kmers": 10, "held_by_verkko": 0, "held_by_hifiasm": 2}) == "do not hold them"
+    assert R.others({"unread_kmers": 10, "held_by_verkko": 10, "held_by_hifiasm": 0}) == "hold some, or one does and one does not"
+    assert R.others({"unread_kmers": 10}) == ""
+    points = pd.DataFrame({"name": ["run0", "run1", "run2", "cn0"], "contig": "c", "start": [100, 300, 500, 700], "end": [160, 360, 560, 9000],
+                           "kmers": [10, 8, 6, 0], "kmers_carried": [10, 0, 6, 0], "long_read_kmers": ["carried", "not_carried", "carried", "unclear"]})
+    asked = R.places("S", points, "https://somewhere/reads.bam")
+    assert list(asked["id"]) == ["run0", "run1", "run2"]  # the runs of unread k-mers, not the copy-number losses of the same table
+    sheet = load("evidence_sheet")
+    assert set(asked["class"]) <= set(sheet.BASES) and set(asked["run"]) == {"long"} and set(asked["long_read_alignment"]) == {"https://somewhere/reads.bam"}
+    evidence = pd.DataFrame({"id": ["run0", "run1"], "long_reads_over_the_place": [30, 20], "reading_the_releases_sequence": [15, 0], "reading_something_else": [15, 20],
+                             "compared_where": [R.POSITIONS, R.POSITIONS], "positions_that_differ": ["at 131 ...", "at 331 ..."]})
+    witness = pd.DataFrame({"name": ["run0", "run1", "run2"], "unread_kmers": [10, 8, 6], "the_parents_reads": ["do not hold them", "do not hold them", "hold them"],
+                            "held_by_verkko": [0, 0, 6], "held_by_hifiasm": [10, 0, 6]})
+    t = R.table("S", points, evidence, witness, lambda contig, start, end: "ACGT" * 3 + ("A" * 9 if start == 500 else "CG"))
+    assert list(t["name"]) == ["run0", "run1", "run2"] and list(t["share_holding_the_releases_sequence"])[:2] == [0.5, 0.0]
+    assert list(t["a_run_of_8_or_more_of_one_base"]) == ["no", "no", "yes"] and list(t["the_other_assemblies"]) == [
+        "hold some, or one does and one does not", "do not hold them", "hold them"]
+    assert pd.isna(t["long_reads_over_the_place"].iloc[2])  # the reads of this place were not fetched: no count, and no share
+    g = R.by_group(t)
+    every = g[(g["the_parents_reads"] == "every") & (g["a_run_of_8_or_more_of_one_base"] == "every")].set_index("the_run_with_long_reads_said")
+    assert every.at["carried", "places"] == 2 and every.at["carried", "with_reads_counted"] == 1 and every.at["carried", "between_a_quarter_and_three_quarters_do"] == 1
+    assert every.at["not_carried", "a_quarter_or_fewer_do"] == 1 and every.at["not_carried", "the_other_assemblies_do_not_hold_them"] == 1
+    assert len(g) == len(g.drop_duplicates(R.BY))
+
+
+def test_a_remote_read_that_does_not_move_after_a_sleep_is_stopped_and_one_that_waits_for_the_drive_is_not():
+    W = load("stalled_remote_reads")
+    ps = {1: (0, "0:00.01", "launchd"), 10: (1, "0:01.00", "the session"),
+          11: (10, "0:00.00", "bash -o pipefail -c samtools view -h https://x/y.bam | awk"), 12: (11, "0:24.25", "samtools view -h -M -L r.bed https://x/y.bam"),
+          13: (10, "0:02.00", "samtools view local.bam"), 20: (1, "0:01.00", "another session"), 21: (20, "0:03.00", "samtools view https://x/z.bam")}
+    assert W.descends(12, 10, ps) and not W.descends(21, 10, ps)
+    state, stop = W.look({}, ps, 10, 0.0, False, 300, 2700)
+    assert set(state) == {12} and not stop  # the read itself: not the shell that holds its command line, a local read, or another session's
+    state, stop = W.look(state, ps, 10, 2640.0, False, 300, 2700)
+    assert not stop  # 44 minutes without a sleep: it may be waiting for the drive, and is waited for
+    assert W.look(state, ps, 10, 2700.0, False, 300, 2700)[1] == [12]
+    state, stop = W.look(state, ps, 10, 2650.0, True, 300, 2700)  # the machine slept: the read's time starts again, with the short bound
+    assert not stop and state[12]["slept"] and not W.look(state, ps, 10, 2650.0 + 240, False, 300, 2700)[1]
+    assert W.look(state, ps, 10, 2650.0 + 300, False, 300, 2700)[1] == [12]
+    moved = dict(ps) | {12: (11, "0:24.80", ps[12][2])}
+    state, stop = W.look(state, moved, 10, 2650.0 + 290, False, 300, 2700)
+    assert not stop and not state[12]["slept"]  # it moved after the wake: an ordinary read again
+
+
+def test_the_table_of_what_part_of_the_long_reads_hold_says_what_each_position_is_taken_for():
+    R, sheet = load("reads_at_every_place_asked"), load("evidence_sheet")
+    assert R.longest_repeat("ACACACACACACAC") == (14, 2) and R.longest_repeat("ACGTTGCA") == (0, 0) and R.longest_repeat("TTAGGGTTAGGGTTAGGG")[1] == 6
+    assert R.around("CG" + "A" * 9 + "CGT") == R.RUN_OF_ONE and R.around("GT" + "AC" * 7) == R.REPEAT and R.around("ACGTTGCAGGCT") == R.NEITHER
+    # telomere repeats first, by the list's own rule: a third or more of the stretch
+    assert R.around("TTAGGG" * 6 + "A" * 9) == R.TELOMERE == load("the_list").TELOMERE_REPEATS and R.around("CCCTAA" + "ACGTTGCAGGCTAAGTCCATGG") == R.NEITHER
+    assert R.telomere_share("ccctaa" * 5 + "ACGT" * 15) == load("the_list").telomere_share("ccctaa" * 5 + "ACGT" * 15) == 1 / 3 and R.K == 31
+    assert [R.how_they_differ(x) for x in (["another base"], ["no base"], ["another base", "more bases before it"], [])] == [R.ONE_BASE, R.A_NUMBER, R.BOTH, R.NOWHERE]
+    # what a position is taken for: by the reads there, the parents' reads, and how the reads differ; a sample without parents has no such witness
+    assert R.taken_for("another base", 30, "do not hold them") == R.A_BASE == R.taken_for("another base", 10, "")
+    assert R.taken_for("another base", 9, "do not hold them") == R.TOO_FEW and R.taken_for("no base", 30, "do not hold them") == R.A_LENGTH
+    assert R.taken_for("another base", 30, "hold them") == R.INHERITED == R.taken_for("more bases before it", 30, "hold some")
+    # the release's version in a quarter or fewer of the long reads, and one other version in over three quarters: but for those few
+    # reads a wrong base of the list, whatever the kind of change; with the others split between versions it stays what it was
+    assert R.taken_for("another base", 34, "do not hold them", 2 / 34, True) == R.A_FEW == R.taken_for("no base", 34, "", 0.25, True)
+    assert R.taken_for("another base", 34, "do not hold them", 0.2, False) == R.A_BASE and R.taken_for("another base", 34, "do not hold them", 0.3, True) == R.A_BASE
+    assert R.taken_for("another base", 34, "hold them", 0.05, True) == R.INHERITED and R.taken_for("another base", 9, "", 0.0, True) == R.TOO_FEW
+    ref = "ACGTACGGTCAGTCCATGACGTTAGCATGCAAGTCCGATA"
+
+    def read(name: str, other: dict, mapq: int = 60) -> dict:
+        return {"name": name, "strand": "+", "mapq": mapq, "supplementary": False, "cells": {p: other.get(p, ".") for p in range(len(ref))}, "ins": {},
+                "clips": [], "start": 0, "end": len(ref)}
+
+    split = [read(f"runA/{i}/ccs", {}) for i in range(4)] + [read(f"runB/{i}/ccs", {}, mapq=3) for i in range(3)] + \
+            [read(f"runA/{10 + i}/ccs", {15: "T"}) for i in range(3)] + [read(f"runB/{10 + i}/ccs", {15: "T"}) for i in range(3)]
+    shorter = [read(f"runA/{i}/ccs", {}) for i in range(8)] + [read(f"runB/{i}/ccs", {20: "-"}) for i in range(6)]
+    few = [read(f"runA/{i}/ccs", {}) for i in range(3)] + [read(f"runB/{i}/ccs", {15: "G"}) for i in range(3)]
+    lone = [read(f"runA/{i}/ccs", {}) for i in range(2)] + [read(f"runB/{i}/ccs", {15: "T"}) for i in range(14)]
+    reads = {"c1": split, "c2": shorter, "c3": split, "c4": few, "c5": split, "c6": lone}
+    t = pd.DataFrame({"name": ["run0", "run1", "run2", "run3", "run4", "run5"], "contig": ["c1", "c2", "c3", "c4", "c5", "c6"], "start": 10, "end": 22, "unread_kmers": 8,
+                      "the_run_with_long_reads_said": ["carried", "carried", "carried", "carried", "not_carried", "carried"],
+                      "around_it": [R.NEITHER, R.RUN_OF_ONE, R.NEITHER, R.NEITHER, R.NEITHER, R.NEITHER],
+                      "the_parents_reads": ["do not hold them", "do not hold them", "hold them", "do not hold them", "do not hold them", "do not hold them"],
+                      "the_other_assemblies": ["do not hold them", "hold them", "", "", "", ""]})
+    h, by_run = R.held_by_part("S", t, lambda contig, start, end: (0, ref, reads[contig]), sheet)
+    assert list(h["place"]) == ["run0", "run1", "run2", "run3", "run5"]  # a place that the run does not call carried is no row
+    f = h.iloc[4]  # two long reads of sixteen hold the release's base: carried by the run's rule, and a wrong base but for those two
+    assert (f["long_reads_with_the_releases"], f["long_reads_with_the_other"], f["what_it_is_taken_for"]) == (2, 14, R.A_FEW) and f["of_the_long_reads"].startswith("a quarter or fewer")
+    h = h.iloc[:4]
+    a = h.iloc[0]
+    assert (a["position"], a["change"], a["the_release_has"], a["part_of_the_long_reads_have"]) == (16, "another base", ref[15], "T")
+    assert (a["long_reads_with_the_releases"], a["long_reads_with_the_other"], a["long_reads_there"], a["share_with_the_releases"]) == (7, 6, 13, 0.538)
+    assert a["placed_with_mapping_quality_20_or_more"] == 10 and a["of_the_long_reads"].startswith("more than a quarter")
+    assert list(h["what_it_is_taken_for"]) == [R.A_BASE, R.A_LENGTH, R.INHERITED, R.TOO_FEW] and h.iloc[1]["change"] == "no base"
+    # the reads of each sequencing run, for the bases that part of the cells carry
+    assert by_run.set_index("sequencing_run")[["long_reads_with_the_releases_base", "with_the_other_base"]].to_dict("index") == {
+        "runA": {"long_reads_with_the_releases_base": 4, "with_the_other_base": 3}, "runB": {"long_reads_with_the_releases_base": 3, "with_the_other_base": 3}}
+    c = R.held_counts(h)
+    top = c[(c["of_the_long_reads"] == "every") & (c["around_it"] == "every")].set_index("what_it_is_taken_for")
+    assert top.at[R.A_BASE, "positions"] == 1 and top.at[R.A_BASE, "most_reads_placed_with_mapping_quality_20_or_more"] == 0 and top.at[R.A_LENGTH, "the_other_assemblies_hold_them"] == 1
+    assert len(R.held_counts(h.iloc[:0])) == 0
+
+
+def test_a_sample_without_parents_has_its_other_assemblies_said_and_nothing_of_parents(tmp_path):
+    L = load("the_list")
+    (tmp_path / "S").mkdir()
+    w = _sample(tmp_path / "S")
+    # the witness table of such a sample, as parents_as_a_witness.py writes it from the scan of the two other assemblies
+    pd.DataFrame([["S", "run0", "S#1#a", 6000, 6080, 10, "", "", "", "", "", "not_carried", 9, 0, 1]],
+                 columns=["sample", "name", "contig", "start", "end", "unread_kmers", "in_the_mothers_reads", "in_the_fathers_reads", "in_a_parents_reads",
+                          "share_in_a_parents_reads", "the_parents_reads", "what_the_long_reads_said", "long_reads_over_the_place", "held_by_verkko",
+                          "held_by_hifiasm"]).to_csv(w / "witness.tsv", sep="\t", index=False)
+    t = L.the_list("S", w, witness=w / "witness.tsv")
+    r = t[(t["run"] == "long") & (t["contig"] == "S#1#a") & (t["start"] == 6000)].iloc[0]
+    assert r["the_parents_reads_there"] == "" and r["the_other_assemblies_there"] == "the other assemblies do not hold them: of 10 k-mers, verkko holds 0, hifiasm holds 1"
+    t["hprc_flagger_calls_there"] = t["hprc_nucflag_calls_there"] = L.NOT_LOOKED  # as the script's main fills them when HPRC's calls are not given
+    t["card"] = ""
+    c = L.counts(t)
+    assert c.filter(like="places_where_the_parents_reads").isna().all().all()  # nothing is counted of parents that the sample does not have
+    assert c.filter(like="places_where_the_other_assemblies_do_not_hold_them").notna().any().any()
+
+
+def test_a_labelled_allele_is_listed_where_no_long_read_holds_the_releases_sequence(tmp_path):
+    L = load("the_list")
+    (tmp_path / "S").mkdir()
+    w = _sample(tmp_path / "S")
+    assert L.HOLD_IT[2] == "nearly all do"
+    before = L.the_list("S", w)
+    cp3 = before[(before["run"] == "short") & (before["id"] == "cp3")].iloc[0]  # labelled, and about half of the long reads at the place hold it
+    assert (cp3["a_change_in_part_of_the_cells"], cp3["listed"], cp3["group"]) == ("yes", "yes", "")
+    places = pd.read_csv(w / "adjudication" / "placements.tsv", sep="\t")
+    at = places["id"] == "cp3"
+    # nearly all long reads hold the allele, and one holds the release's sequence: a change that most of the cells carry, beside the list still
+    places.loc[at, ["long_reads_hold_the_allele", "long_reads_hold_the_release", "long_read_group"]] = [17, 1, "nearly all do"]
+    places.to_csv(w / "adjudication" / "placements.tsv", sep="\t", index=False)
+    most = L.the_list("S", w)
+    cp3 = most[(most["run"] == "short") & (most["id"] == "cp3")].iloc[0]
+    assert (cp3["a_change_in_part_of_the_cells"], cp3["listed"], cp3["group"]) == ("yes", "yes", "") and cp3["the_long_reads_here"].endswith("17 hold the allele and 1 the release's sequence")
+    # the same with no long read for the release's sequence: the release's own long reads do not bear it out, and the place is listed
+    places.loc[at, ["long_reads_hold_the_allele", "long_reads_hold_the_release", "long_read_group"]] = [17, 0, "nearly all do"]
+    places.to_csv(w / "adjudication" / "placements.tsv", sep="\t", index=False)
+    after = L.the_list("S", w)
+    cp3 = after[(after["run"] == "short") & (after["id"] == "cp3")].iloc[0]
+    assert (cp3["a_change_in_part_of_the_cells"], cp3["listed"], cp3["in_plain_words"]) == ("no", "yes", L.LABELLED_BUT_HELD) and cp3["group"] != ""
+    # its twin, at which no long read holds the allele, stays what it was; and nothing else of the list changes
+    cp4 = after[(after["run"] == "short") & (after["id"] == "cp4")].iloc[0]
+    assert cp4["a_change_in_part_of_the_cells"] == "yes" and cp4["listed"].startswith("no: at this place no long read holds the allele")
+    same = [c for c in before.columns if c not in ("the_long_reads_here", "group")]
+    others = lambda t: t[~((t["run"] == "short") & (t["id"] == "cp3"))][same].reset_index(drop=True)  # noqa: E731
+    assert others(before).equals(others(after))

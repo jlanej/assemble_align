@@ -6,12 +6,13 @@ NA19240	short reads, and the release's own long reads show it as well	MISSING_HA
 NA19240	short reads, and the release's own long reads show it as well	EXPANSION	a copy more in the release than its reads hold: this copy, by its own k-mers	6	6	6	6	365875	1	2				4	6	0					
 NA19240	short reads, and the release's own long reads show it as well	EXPANSION	a copy more in the release than its reads hold: this copy or another locus of the event, by their own k-mers	4	2	4	4	832906	1	2				4	2	0					
 NA19240	short reads, and the release's own long reads show it as well	COLLAPSE	a copy fewer in the release than its reads hold: of this stretch, by its own k-mers	1	1	1	1	10000	1	0				0	0	1					
+NA19240	short reads, and the release's own long reads show it as well	MISSING_ALLELE	an allele in the reads that the release lacks; the package labels it as carried by part of the cells, but at the place long reads hold it and none holds the release's sequence	1	1	1	1	11	0	0	1	0	0	0	0	1					
 NA19240	short reads, and the release's own long reads show it as well	UNSUPPORTED	sequence in the release that its reads do not hold	1	1	1	1	7000	1	0				0	1	0					
 NA19240	short and long reads together, in the run with long reads	BASE_ERROR	bases in the release that its reads do not hold	473	473	450	277	39376	3	0				12	271	200	4	18	451	24	410
 NA19240	short and long reads together, in the run with long reads	FALSE_JOIN	a join in the release that its reads do not make	2	2	1	1	158	2	0				0	1	1	0	0	2	1	0
 NA19240	short and long reads together, in the run with long reads	FALSE_JOIN	bases that its reads do not hold, within 500 bases of the end of a sequence or of a run of N: called a false join, which cannot be told there	1	1	1	1	77	1	0				1	0	0	0	0	1	0	0
-NA19240	the list in all		every listed place; `bases` are those of the stretches, each counted once	708	645	679	496	2462431	29	4											
-NA19240	beside the list	MISSING_ALLELE	an allele that part of the cells carry: no error of the release	446	426	446	0	3908	3	0											
+NA19240	the list in all		every listed place; `bases` are those of the stretches, each counted once	709	646	679	496	2462431	29	4											
+NA19240	beside the list	MISSING_ALLELE	an allele that part of the cells carry: no error of the release	445	425	445	0	3897	3	0											
 NA19240	not listed	BASE_ERROR	the scored run has this place, and it is listed there	12	12	12	0	1017	0	0											
 NA19240	not listed	COLLAPSE	a row of an event that is listed at another of its rows	2	1	2	0	20000	2	0											
 NA19240	not listed	COLLAPSE	on a sequence of mitochondrial length, of which a cell holds many copies	1	1	1	0	16570	1	1											
