@@ -579,5 +579,291 @@ the two tables of the held-out record.
 
 ## 7. Changed after this was fixed
 
-Nothing yet. Every later change to a file named in `prereg.sha256` gets a line there with its time
-and its reason, and a line here.
+Sections 1 to 6 stand as they were pushed on 2026-12-08. Every later change to a file named in
+`prereg.sha256` gets a line there with its time and its reason, and an entry here.
+
+### 2026-12-21: the fourth and fifth samples of part 1
+
+Decided before any file of a pilot sample was downloaded or opened, and written down while the
+first sample, HG00733, was being fetched. Nothing of HG01258, HG02615, HG01175 or HG01109 had been
+fetched or opened.
+
+**What is run.** Part 1 is HG00733, HG02818, NA19036, HG01258 and HG02615, in that order. HG01175
+and HG01109, the first two of the draw, keep their places in it and open part 2, which then holds
+all 17 drawn samples. If part 2 runs, the pilot is 22 samples (`samples_as_run.tsv`).
+
+**Why.** The maintainer's decision of 2026-12-21: part 1 should hold the samples on which a finding
+can be supported best. Of the 121 release-2 samples with both parents in the NYGC set, three have
+two or more other assembly sets by the repository's sample table
+(`../../../data/sample_overlap.tsv`): HG01258, HG02615 and HG00706. The named samples have one,
+HGSVC3's. After the named samples, HG01258 and HG02615 stand highest in that table's ranking of
+release-2 samples. They were chosen for their other assemblies and are no random sample. In the
+order of the draw they are numbers 76 and 111.
+
+**What stays.** No rule, threshold or prediction changes, and no declared script or table:
+`draw.tsv`, `samples.tsv`, `downloads.tsv` and the driver are as they were pushed. The driver is
+given the list as run (`--samples samples_as_run.tsv --downloads downloads_as_run.tsv`).
+`as_run.py` writes both tables and stops if the files of the 20 declared samples do not come out
+as `downloads.tsv` has them. The driver tells a sample's stages from two columns, in which the two
+chosen samples are like a drawn one. So they get the stages of a drawn sample: no planted errors
+and no audit on a Verkko assembly.
+
+**What it does to the declared numbers.**
+
+- *3.1.* Part 1 holds no drawn sample and gives no value toward the estimate. The estimate is made
+  from the 17 drawn samples when part 2 has run, as declared. The two chosen samples are listed
+  beside it, as the three named ones are, and are not part of it.
+- *3.2 and 3.4.* Unchanged: they are of the three named samples.
+- *3.3.* The samples with parents' reads are HG00733, HG02818, HG01258 and HG02615 when part 1
+  ends, and 21 samples when part 2 ends. The number is given at both times, as declared.
+- *4.1.* "Over the drawn samples" is over the 17 of part 2. Part 1's tables give every sample.
+- *4.2.* The review is drawn when part 1 has ended, from its five samples as run.
+- *Downloads.* Part 1 fetches 237.7 GiB instead of 218.3, and part 2 777.3 GiB instead of 686.3
+  (`downloads_as_run.tsv`).
+
+**What is added for the two chosen samples, without a prediction.** `second_judge.py` scores their
+copy-number issues against their assemblies from other reads, with the frozen scorer and the
+driver's own commands for a sample with HGSVC3 assemblies (`judges.tsv`):
+
+| Sample | Judge | Made of | GiB | What it can judge |
+|---|---|---|---|---|
+| HG01258 | `hifi_trio` | PacBio HiFi reads of the 1KGP PacBio collection, other reads than HPRC's; hifiasm with the parents' reads | 1.62 | copies and bases: an assembly of HiFi reads, as the release is. It shares the release's assembler and the parents, so an error that both make the same way is not seen |
+| HG01258 | `ont_hifiasm` | nanopore R10.4.1 reads (LSK114, dorado sup) of the 1kG-ONT collection; hifiasm in its nanopore mode, without the parents | 5.54 | copies: another technology and no parents. For bases it is weaker than a HiFi assembly |
+| HG01258 | `ont_shasta` | nanopore R10.4.1 reads (LSK114) of the 1kG-ONT collection; Shasta and HapDup, the dual assembly | 5.64 | copies of larger stretches: a draft from another technology and another assembler. Not bases |
+| HG02615 | `ont_shasta` | nanopore R9.4.1 reads (LSK110, guppy sup) of the 1kG-ONT collection; Shasta and HapDup, the dual assembly | 5.47 | copies of larger stretches only: a draft from the older nanopore chemistry, and the sample's one assembly of both haplotypes from other reads. Not bases |
+
+For every pair of a sample's judges the script reports the high-confidence copy-number issues
+confirmed by each, by both and by either, and the assessable discordances found. HG02615 has one
+judge and is scored with it alone. Its two Flye assemblies (nanopore R9, and ultra-long R10) hold
+each stretch once and not once a haplotype. The scorer labels a k-mer with the number of copies an
+assembly holds, so it cannot take them. The seven comparisons of 3.2 are not applied to the two
+samples: their predictions were declared for the three named ones, and these judges are of other
+kinds. The script was tried on NA19240 with her two HGSVC3 assemblies as the judges: every table
+of the scorer came out as the driver had made it (`rehearsal/second_judge_on_NA19240_beside_the_driver.tsv`).
+
+**What was known of the two samples.** copyproof has been run on neither. HG01258 was used once
+before in this repository, outside copyproof: a test of assemblers took its chromosome-20 reads,
+with the HPRC release as truth (`../../../litmus/L4_assembly/`; `../../../data/inputs_HG01258.tsv`,
+`../../../data/error_profile_HG01258_chr20.tsv`). Those files were not read for this change. HPRC's
+own calls of the two samples stay unopened until their scored runs are done (section 5).
+
+### 2026-12-21: a card for every high-confidence issue
+
+An output is added; no rule changes. As declared, cards are drawn for the candidates of the review
+and for the 150 best-scoring issues of the run with long reads. The package draws a card from the
+run's track, and the driver removes a sample's track when the sample after it has finished.
+`cards_for_every_issue.py` draws, in between, the card of every high-confidence issue of both runs,
+with the package's own command. For this the driver is called one sample at a time (`--first 1`,
+`--first 2`, and so on). What it runs for each sample is what it would run in one call.
+
+### 2026-12-21: the list of places, and a sheet of the long reads at a place
+
+Two outputs are added. No rule changes and no call is made. Both were changed on the same day,
+before any result of a pilot sample existed, on a review of the method (next entry): what follows
+is how they stand.
+
+**The list** (`the_list.py`). Per release, every place that the reads it was built from do not
+support:
+
+- the high-confidence issues of the scored run that the release's own long reads show as well
+  (section 4.1);
+- the high-confidence issues that only the run with long reads has: bases that neither the short
+  nor the long reads hold, with or without a long read that runs through. These are made with the
+  long reads and cannot be checked by them (4.1); a column keeps the two kinds apart.
+
+For each place the list gives what the short reads and the long reads hold there, its card, and
+HPRC's own Flagger and NucFlag calls that overlap it. Those calls are read only when the sample's
+scored run is done (section 5). Alleles labelled `part_of_cells` are written beside the list and
+are not counted in it. A row that the list leaves out stays in its table with the reason. The
+declared tables are counted as declared.
+
+The package writes an issue at every place of a finding, and the list names every finding once,
+where its own reads point. In the rehearsal (`rehearsal/the_list_counts.tsv`, made from the
+rehearsal's kept folders on 2026-12-21):
+
+- *A wrong base* that the scored run has comes a second time from the audit of the run with long
+  reads, from the same start and over a stretch 30 bases longer. Where the scored run's issue is
+  listed, the second row is not: 12 rows of NA19240 and 25 of HG01943. Where the declared check
+  does not show that issue, or cannot say, the row stays as a place of the run with long reads,
+  since neither kind of read holds the release's bases there: 3 rows of NA19240.
+- *A missing allele* is named at two places when two haplotypes could hold it, and the declared
+  check answers for the allele as a whole (4.1: "A missing allele takes the group of its event").
+  The list names the allele where the long reads at that very place hold it, and says how
+  strongly. Where nearly all long reads hold the allele, the release's sequence at that place is
+  not what its reads hold: 55 of NA19240's 185 listed places and 118 of HG01943's 462. Where about
+  half do, the reads hold two versions and the release one: 89 and 252. Where a minority do, most
+  reads hold the release's sequence: 41 and 92. A place where no long read holds the allele is
+  left out, because there the reads agree with the release, and so is one with too few long reads
+  to say: 53 and 8 places of NA19240.
+- *A copy too many* is written by the package at every copy it can tell apart: at the `locus`,
+  whose own k-mers lack reads, and at each `partner`, whose own k-mers are read. Of NA19240's 47
+  such rows that the check shows, 10 are at a locus, 32 at a partner and 5 unresolved; so most
+  rows pointed at a copy that the reads do hold. The list joins the rows of one event by the
+  copies each row names, and lists the event at its locus: 23 events for NA19240, of which 6 have
+  one locus shown, 2 have two (the reads of one copy lie spread over two copies of the release,
+  and it is one of the two), and 15 have none, which are listed at one row with words that say so.
+  HG01943's 51 rows are 21 events. A copy too few is listed the same way.
+- *The mitochondrial genome.* A cell holds many copies of it, so more reads than one copy is what
+  is expected on it and on its copies in the nuclear sequence. The package knows such sequence
+  only by its name, and release 2 names it by an accession. Both rehearsal samples have a
+  high-confidence `COLLAPSE` over the whole of it, and it is the mitochondrial genome in both:
+  0.938 and 0.924 of its 31-mers are in the mitochondrial sequence of GRCh38 (`mitochondrial.py`,
+  `rehearsal/mitochondrial_sequence.tsv`). The list names no place on a sequence of 16 to 17 kb,
+  and no copy-number event that has a row there or names such a sequence among its copies. The
+  rule goes by length, and `mitochondrial.py` checks it for each sample.
+- *Joins.* The package's audit of a join needs 500 bases on both sides of a place and does not
+  look whether they are there. Where it calls a false join within 500 bases of the end of a
+  sequence or of a run of N, the list says in plain words that the bases there are in no read and
+  that a join cannot be told: 1 of NA19240's 3 false joins and 2 of HG01943's 5. A place that the
+  package ends past the end of its sequence is ended there. A join that no HiFi read spans
+  (`UNSUPPORTED_JOIN`) is not listed: every one in the rehearsal is across a run of N, 5 of
+  NA19240's 7 across runs of 15,164 N or more, which no HiFi read could span, and HiFi reads alone
+  do not say that a join is wrong. That the package calls no false join in a release does not say
+  that the release has none.
+
+The list also says where a place lies, because a count of wrong bases says little without it: the
+size of its sequence, the way to the nearer end, whether the place is the whole of a small
+sequence, and from HPRC's annotation of the release whether it lies in rDNA, in a satellite,
+between the satellites of a centromere or in a segmental duplication. Places under 10 kb apart are
+one group. Of NA19240's 485 listed wrong bases, 212 lie in satellites (194 of them in HSat1A, in
+59 groups), 33 in rDNA, 27 in segmental duplications and 2 between the satellites of a centromere;
+211 lie in none of these, in 166 groups, 118 of them on a sequence of 10 Mb or more and at no call
+of HPRC's (`rehearsal/the_list_where.tsv`). HG01943's annotation is not on the drive, and its
+places say "not looked at". The annotation of a named sample is fetched by a declared stage; that
+of the two chosen samples is fetched when the maintainer allows it.
+
+In all, NA19240's list is 708 places: 645 findings, at 679 stretches of the release when
+overlapping places are joined, in 496 groups. HG01943's is 913 places, 712 findings, 867 stretches
+and 819 groups.
+
+**The sheet** (`evidence_sheet.py`). For a listed wrong base, missing allele or join: HPRC's
+alignment of the release's HiFi reads at the place, base by base, with the versions the reads hold
+there and how many reads hold each. The package's card of such a place shows the 20 kb around it
+and nothing of the claim itself. For the places of the scored run the reads are those that the
+long-read check keeps. For the places that only the run with long reads has, some 150 bases around
+each are read once more from HPRC's alignment, by the function the check fetches with. A join is
+drawn over a wider stretch and without letters, with the reads that run through the stretch, are
+cut off in it or end in it; a join too long to draw whole, across a long run of N, gets a sheet
+for each of its edges. A copy-number issue of the scored run gets a sheet of its depth instead:
+along every stretch of the release that holds the issue's k-mers, the long reads that lie there,
+set against the long reads' count of one copy in ordinary sequence. Those reads are the ones the
+check keeps for its copy check.
+
+On a sheet a read holds the release's sequence when it does so at every position at which a
+quarter or more of the reads differ from the release, and 3 bases either side of each. What single
+reads hold between such positions is not compared, so that a chance error of one read is not
+counted. A read that the aligner split in two pieces is one read. Positions count from 1. A place
+gets a sheet only where the reads over the whole stretch drawn were fetched, and nothing is
+written beside the release's files. The sheets' table for NA19240 is
+`rehearsal/NA19240.evidence.tsv`.
+
+### 2026-12-21: after a review of the method
+
+On 2026-12-21, while the first pilot sample was running and before any result of a pilot sample
+existed, the maintainer asked for a review of the method as built, and then for its findings to be
+acted on before the first report. The review was made in another session, on the stored tables of
+the rehearsal samples and on the code. What it found in the list is in the entry above. The rest:
+
+- **Nothing is cleaned during part 1.** As declared, a sample's large files go when the sample
+  after it has finished. A second pass over a sample may now be needed, and outputs that the
+  maintainer has asked for read the tracks. So the driver is called with every stage but `clean`
+  (`--stages`, an option it has): the tracks, the read databases, the releases and each child's
+  read file stay through part 1. The parents' read files still go when their reads are counted,
+  inside the count stage; they can be fetched again. With nothing cleaned, part 1 holds 447 GiB by
+  `disk_budget_as_run.tsv` (what each sample keeps and what its clean would have removed), and
+  about 42 GiB more for the two chosen samples' other assemblies and their databases, of the 848
+  that were free.
+- **Two checks after the scored run** (`checks_after_the_scored_run.py`), for failures that would
+  pass unnoticed. The step that looks for missing sequence takes reads up to a cap and the read
+  file is sorted by position, so a run at the cap has looked at part of the genome only. And
+  nothing in a run checks that the reads and the release are of one person; the share of the
+  release's k-mers that no read holds does (a quality value of 50.95 and 52.03 for the two
+  rehearsal samples and their own reads; under 45 fails; the case of another person's reads was
+  not run). The driver is a declared file and is left as it is: the script stands beside it, is
+  run when a sample's scored run is done, and a failure writes the file that stops the driver
+  before its next stage (`rehearsal/checks_after_the_scored_run.tsv`).
+- **Every qualifying place asked of the long reads** (`long_run_every_place.py`). The run with
+  long reads asks the long reads at the 3,000 strongest runs of unread k-mers and no further.
+  NA19240 has 4,377 such runs, so the 1,377 weakest, of 4 or 5 unread k-mers each, were never
+  asked; HG01943 has 2,184, all asked. The number is a setting of the frozen package for which the
+  frozen run script has no option, and the driver does not run when that script differs from the
+  tag. So the declared run with long reads stays as declared, in `long/`, and the declared tables
+  are made from it. Where a sample has more than 3,000 such runs, a second pass asks at all of
+  them, into a folder of its own, by calling the frozen script with that one setting replaced; the
+  list can then be made from it and says which run it read. The second pass was tried on no sample
+  before the pilot: the rehearsal samples' tracks were gone.
+
+None of this changes a rule, a threshold, a prediction, a declared script or a declared table.
+Faults that the review found in the package itself are listed in `PLAN.md` for a later version and
+are not repaired during the pilot: the list works around those that touch it.
+
+### 2026-12-21: two outputs more, from files that a sample keeps
+
+Asked for by the maintainer after the review of the method, and added before any result of a pilot
+sample existed. Neither makes a call or changes one; neither lists a place or takes one off the
+list.
+
+**The corrections** (`evidence_sheet.py`, `SAMPLE.corrections.tsv`). At a wrong base or a missing
+allele, every position at which a quarter or more of the long reads differ from the release, a row
+a position: what the release has, what the commonest other version of the reads is, and how many
+of the reads there hold it. Where nearly all do, over three quarters, the reads' version is what
+the release should hold. Bases that the reads lack one after the other are one row. NA19240 has
+562 such rows at its listed places: 98 with another base, 351 with bases that the release lacks
+and 113 with bases that the reads lack; 284 of its 485 listed wrong bases have at least one
+(`rehearsal/NA19240.corrections.tsv`).
+
+**The parents' reads as a witness** (`parents_as_a_witness.py`). The scored run of a sample with
+both parents has counted every tracked k-mer of the release in each parent's reads. For every
+place that the run with long reads asked the long reads about, the script counts how many of the
+release's k-mers that no short read of the sample holds are held by a parent's reads; the list
+then says so at a wrong base (`the_parents_reads_there`), and where the scored run carries other
+assemblies of the same person, what those hold (`the_other_assemblies_there`). It was run on the
+two rehearsal samples from the tracks that the records of 13 and 14 November keep, the rehearsal's
+own being gone, at the places of the rehearsal's runs with long reads.
+
+On NA19240 (`rehearsal/NA19240.parents_as_a_witness.by_the_long_reads.tsv`; 3,000 places, and her
+two HGSVC3 assemblies as a third witness): where the long reads do not hold the release's k-mers
+(520 places), the parents' reads do not hold them at 497, and at 432 of those neither other
+assembly does; a parent's reads hold them at 5, and at 4 of those both other assemblies do. Where
+the long reads hold them (505 places), a parent's reads hold them at 283, both other assemblies at
+256 of those; neither parent's reads hold them at 143, though both other assemblies do at 55 of
+those. So a parent's reads that hold the release's k-mers speak for the release, and parents'
+reads that do not hold them say little by themselves. Where the long reads are too few to say
+(1,975 places, which make no issue), the parents' reads do not hold the release's k-mers at 1,845,
+and at 1,750 of those neither other assembly does: places that the release's HiFi reads cannot
+answer and that other reads could. On HG01943 (2,184 places), where the long reads do not hold the
+release's k-mers (659), the parents' reads do not hold them at 633 and hold them at 6.
+
+Of NA19240's 485 listed wrong bases, her two other assemblies do not hold the release's k-mers at
+421 and hold them at 24; a parent's reads hold them at 4 (`rehearsal/the_list_counts.tsv`). For
+the three named samples the other assemblies ride along in the scored run as declared, for the
+scoring; reading them place by place is added here.
+
+**Stretches of excess depth as candidates for a collapse** (`collapse_candidates.py`) were asked
+for as well, with their false calls counted first. The package files such a stretch as uneven
+depth and reports nothing there, and the review found missed collapses among them. Counted where
+the truth is known, on the 14 HG002 assemblies that an earlier record scored against the truth
+genome (`rehearsal/collapse_candidates_where_the_truth_is_known.tsv`): 240 of their 783 stretches
+of excess depth lie at a true collapse, 209 of the 240 in the three oldest assemblies and one
+nanopore-only draft; the three assemblies nearest the truth genome have 113 such stretches and
+none at a true collapse, and the truth genome against its own reads has 41, every one a false
+call. Under a bound on their strength that leaves none on the truth genome, 41 of 44 lie at a true
+collapse, and 43 of the 44 are in the three oldest assemblies: the eleven others have one between
+them. The bound was chosen on these same assemblies. So for a release of this quality the
+stretches are no candidates worth listing. All of them would be 33 for NA19240 and 362 for
+HG01943, with few true ones to expect, and the strong ones none and 2
+(`rehearsal/collapse_candidates.tsv`). They are written to a table of their own for each sample
+and stay out of the list.
+
+**A trial with the nanopore reads** (`nanopore_trial.py`) is written and has not run: it reads a
+file that no part of the pilot has read, and waits for the maintainer's word. HPRC publishes,
+beside the alignment of a release's HiFi reads, one of its nanopore reads. On NA19240, which is no
+pilot sample, the trial asks that alignment at the 3,000 places of the rehearsal's run with long
+reads, with the package's own function and rule and the same k-mers (made again from the kept
+track; their number is the run's at all 3,000 places). What it is to report was fixed before it
+ran: at the places where the HiFi reads say that they hold the release's k-mers (505) or do not
+(520), how often the nanopore reads say the same; at the 1,975 places where the HiFi reads are too
+few to say, what the nanopore reads say; and at each of these, what NA19240's two other assemblies
+hold. A nanopore read has more errors than a HiFi read and they are not spread evenly, so the
+package's rule, made for HiFi reads, may not hold for them: the trial is to say, and nothing of it
+enters a list before that is known.

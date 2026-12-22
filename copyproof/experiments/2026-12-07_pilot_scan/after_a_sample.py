@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""What is made of a sample when the driver has finished its stages: one command, in a fixed order.
+
+  after_a_sample.py DATA SAMPLE [--work pilot] [--only STEP ...] [--dry-run]
+
+Added on 2026-12-21, after the pre-registration (PREREGISTRATION.md, section 7). It adds nothing of
+its own: it calls the scripts that section 7 names, in the order of PLAN.md ("Part 1 as it is
+run"), each once, and writes down that a step is done (SAMPLE_DIR/done_after/STEP). Every step's
+output goes to SAMPLE_DIR/logs/after.STEP.log.
+
+  cards       the card of every high-confidence issue                       cards_for_every_issue.py
+  witness     what the parents' reads hold at the places asked of the
+              long reads                                                    parents_as_a_witness.py
+  list        the places that the release's own reads do not support        the_list.py
+  mito        whether the sequence of 16 to 17 kb is the mitochondrial one  mitochondrial.py
+  depth       the stretches of excess depth, apart from the list            collapse_candidates.py
+  sheets      the long reads at each listed place, and the corrections      evidence_sheet.py
+  every       the run with long reads once more, every place asked          long_run_every_place.py
+  again       cards, witness, list and sheets once more from that run,
+              into folders of their own (only where `every` made a run)
+
+HPRC's own calls and its annotation of the release are given to the list where their folders are on
+the drive (DATA/hprc_r2/SAMPLE/qc and annot): a named sample's are, after its stages; a chosen
+sample's are fetched by hand when they may be opened (section 5, and the maintainer's word).
+
+The steps read the sample's track and its reads' databases, so they run before the sample is
+cleaned. They may run while the driver works on the next sample. Only the second pass starts the
+engine, for the moment it takes to cut the places' sequences out of the release; the driver, which
+waits for other engine jobs, may wait that long before a stage.
+"""
+
+from __future__ import annotations
+
+import argparse
+import shlex
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+EVERY = "long_every_place"
+STEPS = ["cards", "witness", "list", "mito", "depth", "sheets", "every", "again"]
+
+
+def commands(data: Path, sample: str, work: str) -> dict[str, list[list]]:
+    """Each step's commands. Those of `again` are run only when the second pass has made its run."""
+    py, w, release = sys.executable, data / "work" / work / sample, data / "hprc_r2" / sample
+    reference = data / "ref" / "GRCh38_full_analysis_set_plus_decoy_hla.fa"
+
+    def listing(out: Path, long_run: str) -> list:
+        cmd = [py, HERE / "the_list.py", sample, w, out, "--witness", out / f"{sample}.parents_as_a_witness.tsv", "--long-run", long_run]
+        for flag, folder in (("--qc", release / "qc"), ("--annot", release / "annot")):
+            if folder.is_dir():
+                cmd += [flag, folder]
+        return cmd
+
+    def sheets(out: Path, of: Path) -> list:
+        return [py, HERE / "evidence_sheet.py", sample, w, release, of / f"{sample}.not_supported_by_its_reads.tsv", out, "--fetch"]
+
+    first, second = w / "list", w / "list_every_place"
+    return {
+        "cards": [[py, HERE / "cards_for_every_issue.py", w]],
+        "witness": [[py, HERE / "parents_as_a_witness.py", sample, w, first / f"{sample}.parents_as_a_witness.tsv"]],
+        "list": [listing(first, "long")],
+        "mito": [[py, HERE / "mitochondrial.py", sample, w, release, reference, first / f"{sample}.mitochondrial_sequence.tsv"]],
+        "depth": [[py, HERE / "collapse_candidates.py", "list", sample, w, first / f"{sample}.collapse_candidates.tsv"]],
+        "sheets": [sheets(w / "evidence", first)],
+        "every": [[py, HERE / "long_run_every_place.py", data, sample, "--work", work]],
+        "again": [[py, HERE / "cards_for_every_issue.py", w, "--long-run", EVERY],
+                  [py, HERE / "parents_as_a_witness.py", sample, w, second / f"{sample}.parents_as_a_witness.tsv", "--long-run", EVERY],
+                  listing(second, EVERY), sheets(w / "evidence_every_place", second)],
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("data", help="the data root")
+    ap.add_argument("sample")
+    ap.add_argument("--work", default="pilot", help="folder under DATA/work")
+    ap.add_argument("--only", nargs="*", default=[], help="these steps only")
+    ap.add_argument("--dry-run", action="store_true", help="print the commands and run nothing")
+    a = ap.parse_args()
+    data = Path(a.data)
+    w = data / "work" / a.work / a.sample
+    todo = commands(data, a.sample, a.work)
+    if not a.dry_run and not (w / "done" / "tables").is_file():
+        print(f"{a.sample}: the driver has not finished its stages ({w / 'done' / 'tables'}): not running")
+        return 3
+    for step in [s for s in STEPS if not a.only or s in a.only]:
+        done = w / "done_after" / step
+        if a.dry_run:
+            for cmd in todo[step]:
+                print(f"    {step}: $ " + " ".join(shlex.quote(str(c)) for c in cmd))
+            continue
+        if done.is_file():
+            continue
+        if step == "again" and not (w / "done" / EVERY).is_file():
+            print(f"[{time.strftime('%F %T')}] {a.sample}: no second pass was needed or made: nothing to make again", flush=True)
+            continue
+        t0 = time.time()
+        print(f"[{time.strftime('%F %T')}] {a.sample}: {step} starts", flush=True)
+        (w / "logs").mkdir(exist_ok=True)
+        with open(w / "logs" / f"after.{step}.log", "a") as log:
+            for cmd in todo[step]:
+                log.write(f"[{time.strftime('%F %T')}] $ " + " ".join(shlex.quote(str(c)) for c in cmd) + "\n")
+                log.flush()
+                code = subprocess.run([str(c) for c in cmd], stdout=log, stderr=log).returncode
+                if code != 0:
+                    print(f"[{time.strftime('%F %T')}] {a.sample}: {step} failed (exit {code}); see {w / 'logs' / f'after.{step}.log'}", flush=True)
+                    return 2
+        done.parent.mkdir(exist_ok=True)
+        done.write_text(f"{time.strftime('%F %T')}\t{time.time() - t0:.0f}\n")
+        print(f"[{time.strftime('%F %T')}] {a.sample}: {step} finished in {time.time() - t0:.0f} s", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

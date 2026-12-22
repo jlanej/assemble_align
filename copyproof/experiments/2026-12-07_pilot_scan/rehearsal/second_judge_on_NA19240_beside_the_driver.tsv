@@ -1,0 +1,16 @@
+sample	run	judges	table	lines	the_same_as_the_drivers_line_for_line
+NA19240	short	verkko, hifiasm	cn_scores	73	yes
+NA19240	short	verkko, hifiasm	cn_issues	166	yes
+NA19240	short	verkko, hifiasm	segments	8982	yes
+NA19240	short	verkko, hifiasm	missing_clusters	6	yes
+NA19240	short	verkko, hifiasm	unread_kmers	4	yes
+NA19240	long	verkko, hifiasm	cn_scores	73	yes
+NA19240	long	verkko, hifiasm	cn_issues	116	yes
+NA19240	long	verkko, hifiasm	segments	8982	yes
+NA19240	long	verkko, hifiasm	missing_clusters	6	yes
+NA19240	long	verkko, hifiasm	unread_kmers	4	yes
+NA19240	long, every channel counted	verkko, hifiasm	cn_scores	73	yes
+NA19240	long, every channel counted	verkko, hifiasm	cn_issues	154	yes
+NA19240	long, every channel counted	verkko, hifiasm	segments	8982	yes
+NA19240	long, every channel counted	verkko, hifiasm	missing_clusters	6	yes
+NA19240	long, every channel counted	verkko, hifiasm	unread_kmers	4	yes

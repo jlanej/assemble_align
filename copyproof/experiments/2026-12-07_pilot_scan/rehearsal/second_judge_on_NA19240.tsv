@@ -1,0 +1,4 @@
+sample	run	judge_a	judge_b	high_confidence_copy_number_issues	confirmed_by_a	confirmed_by_b	confirmed_by_both	confirmed_by_either	assessable_discordances_of_a	found_of_a	assessable_discordances_of_b	found_of_b	assessable_discordances_of_both	found_of_both
+NA19240	the scored run	verkko	hifiasm	81	75	53	46	75	335	117	3191	74	121	70
+NA19240	the run with long reads	verkko	hifiasm	76	70	49	42	70	335	105	3191	64	121	60
+NA19240	the run with long reads, every channel counted	verkko	hifiasm	79	72	51	44	72	335	117	3191	74	121	70

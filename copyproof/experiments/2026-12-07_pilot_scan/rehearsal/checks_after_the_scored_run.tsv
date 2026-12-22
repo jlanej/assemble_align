@@ -1,0 +1,7 @@
+sample	check	value	beside	passes	in_words
+NA19240	the read cap of the missing-sequence step	false	421069 reads taken	yes	the cap was not reached: every read of the file was looked at
+NA19240	reads and release of one person	50.95	a quality value of 45 or more passes	yes	2.5 in ten thousand of the release's k-mers are in no read
+NA19240	the places asked of the long reads	4377	the run with long reads asks at 3000	yes	1377 qualifying runs, the weakest, are not asked
+HG01943	the read cap of the missing-sequence step	false	312671 reads taken	yes	the cap was not reached: every read of the file was looked at
+HG01943	reads and release of one person	52.03	a quality value of 45 or more passes	yes	1.9 in ten thousand of the release's k-mers are in no read
+HG01943	the places asked of the long reads	2184	the run with long reads asks at 3000	yes	every qualifying run is asked

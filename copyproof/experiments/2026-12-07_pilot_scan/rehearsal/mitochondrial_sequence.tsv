@@ -1,0 +1,3 @@
+sample	sequence	bases	reference	bases_of_the_reference	its_31mers	of_them_in_the_reference	share
+NA19240	NA19240#2#JAHEOL020000065.1	16570	GRCh38_full_analysis_set_plus_decoy_hla.fa, chrM	16569	16570	15543	0.938
+HG01943	HG01943#2#JBHIIL010000127.1	16567	GRCh38_full_analysis_set_plus_decoy_hla.fa, chrM	16569	16567	15302	0.924
