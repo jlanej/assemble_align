@@ -533,6 +533,18 @@ when the first of them is written.
 | `tables.py` | a sample's tables; the pilot's tables and verdicts |
 | `rehearsal.py`, `rehearsal/` | the rehearsal's results beside the earlier records' numbers; the trials of the long-read check where the answer is known; two counts of one read file, k-mer by k-mer; times and sizes |
 | `rehearsal_samples.tsv`, `rehearsal_downloads.tsv` | the two people of the rehearsal, and their files, all of which are on the drive |
+| `as_run.py`, `samples_as_run.tsv`, `downloads_as_run.tsv`, `judges.tsv`, `disk_budget_as_run.tsv` | since 2026-12-21: the samples and files as they are run, and the other assemblies of the two chosen samples |
+| `second_judge.py` | since 2026-12-21: the two chosen samples' other assemblies as a second judge, by the frozen scorer |
+| `cards_for_every_issue.py` | since 2026-12-21: the card of every high-confidence issue, drawn before a sample's track goes |
+| `the_list.py`, `evidence_sheet.py` | since 2026-12-21: per release, the places its own reads do not support; and the long reads at a place, base by base, or their depth along the copies |
+| `checks_after_the_scored_run.py` | since 2026-12-21: two failures of a scored run that would pass unnoticed, and how many places the run with long reads leaves out |
+| `parents_as_a_witness.py` | since 2026-12-21: what the parents' reads, and a named sample's other assemblies, hold of the release's k-mers at the places asked of the long reads |
+| `collapse_candidates.py` | since 2026-12-21: stretches of excess depth, counted where the truth is known and listed apart for a sample |
+| `after_a_sample.py` | since 2026-12-21: the scripts above for one finished sample, in a fixed order, each step once |
+| `nanopore_trial.py` | since 2026-12-21: a trial on NA19240, not run yet: the release's nanopore reads asked what its HiFi reads were asked |
+| `long_run_every_place.py` | since 2026-12-21: a second pass that asks the long reads at every qualifying place, beside the declared run |
+| `mitochondrial.py` | since 2026-12-21: whether a release's sequence of 16 to 17 kb, on which the list names no place, is the mitochondrial genome |
+| `../../tests/test_pilot_as_run.py` | tests of what was added on 2026-12-21 |
 | `../../scripts/run_pilot.py`, `../../tests/test_pilot.py` | the driver; tests of the draw, the driver's order of work and the rules that need no data |
 
 ## To decide
@@ -559,6 +571,105 @@ elsewhere in the repository, outside the sample table (HG02145 in the review of 
 population panel of a litmus test). copyproof was run on neither. Those lines were not read
 (pre-registration, section 5), and both samples stay in the draw.
 
+## Part 1 as it is run, since 2026-12-21
+
+The sections above are the plan as it was pushed on 2026-12-08. On 2026-12-21, before any pilot
+sample was run, the maintainer allowed part 1 with its downloads and changed its fourth and fifth
+samples. The pre-registration records the change and its reason (section 7). This section says
+what it does to the logistics.
+
+| | As pushed | As run |
+|---|---|---|
+| Part 1 | HG00733, HG02818, NA19036, HG01175, HG01109 | HG00733, HG02818, NA19036, HG01258, HG02615 |
+| Part 2 | 15 drawn samples | all 17 drawn samples, HG01175 and HG01109 first |
+| Downloads of part 1 | 218.3 GiB | 237.7 GiB, of which 18.3 are the other assemblies of the two chosen samples |
+| Downloads of part 2 | 686.3 GiB | 777.3 GiB |
+| Time of part 1 | 15 to 20 hours | about 18 to 21 hours |
+
+(`as_run.py` writes `samples_as_run.tsv`, `downloads_as_run.tsv`, `judges.tsv` and
+`disk_budget_as_run.tsv`. The declared tables are not changed.)
+
+What the maintainer asked of part 1 on 2026-12-08 and 2026-12-21 is a result that can be put to
+the HPRC consortium and backed place by place: per release, the places that are not supported by
+the reads the release was built from, in plain words, with the evidence at each. The outputs added
+below serve that; the declared comparisons are reported after it.
+
+**How the driver is called.** One sample at a time, with the list as run and with every stage but
+`clean`:
+
+    scripts/run_pilot.py DATA --samples samples_as_run.tsv --downloads downloads_as_run.tsv --first N \
+        --stages fetch check count labels short labelscan score long score_long adjudicate review plant verkko tables
+
+for N from 1 to 5. The first three samples are the same in both lists, and HG00733 was started
+with the declared one and the declared stages; no clean runs in a call for the first sample.
+Nothing is cleaned during part 1 (pre-registration, section 7, "after a review of the method"): a
+second pass over a sample may be needed, and the tracks are read by what follows. What follows is
+made for each sample; `after_a_sample.py DATA SAMPLE` runs all of it but the first and the
+second-judge step when the driver has finished the sample, each step once and the second pass
+last, since it takes longest:
+
+- When its scored run is done, `checks_after_the_scored_run.py SAMPLE DATA/work/pilot/SAMPLE
+  --stop DATA/work/pilot/STOP` looks at two things that nothing else looks at: whether the step
+  that looks for missing sequence reached its cap of reads, and whether the reads and the release
+  are of one person. A failure stops the driver before the sample's next stage. It also says how
+  many runs of unread k-mers the run with long reads will leave out.
+- `cards_for_every_issue.py DATA/work/pilot/SAMPLE` draws the card of every high-confidence issue:
+  about 2,000 cards, 5 minutes and 0.2 GiB a sample.
+- Where more than 3,000 runs of unread k-mers qualify, `long_run_every_place.py DATA SAMPLE` asks
+  the long reads at all of them in a second pass, into `long_every_place/`: about as long as the
+  stage with long reads, half an hour to an hour. It runs while the next sample's files are
+  fetched. The declared run in `long/` stays, and the declared tables are made from it.
+- For HG01258 and HG02615, `second_judge.py DATA SAMPLE` fetches the sample's other assemblies
+  (12.8 and 5.5 GiB), counts them, scans the release once more with them and runs the frozen
+  scorer. It does not start while a driver runs. About an hour for HG01258 and half an hour for
+  HG02615; neither is measured. The step was tried on NA19240 with her two HGSVC3 assemblies as
+  the judges: all 15 tables of the scorer come out as the driver made them, line for line, for the
+  scored run and for the run with long reads (`rehearsal/second_judge_on_NA19240.tsv`,
+  `rehearsal/second_judge_on_NA19240_beside_the_driver.tsv`). The scan took 130 s.
+- `parents_as_a_witness.py SAMPLE DATA/work/pilot/SAMPLE OUT.tsv` counts, for every place that the
+  run with long reads asked about, how many of the release's k-mers that the sample's short reads
+  lack are held by each parent's reads, and by the other assemblies that a named sample's run
+  carries. It reads the scored run's track: 3 minutes. The list takes its table with `--witness`.
+- `the_list.py SAMPLE DATA/work/pilot/SAMPLE OUT --qc DATA/hprc_r2/SAMPLE/qc --annot
+  DATA/hprc_r2/SAMPLE/annot` writes the sample's list: every finding once, where its own reads
+  point, with what the two kinds of read hold, where the place lies, and HPRC's calls there. A
+  named sample's calls and annotation are on the drive when its stages have run. The two chosen
+  samples' calls are fetched when every scored run of part 1 is done, and their annotation when
+  the maintainer allows it; their lists are made without those columns until then. With
+  `--long-run long_every_place` the list reads the second pass.
+- `evidence_sheet.py SAMPLE DATA/work/pilot/SAMPLE DATA/hprc_r2/SAMPLE LIST OUT --fetch` draws the
+  long reads at each listed wrong base, missing allele and join: 0.3 s a place from the kept
+  reads, and one more read of some 500 small stretches of HPRC's alignment for the places that
+  only the run with long reads has. A join across a run of N too long to draw gets a sheet for
+  each edge. A copy-number issue of the scored run gets a sheet of the long reads' depth along
+  every stretch that holds its k-mers. It also writes the corrections: at a wrong base or a
+  missing allele, what the reads have at each position where they differ from the release, and how
+  many of them. With `--tables-only` it draws nothing and takes a minute. Neither script needs the
+  sample's track, and the driver leaves the release's files on the drive, so both can wait.
+- `mitochondrial.py SAMPLE DATA/work/pilot/SAMPLE DATA/hprc_r2/SAMPLE REFERENCE OUT` says whether
+  the release's sequence of 16 to 17 kb, on which the list names no place, is the mitochondrial
+  genome: the share of its 31-mers in the mitochondrial sequence of GRCh38, which is on the drive.
+
+**Disk.** `disk_budget_as_run.tsv` (`as_run.py --free 848`) has the list as run without the other
+assemblies, and with the declared cleaning: the fullest moment of part 1 is then that of the three
+named samples, 272 GiB above the start. With nothing cleaned, part 1 ends with 447 GiB on the
+drive by the same table (what each sample keeps and what its clean would have removed: 127.5,
+128.7, 86.4, 52.5 and 51.8), and the other assemblies add 18 GiB of files and about 24 GiB of
+exact databases, and for the time of a scan a track of about 26 GiB. So the fullest moment of part
+1 is about 515 GiB above the start, of 848 GiB that were free on 2026-12-21 before the first
+download, and the driver's floor of 150 GiB is not reached. What is cleaned before part 2, and
+when, is the maintainer's to say; part 2 as declared needs the cleaning.
+
+**The rehearsal's folder** was to stay until part 1 started. It stays until the first pilot sample
+has finished: the lists and the sheets are made on it first.
+
+Decided on 2026-12-21: the downloads of part 1 as it is run, 237.7 GiB; its fourth and fifth
+samples; that the method is reviewed as built and the review's findings are acted on before the
+first report; and, with that, that nothing is cleaned during part 1. Still open: who reviews the
+cards; HPRC's annotation of the two chosen samples, about 35 MB a sample, without which their
+lists do not say where a place lies; and what is cleaned before part 2, which as declared needs
+the cleaning.
+
 ## Follow-ups, not part of the pilot
 
 Found on the way and left as they are:
@@ -582,6 +693,58 @@ Found on the way and left as they are:
   `docs/method.md`, section 1, says that counts are exact but for the filter's false positives; it
   does not say that a count made with several threads is not repeatable k-mer for k-mer. Whether to
   say so there, or to make the count repeatable, is a change of its own.
+- **Faults that the review of the method found in the package** (2026-12-21; made in another
+  session on the stored tables of the rehearsal samples and on the code). None is repaired during
+  the pilot. The list works around the first five, which were checked again here on the
+  rehearsal's tables; the others are as the review reports them.
+  - An issue is written at every place of a finding, and the declared check answers for the
+    finding as a whole: a missing allele at a place whose own long reads hold the release's
+    sequence (the `locus` of an allele is simply the first haplotype), a copy too many at the
+    copies that the reads do hold (32 of NA19240's 47 shown rows are partners). The cards of the
+    blind review are drawn by the same rows (`review.py`, a declared script): to be settled before
+    the review is drawn.
+  - The audit of joins needs 500 bases on both sides of a place and has no guard for the end of a
+    sequence or a run of N (`copyproof.joins.audit_points`); a place can end past its sequence
+    (HG01943 cp002702, by 19 bases). The rule was shown to work on alignments with secondary
+    records, and HPRC's alignments hold almost none.
+  - The run with long reads adds k - 1 to an end that is exclusive already (`copyproof.pipeline`,
+    step S4): its wrong-base places are 30 bases too long, which is how the scored run's wrong
+    bases came to be listed twice.
+  - The run with long reads asks the long reads at 3,000 runs of unread k-mers and no more
+    (`Config.max_points`), and the run script has no option for it: 1,377 of NA19240's 4,377 were
+    never asked.
+  - e mitochondrial sequence is known by name only (next item), and NA19240's issue list has one
+    row on it whose end lies before its start (cp002419, a low-confidence `MISSING_SEQUENCE` from
+    0 to -40); the review reports one in HG01943's as well.
+  - Nothing stops a run whose missing-sequence step reached its cap of reads, or whose reads are
+    another person's (`checks_after_the_scored_run.py` looks from outside).
+  - A daughter's X is left out of the phase audit and counted as assessed (`copyproof.hapmers`);
+    both samples of the Verkko audit are daughters.
+  - A collapse that both haplotypes share is filed as uneven depth (`copyproof.cn`): 20 of the 47
+    true collapses missed on `hprc_year2`.
+  - Smaller: a missing haplotype whose alleles are all in neither parent's reads and are read
+    below one copy carries no label; "4 more copies" is the cap of the window counts and means at
+    least 4; the declared copy check can go below zero copies (not seen on NA19240); fewer than 10
+    sorted long reads at a place is "cannot say" even when all hold the allele (128 placements of
+    NA19240); a missing allele's interval can miss the changed base by one; a missing haplotype
+    takes weak one-sided clusters as alleles and is high-confidence from five; a copy-number
+    segment can run through sequence that cannot be assessed.
+- **The package knows mitochondrial and EBV sequence by the sequence's name, and release 2 names
+  its mitochondrial sequence by an accession.** So the package calls a high-confidence `COLLAPSE`
+  over the whole of it, in both rehearsal samples (a sequence of 16,570 and of 16,567 bases), and
+  on HG01943 a missing haplotype as well. Both sequences are the mitochondrial genome: 0.938 and
+  0.924 of their 31-mers are in the mitochondrial sequence of GRCh38
+  (`rehearsal/mitochondrial_sequence.tsv`). A cell holds many copies of that genome, and the calls
+  are no error of the release. The list leaves out every place on a sequence of 16 to 17 kb and
+  says why (`rehearsal/*.not_supported_by_its_reads.tsv`, column `listed`). The rule by name
+  (`copyproof.calls.EPISOME`) is not changed during the pilot.
+- **A join across a long run of N is called `UNSUPPORTED_JOIN` at high confidence, though no long
+  read could span it.** Found on 2026-12-21, when the long reads at each join were drawn. Of
+  NA19240's 7 such joins, 2 are across 100 N and 5 across 15,164 to 43,792 N
+  (`rehearsal/NA19240.not_supported_by_its_reads.tsv`). A HiFi read is shorter than those runs, so
+  that no read links their two sides says nothing against the join. The list does not list a join
+  that no HiFi read spans, and keeps it in its table with the reason. Whether the call should
+  depend on the length of the run is for the long-read audit, after the pilot.
 - **`scripts/fetch_manifest.sh` ends with an error when the server lists a file with a size of
   zero.** Two CRAM indexes of the NYGC set are listed so (HG00619, HG00620). The pilot fetches no
   index.

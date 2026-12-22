@@ -77,6 +77,21 @@ Note:      written on the day, before the pre-registration was committed and bef
            Brought up to date on 2026-12-08, before it was committed with the pre-registration: by then
            the count of entry s had been corrected in a change of its own (149e628, merged as 0869c9a),
            which also brought 11 tests. The lines on the tests, on that count and under Next say so.
+           Added on 2026-12-21: the maintainer allowed part 1 with its downloads and, before any pilot
+           sample was run, changed its fourth and fifth samples to HG01258 and HG02615, which have
+           assemblies from other reads. The two drawn samples they replace, HG01175 and HG01109, open
+           part 2. Section 7 of the pre-registration records the change and what it does to the declared
+           numbers, and four outputs added without a prediction: the two samples' other assemblies as a
+           second judge, a card for every high-confidence issue, per release the list of places that its
+           own reads do not support, and sheets of the long reads at those places. No rule, threshold or
+           prediction changed, and no declared script or table; the pre-registration and the plan have
+           dated additions. HG00733's download began that day at 15:15 CST. The Decision below stands as
+           written for everything else. The same day, before any result of a pilot sample existed, the
+           maintainer had the method reviewed as built and its findings acted on before the first
+           report: the list names every finding once and where its own reads point, nothing is
+           cleaned during part 1, two checks stand beside the driver, and a second pass asks the long
+           reads at every qualifying place (section 7, "after a review of the method"). The faults
+           found in the package are listed in the plan for a later version.
 Question:  the third step of the review (`UPDATE_2026-11-16.md`; D6, D9): do the thresholds of commit 1465496
            and the label of 0.1.1 hold on people they were not made or tested on, how many issues of each
            class does a release carry, and what do the release's own long reads hold at them?

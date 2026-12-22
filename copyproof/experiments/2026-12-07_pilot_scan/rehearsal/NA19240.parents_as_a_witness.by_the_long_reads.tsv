@@ -1,0 +1,10 @@
+sample	what_the_long_reads_said	the_parents_reads	places	all_the_other_sets_hold_them	no_other_set_holds_them
+NA19240	carried	do not hold them	143	55	72
+NA19240	carried	hold some	79	51	5
+NA19240	carried	hold them	283	256	11
+NA19240	not_carried	do not hold them	497	20	432
+NA19240	not_carried	hold some	18	3	15
+NA19240	not_carried	hold them	5	4	1
+NA19240	unclear	do not hold them	1845	21	1750
+NA19240	unclear	hold some	97	6	78
+NA19240	unclear	hold them	33	5	21
