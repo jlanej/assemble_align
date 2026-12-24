@@ -1,0 +1,10 @@
+sample	hifi_reads	nanopore_reads	places	median_hifi_reads_over	median_nanopore_reads_over	all_the_other_sets_hold_them	no_other_set_holds_them
+NA19036	carried	carried	493	25.0	31.0	153	244
+NA19036	carried	not_carried	81	32.0	32.0	8	65
+NA19036	carried	unclear	41	16.0	20.0	6	21
+NA19036	not_carried	carried	10	19.5	59.0	4	4
+NA19036	not_carried	not_carried	442	21.0	32.0	26	340
+NA19036	not_carried	unclear	18	14.5	31.0	3	10
+NA19036	unclear	carried	24	1.0	26.0	3	13
+NA19036	unclear	not_carried	630	2.0	25.0	29	484
+NA19036	unclear	unclear	243	1.0	1.0	8	178

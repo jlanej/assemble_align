@@ -30,6 +30,14 @@ say whether the package's rule holds for such reads, before any use of them.
 
 `probe` says what `ask` would fetch: for some places spread over the table, the bytes of the
 records that the alignment file returns, and from them an estimate for all places.
+
+After the trial (added 2026-12-22). It ran on NA19240 on 2026-12-21, on reads of the R10.4.1
+chemistry: where both kinds of read answered they gave the same answer at 925 of 986 places
+(`rehearsal/NA19240.nanopore_beside_hifi.tsv`). `ask` is since run on the pilot samples as it
+stands, each into a folder of its own, and what it gives stays in its two tables beside the list:
+it enters no list. For a sample whose nanopore reads are of the older R9.4.1 chemistry (HG00733,
+HG01258 and HG02615 of part 1) the rule is not tried by that trial, and the sample's own table of
+the two kinds of read, where its HiFi reads can answer, is the trial for it.
 """
 
 from __future__ import annotations

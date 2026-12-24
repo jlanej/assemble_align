@@ -1,0 +1,35 @@
+sample	what_it_is_taken_for	of_the_long_reads	around_it	positions	places	median_share_with_the_releases	most_reads_placed_with_mapping_quality_20_or_more	the_other_assemblies_hold_them	the_other_assemblies_do_not_hold_them	in_ordinary_sequence_by_hprcs_annotation	at_no_call_of_hprc
+NA19036	a base that part of the cells behind the long reads carry	every	every	32	25	0.456	28	7	18	11	9
+NA19036	a length that part of the long reads hold	every	every	349	286	0.567	231	94	163	315	325
+NA19036	a version that a few long reads hold against nearly all the others	every	every	72	71	0.121	40	4	61	59	62
+NA19036	too few long reads there to say	every	every	45	24	0.6	33	22	21	11	26
+NA19036	a base that part of the cells behind the long reads carry	a quarter or fewer hold the release's	every	4	4	0.246	4	1	3	2	3
+NA19036	a base that part of the cells behind the long reads carry	more than a quarter hold the release's	every	28	22	0.5	24	6	15	9	6
+NA19036	a length that part of the long reads hold	a quarter or fewer hold the release's	every	11	11	0.219	2	2	7	10	11
+NA19036	a length that part of the long reads hold	more than a quarter hold the release's	every	338	276	0.579	229	92	156	305	314
+NA19036	a version that a few long reads hold against nearly all the others	a quarter or fewer hold the release's	every	72	71	0.121	40	4	61	59	62
+NA19036	too few long reads there to say	a quarter or fewer hold the release's	every	4	2	0.143	3	3	1	0	4
+NA19036	too few long reads there to say	more than a quarter hold the release's	every	41	24	0.6	30	19	20	11	22
+NA19036	a base that part of the cells behind the long reads carry	a quarter or fewer hold the release's	a run of 8 or more of one base	2	2	0.199	2	0	2	2	2
+NA19036	a base that part of the cells behind the long reads carry	a quarter or fewer hold the release's	none of these	1	1	0.25	1	0	1	0	0
+NA19036	a base that part of the cells behind the long reads carry	a quarter or fewer hold the release's	telomere repeats	1	1	0.25	1	1	0	0	1
+NA19036	a base that part of the cells behind the long reads carry	more than a quarter hold the release's	a run of 8 or more of one base	3	3	0.688	3	2	1	0	2
+NA19036	a base that part of the cells behind the long reads carry	more than a quarter hold the release's	a short repeat of 12 bases or more	7	5	0.5	6	0	5	1	1
+NA19036	a base that part of the cells behind the long reads carry	more than a quarter hold the release's	none of these	14	12	0.429	14	0	9	5	2
+NA19036	a base that part of the cells behind the long reads carry	more than a quarter hold the release's	telomere repeats	4	2	0.678	1	4	0	3	1
+NA19036	a length that part of the long reads hold	a quarter or fewer hold the release's	a run of 8 or more of one base	8	8	0.215	1	1	5	8	8
+NA19036	a length that part of the long reads hold	a quarter or fewer hold the release's	a short repeat of 12 bases or more	2	2	0.207	0	0	2	2	2
+NA19036	a length that part of the long reads hold	a quarter or fewer hold the release's	telomere repeats	1	1	0.25	1	1	0	0	1
+NA19036	a length that part of the long reads hold	more than a quarter hold the release's	a run of 8 or more of one base	276	231	0.587	206	80	120	256	265
+NA19036	a length that part of the long reads hold	more than a quarter hold the release's	a short repeat of 12 bases or more	46	33	0.528	17	6	27	37	38
+NA19036	a length that part of the long reads hold	more than a quarter hold the release's	none of these	10	10	0.461	4	0	9	8	9
+NA19036	a length that part of the long reads hold	more than a quarter hold the release's	telomere repeats	6	2	0.655	2	6	0	4	2
+NA19036	a version that a few long reads hold against nearly all the others	a quarter or fewer hold the release's	a run of 8 or more of one base	17	17	0.205	9	1	16	16	16
+NA19036	a version that a few long reads hold against nearly all the others	a quarter or fewer hold the release's	a short repeat of 12 bases or more	19	18	0.156	4	3	12	13	14
+NA19036	a version that a few long reads hold against nearly all the others	a quarter or fewer hold the release's	none of these	36	36	0.098	27	0	33	30	32
+NA19036	too few long reads there to say	a quarter or fewer hold the release's	a short repeat of 12 bases or more	1	1	0.25	0	0	1	0	1
+NA19036	too few long reads there to say	a quarter or fewer hold the release's	telomere repeats	3	1	0.143	3	3	0	0	3
+NA19036	too few long reads there to say	more than a quarter hold the release's	a run of 8 or more of one base	3	3	0.571	2	0	3	3	1
+NA19036	too few long reads there to say	more than a quarter hold the release's	a short repeat of 12 bases or more	5	5	0.5	4	1	3	2	2
+NA19036	too few long reads there to say	more than a quarter hold the release's	none of these	11	9	0.625	10	0	11	6	4
+NA19036	too few long reads there to say	more than a quarter hold the release's	telomere repeats	22	7	0.667	14	18	3	0	15

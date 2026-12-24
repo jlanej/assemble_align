@@ -1,0 +1,22 @@
+sample	what	n	of
+HG02818	places listed for a missing allele	224	
+HG02818	alleles that these places stand for	149	
+HG02818	alleles listed at two places	75	149
+HG02818	listed places at which nearly all long reads hold the allele	64	224
+HG02818	listed places at which about half of the long reads hold the allele	113	224
+HG02818	listed places at which a minority of the long reads hold the allele	47	224
+HG02818	listed places at which more long reads hold the release's sequence than the allele	105	224
+HG02818	alleles listed only where a minority of the long reads hold them	7	149
+HG02818	alleles at whose every listed place more long reads hold the release's sequence than the allele	33	149
+HG02818	alleles held by long reads at one place only, where 2 or more hold the allele and 2 or more the release's sequence	41	149
+HG02818	... of them named at one place only	6	41
+HG02818	... of them with nearly all long reads at that place holding the allele	3	41
+HG02818	... of them with about half	36	41
+HG02818	... of them with a minority	2	41
+HG02818	listed places at which nearly all long reads hold the allele, of alleles with that pattern	3	64
+HG02818	alleles with a listed place at which nearly all long reads hold the allele and none the release's sequence	29	149
+HG02818	exchanged bases that the sheets wrote for these places	80	
+HG02818	... inside the row	48	80
+HG02818	... on the base before the row's start	19	80
+HG02818	... on the base at the row's end	13	80
+HG02818	... further from the row	0	80

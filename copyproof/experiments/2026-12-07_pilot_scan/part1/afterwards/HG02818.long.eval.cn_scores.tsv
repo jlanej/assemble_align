@@ -1,0 +1,73 @@
+labels	direction	size	discordances	assessable	found	found_high	issues	issues_confirmed	high	high_confirmed	low	low_confirmed
+verkko	gain	under 5 kb	501	238	0	0	1	1	0	0	1	1
+verkko	gain	5 to 20 kb	581	357	11	10	13	12	12	11	1	1
+verkko	gain	20 to 100 kb	261	205	1	1	2	2	2	2	0	0
+verkko	gain	over 100 kb	160	157	1	1	1	1	1	1	0	0
+verkko	gain	5 kb and more	1002	719	13	12	16	15	15	14	1	1
+verkko	gain	all	1503	957	13	12	17	16	15	14	2	2
+verkko	loss	under 5 kb	281	105	10	0	49	12	0	0	49	12
+verkko	loss	5 to 20 kb	162	102	26	21	17	9	10	7	7	2
+verkko	loss	20 to 100 kb	95	94	53	49	45	38	40	34	5	4
+verkko	loss	over 100 kb	27	27	13	13	17	16	17	16	0	0
+verkko	loss	5 kb and more	284	223	92	83	79	63	67	57	12	6
+verkko	loss	all	565	328	102	83	128	75	67	57	61	18
+verkko	both directions	under 5 kb	782	343	10	0	50	13	0	0	50	13
+verkko	both directions	5 to 20 kb	743	459	37	31	30	21	22	18	8	3
+verkko	both directions	20 to 100 kb	356	299	54	50	47	40	42	36	5	4
+verkko	both directions	over 100 kb	187	184	14	14	18	17	18	17	0	0
+verkko	both directions	5 kb and more	1286	942	105	95	95	78	82	71	13	7
+verkko	both directions	all	2068	1285	115	95	145	91	82	71	63	20
+hifiasm	gain	under 5 kb	155	30	1	0	1	1	0	0	1	1
+hifiasm	gain	5 to 20 kb	193	112	7	7	13	10	12	10	1	0
+hifiasm	gain	20 to 100 kb	147	122	2	2	2	2	2	2	0	0
+hifiasm	gain	over 100 kb	24	24	1	1	1	1	1	1	0	0
+hifiasm	gain	5 kb and more	364	258	10	10	16	13	15	13	1	0
+hifiasm	gain	all	519	288	11	10	17	14	15	13	2	1
+hifiasm	loss	under 5 kb	329	111	10	0	49	21	0	0	49	21
+hifiasm	loss	5 to 20 kb	203	102	19	17	17	10	10	8	7	2
+hifiasm	loss	20 to 100 kb	105	92	47	42	45	38	40	33	5	5
+hifiasm	loss	over 100 kb	21	21	16	16	17	15	17	15	0	0
+hifiasm	loss	5 kb and more	329	215	82	75	79	63	67	56	12	7
+hifiasm	loss	all	658	326	92	75	128	84	67	56	61	28
+hifiasm	both directions	under 5 kb	484	141	11	0	50	22	0	0	50	22
+hifiasm	both directions	5 to 20 kb	396	214	26	24	30	20	22	18	8	2
+hifiasm	both directions	20 to 100 kb	252	214	49	44	47	40	42	35	5	5
+hifiasm	both directions	over 100 kb	45	45	17	17	18	16	18	16	0	0
+hifiasm	both directions	5 kb and more	693	473	92	85	95	76	82	69	13	7
+hifiasm	both directions	all	1177	614	103	85	145	98	82	69	63	29
+both	gain	under 5 kb	93	21	0	0	1	0	0	0	1	0
+both	gain	5 to 20 kb	58	24	6	6	13	6	12	6	1	0
+both	gain	20 to 100 kb	8	8	2	2	2	2	2	2	0	0
+both	gain	over 100 kb	1	1	1	1	1	1	1	1	0	0
+both	gain	5 kb and more	67	33	9	9	16	9	15	9	1	0
+both	gain	all	160	54	9	9	17	9	15	9	2	0
+both	loss	under 5 kb	132	40	3	0	49	4	0	0	49	4
+both	loss	5 to 20 kb	68	42	23	21	17	9	10	7	7	2
+both	loss	20 to 100 kb	55	54	44	40	45	34	40	30	5	4
+both	loss	over 100 kb	18	18	13	13	17	15	17	15	0	0
+both	loss	5 kb and more	141	114	80	74	79	58	67	52	12	6
+both	loss	all	273	154	83	74	128	62	67	52	61	10
+both	both directions	under 5 kb	225	61	3	0	50	4	0	0	50	4
+both	both directions	5 to 20 kb	126	66	29	27	30	15	22	13	8	2
+both	both directions	20 to 100 kb	63	62	46	42	47	36	42	32	5	4
+both	both directions	over 100 kb	19	19	14	14	18	16	18	16	0	0
+both	both directions	5 kb and more	208	147	89	83	95	67	82	61	13	6
+both	both directions	all	433	208	92	83	145	71	82	61	63	10
+either	gain	under 5 kb					1	1	0	0	1	1
+either	gain	5 to 20 kb					13	13	12	12	1	1
+either	gain	20 to 100 kb					2	2	2	2	0	0
+either	gain	over 100 kb					1	1	1	1	0	0
+either	gain	5 kb and more					16	16	15	15	1	1
+either	gain	all					17	17	15	15	2	2
+either	loss	under 5 kb					49	25	0	0	49	25
+either	loss	5 to 20 kb					17	10	10	8	7	2
+either	loss	20 to 100 kb					45	42	40	37	5	5
+either	loss	over 100 kb					17	16	17	16	0	0
+either	loss	5 kb and more					79	68	67	61	12	7
+either	loss	all					128	93	67	61	61	32
+either	both directions	under 5 kb					50	26	0	0	50	26
+either	both directions	5 to 20 kb					30	23	22	20	8	3
+either	both directions	20 to 100 kb					47	44	42	39	5	5
+either	both directions	over 100 kb					18	17	18	17	0	0
+either	both directions	5 kb and more					95	84	82	76	13	8
+either	both directions	all					145	110	82	76	63	34

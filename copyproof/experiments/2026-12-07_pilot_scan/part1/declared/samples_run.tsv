@@ -1,0 +1,6 @@
+order	sample	chosen	rank_in_the_draw	population	superpopulation	sex	father	mother	both_parents_in_nygc_30x	nygc_set	hprc_assembly	hgsvc3_assemblies	run
+1	HG00733	named		PUR	AMR	F	HG00731	HG00732	yes	698	hifiasm/trio	yes	yes
+2	HG02818	named		GWD	AFR	F	HG02816	HG02817	yes	698	hifiasm/trio	yes	yes
+3	NA19036	named		LWK	AFR	F			no	2504	hifiasm/hic	yes	yes
+4	HG01258	chosen	76.0	CLM	AMR	M	HG01256	HG01257	yes	698	hifiasm/trio	no	yes
+5	HG02615	chosen	111.0	GWD	AFR	F	HG02613	HG02614	yes	698	hifiasm/trio	no	yes

@@ -1,0 +1,37 @@
+sample	class	of_them	rule	kind_of_change	places	places_at_a_call_of_the_two_runs_compared	places_at_a_call_of_other_runs_only	places_at_no_call	places_at_a_label_counted_as_an_error	places_at_a_possibly_het_label_alone	places_at_a_call_of_at_most_1_kb
+HG02615	BASE_ERROR	every listed one	as listed	a length off by one base	130	32	7	91	38	1	10
+HG02615	BASE_ERROR	every listed one	as listed	a length off by two or more	69	34	29	6	63	0	61
+HG02615	BASE_ERROR	every listed one	as listed	an exchanged base	38	15	23	0	23	15	36
+HG02615	BASE_ERROR	every listed one	as listed	no correction written	0	0	0	0	0	0	0
+HG02615	BASE_ERROR	every listed one	within 1 base	a length off by one base	130	32	7	91	38	1	10
+HG02615	BASE_ERROR	every listed one	within 1 base	a length off by two or more	69	34	29	6	63	0	61
+HG02615	BASE_ERROR	every listed one	within 1 base	an exchanged base	38	15	23	0	23	15	36
+HG02615	BASE_ERROR	every listed one	within 1 base	no correction written	0	0	0	0	0	0	0
+HG02615	BASE_ERROR	every listed one	within 30 bases	a length off by one base	130	32	7	91	38	1	10
+HG02615	BASE_ERROR	every listed one	within 30 bases	a length off by two or more	69	34	29	6	63	0	61
+HG02615	BASE_ERROR	every listed one	within 30 bases	an exchanged base	38	15	23	0	23	15	37
+HG02615	BASE_ERROR	every listed one	within 30 bases	no correction written	0	0	0	0	0	0	0
+HG02615	MISSING_ALLELE	every listed one	as listed	a length off by one base	55	1	0	54	1	0	0
+HG02615	MISSING_ALLELE	every listed one	as listed	a length off by two or more	8	2	6	0	8	0	8
+HG02615	MISSING_ALLELE	every listed one	as listed	an exchanged base	27	1	19	7	3	17	15
+HG02615	MISSING_ALLELE	every listed one	as listed	no correction written	30	1	1	28	1	1	1
+HG02615	MISSING_ALLELE	every listed one	within 1 base	a length off by one base	55	1	0	54	1	0	0
+HG02615	MISSING_ALLELE	every listed one	within 1 base	a length off by two or more	8	2	6	0	8	0	8
+HG02615	MISSING_ALLELE	every listed one	within 1 base	an exchanged base	27	1	26	0	5	22	23
+HG02615	MISSING_ALLELE	every listed one	within 1 base	no correction written	30	1	1	28	1	1	1
+HG02615	MISSING_ALLELE	every listed one	within 30 bases	a length off by one base	55	1	0	54	1	0	0
+HG02615	MISSING_ALLELE	every listed one	within 30 bases	a length off by two or more	8	2	6	0	8	0	8
+HG02615	MISSING_ALLELE	every listed one	within 30 bases	an exchanged base	27	1	26	0	5	22	23
+HG02615	MISSING_ALLELE	every listed one	within 30 bases	no correction written	30	1	1	28	1	1	1
+HG02615	BASE_ERROR	those that pass every step of support	as listed	a length off by one base	39	3	1	35	4	0	2
+HG02615	BASE_ERROR	those that pass every step of support	as listed	a length off by two or more	21	13	7	1	20	0	20
+HG02615	BASE_ERROR	those that pass every step of support	as listed	an exchanged base	5	2	3	0	2	3	5
+HG02615	BASE_ERROR	those that pass every step of support	as listed	no correction written	0	0	0	0	0	0	0
+HG02615	BASE_ERROR	those that pass every step of support	within 1 base	a length off by one base	39	3	1	35	4	0	2
+HG02615	BASE_ERROR	those that pass every step of support	within 1 base	a length off by two or more	21	13	7	1	20	0	20
+HG02615	BASE_ERROR	those that pass every step of support	within 1 base	an exchanged base	5	2	3	0	2	3	5
+HG02615	BASE_ERROR	those that pass every step of support	within 1 base	no correction written	0	0	0	0	0	0	0
+HG02615	BASE_ERROR	those that pass every step of support	within 30 bases	a length off by one base	39	3	1	35	4	0	2
+HG02615	BASE_ERROR	those that pass every step of support	within 30 bases	a length off by two or more	21	13	7	1	20	0	20
+HG02615	BASE_ERROR	those that pass every step of support	within 30 bases	an exchanged base	5	2	3	0	2	3	5
+HG02615	BASE_ERROR	those that pass every step of support	within 30 bases	no correction written	0	0	0	0	0	0	0

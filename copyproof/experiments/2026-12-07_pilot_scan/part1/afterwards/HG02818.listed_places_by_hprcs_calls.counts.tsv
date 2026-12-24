@@ -1,0 +1,28 @@
+sample	class	in_plain_words	of_them	rule	places	places_at_a_call_of_the_two_runs_compared	places_at_a_call_of_other_runs_only	places_at_no_call	places_at_a_label_counted_as_an_error	places_at_a_possibly_het_label_alone	places_at_a_call_of_at_most_1_kb	findings	findings_at_a_call_of_the_two_runs_compared	findings_at_a_call_of_other_runs_only	findings_at_no_call	findings_at_a_label_counted_as_an_error	findings_at_a_possibly_het_label_alone	findings_at_a_call_of_at_most_1_kb
+HG02818	BASE_ERROR	bases in the release that its reads do not hold	every listed one	as listed	498	273	92	133	348	17	232	498	273	92	133	348	17	232
+HG02818	BASE_ERROR	bases in the release that its reads do not hold	every listed one	within 1 base	498	273	92	133	348	17	232	498	273	92	133	348	17	232
+HG02818	BASE_ERROR	bases in the release that its reads do not hold	every listed one	within 30 bases	498	274	92	132	350	16	241	498	274	92	132	350	16	241
+HG02818	COLLAPSE	a copy fewer in the release than its reads hold	every listed one	as listed	5	2	2	1	4	0	2	5	2	2	1	4	0	2
+HG02818	COLLAPSE	a copy fewer in the release than its reads hold	every listed one	within 1 base	5	2	2	1	4	0	2	5	2	2	1	4	0	2
+HG02818	COLLAPSE	a copy fewer in the release than its reads hold	every listed one	within 30 bases	5	2	2	1	4	0	2	5	2	2	1	4	0	2
+HG02818	EXPANSION	a copy more in the release than its reads hold	every listed one	as listed	22	20	1	1	21	0	17	20	18	1	1	19	0	15
+HG02818	EXPANSION	a copy more in the release than its reads hold	every listed one	within 1 base	22	20	1	1	21	0	17	20	18	1	1	19	0	15
+HG02818	EXPANSION	a copy more in the release than its reads hold	every listed one	within 30 bases	22	20	1	1	21	0	17	20	18	1	1	19	0	15
+HG02818	FALSE_JOIN	a join in the release that its reads do not make	every listed one	as listed	1	1	0	0	1	0	0	1	1	0	0	1	0	0
+HG02818	FALSE_JOIN	a join in the release that its reads do not make	every listed one	within 1 base	1	1	0	0	1	0	0	1	1	0	0	1	0	0
+HG02818	FALSE_JOIN	a join in the release that its reads do not make	every listed one	within 30 bases	1	1	0	0	1	0	0	1	1	0	0	1	0	0
+HG02818	MISSING_ALLELE	an allele in the reads that the release lacks	every listed one	as listed	224	31	46	147	33	44	52	149	26	37	86	28	35	44
+HG02818	MISSING_ALLELE	an allele in the reads that the release lacks	every listed one	within 1 base	224	32	67	125	36	63	77	149	27	55	67	31	51	67
+HG02818	MISSING_ALLELE	an allele in the reads that the release lacks	every listed one	within 30 bases	224	32	71	121	40	63	81	149	27	59	63	35	51	71
+HG02818	MISSING_HAPLOTYPE	a stretch of one haplotype in the reads that the release lacks	every listed one	as listed	37	37	0	0	37	0	31	28	28	0	0	28	0	23
+HG02818	MISSING_HAPLOTYPE	a stretch of one haplotype in the reads that the release lacks	every listed one	within 1 base	37	37	0	0	37	0	31	28	28	0	0	28	0	23
+HG02818	MISSING_HAPLOTYPE	a stretch of one haplotype in the reads that the release lacks	every listed one	within 30 bases	37	37	0	0	37	0	31	28	28	0	0	28	0	23
+HG02818	MISSING_JUNCTION	a junction in the reads that the release lacks	every listed one	as listed	1	1	0	0	1	0	0	1	1	0	0	1	0	0
+HG02818	MISSING_JUNCTION	a junction in the reads that the release lacks	every listed one	within 1 base	1	1	0	0	1	0	0	1	1	0	0	1	0	0
+HG02818	MISSING_JUNCTION	a junction in the reads that the release lacks	every listed one	within 30 bases	1	1	0	0	1	0	0	1	1	0	0	1	0	0
+HG02818	BASE_ERROR	bases in the release that its reads do not hold	those that pass every step of support	as listed	70	30	10	30	39	1	34	70	30	10	30	39	1	34
+HG02818	BASE_ERROR	bases in the release that its reads do not hold	those that pass every step of support	within 1 base	70	30	10	30	39	1	34	70	30	10	30	39	1	34
+HG02818	BASE_ERROR	bases in the release that its reads do not hold	those that pass every step of support	within 30 bases	70	31	9	30	39	1	34	70	31	9	30	39	1	34
+HG02818	every class	every listed place	every listed one	as listed	788	365	141	282	445	61	334	702	349	132	221	429	52	316
+HG02818	every class	every listed place	every listed one	within 1 base	788	366	162	260	448	80	359	702	350	150	202	432	68	339
+HG02818	every class	every listed place	every listed one	within 30 bases	788	367	166	255	454	79	372	702	351	154	197	438	67	352

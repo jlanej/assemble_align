@@ -1,0 +1,22 @@
+sample	what	n	of
+NA19036	places listed for a missing allele	234	
+NA19036	alleles that these places stand for	180	
+NA19036	alleles listed at two places	54	180
+NA19036	listed places at which nearly all long reads hold the allele	126	234
+NA19036	listed places at which about half of the long reads hold the allele	69	234
+NA19036	listed places at which a minority of the long reads hold the allele	39	234
+NA19036	listed places at which more long reads hold the release's sequence than the allele	60	234
+NA19036	alleles listed only where a minority of the long reads hold them	0	180
+NA19036	alleles at whose every listed place more long reads hold the release's sequence than the allele	10	180
+NA19036	alleles held by long reads at one place only, where 2 or more hold the allele and 2 or more the release's sequence	114	180
+NA19036	... of them named at one place only	5	114
+NA19036	... of them with nearly all long reads at that place holding the allele	77	114
+NA19036	... of them with about half	37	114
+NA19036	... of them with a minority	0	114
+NA19036	listed places at which nearly all long reads hold the allele, of alleles with that pattern	77	126
+NA19036	alleles with a listed place at which nearly all long reads hold the allele and none the release's sequence	14	180
+NA19036	exchanged bases that the sheets wrote for these places	142	
+NA19036	... inside the row	88	142
+NA19036	... on the base before the row's start	30	142
+NA19036	... on the base at the row's end	22	142
+NA19036	... further from the row	2	142

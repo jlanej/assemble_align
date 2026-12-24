@@ -1,0 +1,5 @@
+sample	sequencing_run	long_reads_with_the_releases_base	with_the_other_base	with_something_else	share_with_the_releases_base
+HG01258	m64076_200306_185917	33	59	1	0.359
+HG01258	m64076_200308_194406	31	66	1	0.32
+HG01258	m64076_200310_015720	32	63	0	0.337
+HG01258	m64076_200311_082315	36	78	1	0.316

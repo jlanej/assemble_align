@@ -1,0 +1,47 @@
+sample	what_it_is_taken_for	of_the_long_reads	around_it	positions	places	median_share_with_the_releases	most_reads_placed_with_mapping_quality_20_or_more	the_other_assemblies_hold_them	the_other_assemblies_do_not_hold_them	in_ordinary_sequence_by_hprcs_annotation	at_no_call_of_hprc
+HG00733	a base that part of the cells behind the long reads carry	every	every	954	925	0.553	554	152	233	853	929
+HG00733	a length that part of the long reads hold	every	every	1665	1415	0.567	977	395	837	1518	1584
+HG00733	a version that a few long reads hold against nearly all the others	every	every	93	91	0.136	33	12	35	74	72
+HG00733	in a parent's reads too	every	every	742	602	0.586	451	336	218	669	713
+HG00733	too few long reads there to say	every	every	86	56	0.5	54	6	28	59	23
+HG00733	a base that part of the cells behind the long reads carry	a quarter or fewer hold the release's	every	7	6	0.235	4	0	0	5	5
+HG00733	a base that part of the cells behind the long reads carry	more than a quarter hold the release's	every	947	919	0.553	550	152	233	848	924
+HG00733	a length that part of the long reads hold	a quarter or fewer hold the release's	every	20	16	0.23	11	1	8	16	9
+HG00733	a length that part of the long reads hold	more than a quarter hold the release's	every	1645	1403	0.568	966	394	829	1502	1575
+HG00733	a version that a few long reads hold against nearly all the others	a quarter or fewer hold the release's	every	93	91	0.136	33	12	35	74	72
+HG00733	in a parent's reads too	a quarter or fewer hold the release's	every	5	5	0.207	1	1	2	5	5
+HG00733	in a parent's reads too	more than a quarter hold the release's	every	737	598	0.586	450	335	216	664	708
+HG00733	too few long reads there to say	a quarter or fewer hold the release's	every	20	19	0.155	16	1	7	16	3
+HG00733	too few long reads there to say	more than a quarter hold the release's	every	66	41	0.5	38	5	21	43	20
+HG00733	a base that part of the cells behind the long reads carry	a quarter or fewer hold the release's	a run of 8 or more of one base	1	1	0.235	1	0	0	1	1
+HG00733	a base that part of the cells behind the long reads carry	a quarter or fewer hold the release's	a short repeat of 12 bases or more	1	1	0.25	0	0	0	1	1
+HG00733	a base that part of the cells behind the long reads carry	a quarter or fewer hold the release's	none of these	3	3	0.25	1	0	0	3	3
+HG00733	a base that part of the cells behind the long reads carry	a quarter or fewer hold the release's	telomere repeats	2	1	0.194	2	0	0	0	0
+HG00733	a base that part of the cells behind the long reads carry	more than a quarter hold the release's	a run of 8 or more of one base	81	74	0.556	42	9	23	74	80
+HG00733	a base that part of the cells behind the long reads carry	more than a quarter hold the release's	a short repeat of 12 bases or more	84	82	0.573	60	23	14	66	83
+HG00733	a base that part of the cells behind the long reads carry	more than a quarter hold the release's	none of these	777	761	0.552	447	120	191	707	761
+HG00733	a base that part of the cells behind the long reads carry	more than a quarter hold the release's	telomere repeats	5	2	0.516	1	0	5	1	0
+HG00733	a length that part of the long reads hold	a quarter or fewer hold the release's	a run of 8 or more of one base	7	7	0.229	0	0	1	7	6
+HG00733	a length that part of the long reads hold	a quarter or fewer hold the release's	a short repeat of 12 bases or more	4	4	0.215	2	0	3	2	3
+HG00733	a length that part of the long reads hold	a quarter or fewer hold the release's	telomere repeats	9	5	0.237	9	1	4	7	0
+HG00733	a length that part of the long reads hold	more than a quarter hold the release's	a run of 8 or more of one base	1479	1291	0.568	866	368	766	1375	1473
+HG00733	a length that part of the long reads hold	more than a quarter hold the release's	a short repeat of 12 bases or more	61	44	0.562	24	12	27	47	55
+HG00733	a length that part of the long reads hold	more than a quarter hold the release's	none of these	67	52	0.615	48	5	29	59	47
+HG00733	a length that part of the long reads hold	more than a quarter hold the release's	telomere repeats	38	16	0.421	28	9	7	21	0
+HG00733	a version that a few long reads hold against nearly all the others	a quarter or fewer hold the release's	a run of 8 or more of one base	11	11	0.167	1	0	4	10	10
+HG00733	a version that a few long reads hold against nearly all the others	a quarter or fewer hold the release's	a short repeat of 12 bases or more	25	25	0.121	1	2	9	22	23
+HG00733	a version that a few long reads hold against nearly all the others	a quarter or fewer hold the release's	none of these	47	46	0.106	23	5	21	35	37
+HG00733	a version that a few long reads hold against nearly all the others	a quarter or fewer hold the release's	telomere repeats	10	9	0.176	8	5	1	7	2
+HG00733	in a parent's reads too	a quarter or fewer hold the release's	a run of 8 or more of one base	3	3	0.207	1	0	2	3	3
+HG00733	in a parent's reads too	a quarter or fewer hold the release's	a short repeat of 12 bases or more	1	1	0.107	0	0	0	1	1
+HG00733	in a parent's reads too	a quarter or fewer hold the release's	none of these	1	1	0.241	0	1	0	1	1
+HG00733	in a parent's reads too	more than a quarter hold the release's	a run of 8 or more of one base	666	551	0.591	415	317	207	615	661
+HG00733	in a parent's reads too	more than a quarter hold the release's	a short repeat of 12 bases or more	24	20	0.609	12	14	3	16	23
+HG00733	in a parent's reads too	more than a quarter hold the release's	none of these	24	24	0.569	13	4	6	13	24
+HG00733	in a parent's reads too	more than a quarter hold the release's	telomere repeats	23	3	0.453	10	0	0	20	0
+HG00733	too few long reads there to say	a quarter or fewer hold the release's	none of these	18	18	0.155	14	1	7	14	1
+HG00733	too few long reads there to say	a quarter or fewer hold the release's	telomere repeats	2	1	0.188	2	0	0	2	2
+HG00733	too few long reads there to say	more than a quarter hold the release's	a run of 8 or more of one base	10	9	0.528	8	1	5	10	5
+HG00733	too few long reads there to say	more than a quarter hold the release's	a short repeat of 12 bases or more	5	3	0.667	3	0	4	5	1
+HG00733	too few long reads there to say	more than a quarter hold the release's	none of these	33	26	0.5	22	4	12	23	12
+HG00733	too few long reads there to say	more than a quarter hold the release's	telomere repeats	18	3	0.5	5	0	0	5	2

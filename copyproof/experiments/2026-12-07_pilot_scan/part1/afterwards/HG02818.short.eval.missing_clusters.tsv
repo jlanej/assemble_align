@@ -1,0 +1,7 @@
+kind	strength	clusters	held_by_verkko	held_by_hifiasm	held_by_both	held_by_either
+MISSING_ALLELE	strong	3520	3155	2410	2315	3250
+MISSING_ALLELE	weak	715	496	360	331	525
+MISSING_JUNCTION	strong	3	3	2	2	3
+MISSING_JUNCTION	weak	7	7	3	3	7
+MISSING_SEQUENCE	strong	615	396	215	205	406
+MISSING_SEQUENCE	weak	1395	337	226	224	339

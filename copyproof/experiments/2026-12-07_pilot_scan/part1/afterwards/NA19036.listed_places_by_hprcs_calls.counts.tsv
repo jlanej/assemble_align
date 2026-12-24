@@ -1,0 +1,28 @@
+sample	class	in_plain_words	of_them	rule	places	places_at_a_call_of_the_two_runs_compared	places_at_a_call_of_other_runs_only	places_at_no_call	places_at_a_label_counted_as_an_error	places_at_a_possibly_het_label_alone	places_at_a_call_of_at_most_1_kb	findings	findings_at_a_call_of_the_two_runs_compared	findings_at_a_call_of_other_runs_only	findings_at_no_call	findings_at_a_label_counted_as_an_error	findings_at_a_possibly_het_label_alone	findings_at_a_call_of_at_most_1_kb
+NA19036	BASE_ERROR	bases in the release that its reads do not hold	every listed one	as listed	305	154	64	87	207	11	150	305	154	64	87	207	11	150
+NA19036	BASE_ERROR	bases in the release that its reads do not hold	every listed one	within 1 base	305	154	64	87	207	11	150	305	154	64	87	207	11	150
+NA19036	BASE_ERROR	bases in the release that its reads do not hold	every listed one	within 30 bases	305	154	64	87	207	11	152	305	154	64	87	207	11	152
+NA19036	COLLAPSE	a copy fewer in the release than its reads hold	every listed one	as listed	1	1	0	0	1	0	0	1	1	0	0	1	0	0
+NA19036	COLLAPSE	a copy fewer in the release than its reads hold	every listed one	within 1 base	1	1	0	0	1	0	0	1	1	0	0	1	0	0
+NA19036	COLLAPSE	a copy fewer in the release than its reads hold	every listed one	within 30 bases	1	1	0	0	1	0	0	1	1	0	0	1	0	0
+NA19036	EXPANSION	a copy more in the release than its reads hold	every listed one	as listed	11	7	0	4	7	0	5	9	7	0	2	7	0	5
+NA19036	EXPANSION	a copy more in the release than its reads hold	every listed one	within 1 base	11	7	0	4	7	0	5	9	7	0	2	7	0	5
+NA19036	EXPANSION	a copy more in the release than its reads hold	every listed one	within 30 bases	11	7	0	4	7	0	5	9	7	0	2	7	0	5
+NA19036	FALSE_JOIN	a join in the release that its reads do not make	every listed one	as listed	1	1	0	0	1	0	1	1	1	0	0	1	0	1
+NA19036	FALSE_JOIN	a join in the release that its reads do not make	every listed one	within 1 base	1	1	0	0	1	0	1	1	1	0	0	1	0	1
+NA19036	FALSE_JOIN	a join in the release that its reads do not make	every listed one	within 30 bases	1	1	0	0	1	0	1	1	1	0	0	1	0	1
+NA19036	MISSING_ALLELE	an allele in the reads that the release lacks	every listed one	as listed	234	10	89	135	12	87	86	180	10	83	87	12	81	82
+NA19036	MISSING_ALLELE	an allele in the reads that the release lacks	every listed one	within 1 base	234	11	141	82	16	136	139	180	11	132	37	16	127	132
+NA19036	MISSING_ALLELE	an allele in the reads that the release lacks	every listed one	within 30 bases	234	11	143	80	17	137	141	180	11	133	36	16	128	133
+NA19036	MISSING_HAPLOTYPE	a stretch of one haplotype in the reads that the release lacks	every listed one	as listed	4	4	0	0	4	0	3	3	3	0	0	3	0	2
+NA19036	MISSING_HAPLOTYPE	a stretch of one haplotype in the reads that the release lacks	every listed one	within 1 base	4	4	0	0	4	0	3	3	3	0	0	3	0	2
+NA19036	MISSING_HAPLOTYPE	a stretch of one haplotype in the reads that the release lacks	every listed one	within 30 bases	4	4	0	0	4	0	3	3	3	0	0	3	0	2
+NA19036	UNSUPPORTED	sequence in the release that its reads do not hold	every listed one	as listed	4	4	0	0	4	0	3	4	4	0	0	4	0	3
+NA19036	UNSUPPORTED	sequence in the release that its reads do not hold	every listed one	within 1 base	4	4	0	0	4	0	3	4	4	0	0	4	0	3
+NA19036	UNSUPPORTED	sequence in the release that its reads do not hold	every listed one	within 30 bases	4	4	0	0	4	0	3	4	4	0	0	4	0	3
+NA19036	BASE_ERROR	bases in the release that its reads do not hold	those that pass every step of support	as listed	107	45	17	45	58	4	41	107	45	17	45	58	4	41
+NA19036	BASE_ERROR	bases in the release that its reads do not hold	those that pass every step of support	within 1 base	107	45	17	45	58	4	41	107	45	17	45	58	4	41
+NA19036	BASE_ERROR	bases in the release that its reads do not hold	those that pass every step of support	within 30 bases	107	45	17	45	58	4	42	107	45	17	45	58	4	42
+NA19036	every class	every listed place	every listed one	as listed	560	181	153	226	236	98	248	503	180	147	176	235	92	243
+NA19036	every class	every listed place	every listed one	within 1 base	560	182	205	173	240	147	301	503	181	196	126	239	138	293
+NA19036	every class	every listed place	every listed one	within 30 bases	560	182	207	171	241	148	305	503	181	197	125	239	139	296

@@ -1,0 +1,31 @@
+sample	class	in_plain_words	of_them	rule	places	places_at_a_call_of_the_two_runs_compared	places_at_a_call_of_other_runs_only	places_at_no_call	places_at_a_label_counted_as_an_error	places_at_a_possibly_het_label_alone	places_at_a_call_of_at_most_1_kb	findings	findings_at_a_call_of_the_two_runs_compared	findings_at_a_call_of_other_runs_only	findings_at_no_call	findings_at_a_label_counted_as_an_error	findings_at_a_possibly_het_label_alone	findings_at_a_call_of_at_most_1_kb
+HG01258	BASE_ERROR	bases in the release that its reads do not hold	every listed one	as listed	309	130	50	129	174	6	127	309	130	50	129	174	6	127
+HG01258	BASE_ERROR	bases in the release that its reads do not hold	every listed one	within 1 base	309	130	50	129	174	6	127	309	130	50	129	174	6	127
+HG01258	BASE_ERROR	bases in the release that its reads do not hold	every listed one	within 30 bases	309	130	50	129	174	6	127	309	130	50	129	174	6	127
+HG01258	COLLAPSE	a copy fewer in the release than its reads hold	every listed one	as listed	2	2	0	0	2	0	2	2	2	0	0	2	0	2
+HG01258	COLLAPSE	a copy fewer in the release than its reads hold	every listed one	within 1 base	2	2	0	0	2	0	2	2	2	0	0	2	0	2
+HG01258	COLLAPSE	a copy fewer in the release than its reads hold	every listed one	within 30 bases	2	2	0	0	2	0	2	2	2	0	0	2	0	2
+HG01258	EXPANSION	a copy more in the release than its reads hold	every listed one	as listed	17	15	1	1	16	0	10	13	12	0	1	12	0	8
+HG01258	EXPANSION	a copy more in the release than its reads hold	every listed one	within 1 base	17	15	1	1	16	0	10	13	12	0	1	12	0	8
+HG01258	EXPANSION	a copy more in the release than its reads hold	every listed one	within 30 bases	17	15	1	1	16	0	10	13	12	0	1	12	0	8
+HG01258	FALSE_JOIN	a join in the release that its reads do not make	every listed one	as listed	3	2	1	0	3	0	2	3	2	1	0	3	0	2
+HG01258	FALSE_JOIN	a join in the release that its reads do not make	every listed one	within 1 base	3	2	1	0	3	0	2	3	2	1	0	3	0	2
+HG01258	FALSE_JOIN	a join in the release that its reads do not make	every listed one	within 30 bases	3	2	1	0	3	0	2	3	2	1	0	3	0	2
+HG01258	MISSING_ALLELE	an allele in the reads that the release lacks	every listed one	as listed	353	33	40	280	36	37	44	216	33	36	147	35	34	42
+HG01258	MISSING_ALLELE	an allele in the reads that the release lacks	every listed one	within 1 base	353	34	80	239	39	75	86	216	34	63	119	38	59	72
+HG01258	MISSING_ALLELE	an allele in the reads that the release lacks	every listed one	within 30 bases	353	34	84	235	43	75	90	216	34	65	117	40	59	74
+HG01258	MISSING_HAPLOTYPE	a stretch of one haplotype in the reads that the release lacks	every listed one	as listed	37	35	0	2	32	3	27	27	26	0	1	24	2	22
+HG01258	MISSING_HAPLOTYPE	a stretch of one haplotype in the reads that the release lacks	every listed one	within 1 base	37	35	0	2	32	3	27	27	26	0	1	24	2	22
+HG01258	MISSING_HAPLOTYPE	a stretch of one haplotype in the reads that the release lacks	every listed one	within 30 bases	37	35	0	2	32	3	28	27	26	0	1	24	2	23
+HG01258	MISSING_JUNCTION	a junction in the reads that the release lacks	every listed one	as listed	9	9	0	0	4	5	0	9	9	0	0	4	5	0
+HG01258	MISSING_JUNCTION	a junction in the reads that the release lacks	every listed one	within 1 base	9	9	0	0	4	5	0	9	9	0	0	4	5	0
+HG01258	MISSING_JUNCTION	a junction in the reads that the release lacks	every listed one	within 30 bases	9	9	0	0	4	5	0	9	9	0	0	4	5	0
+HG01258	UNSUPPORTED	sequence in the release that its reads do not hold	every listed one	as listed	1	1	0	0	1	0	1	1	1	0	0	1	0	1
+HG01258	UNSUPPORTED	sequence in the release that its reads do not hold	every listed one	within 1 base	1	1	0	0	1	0	1	1	1	0	0	1	0	1
+HG01258	UNSUPPORTED	sequence in the release that its reads do not hold	every listed one	within 30 bases	1	1	0	0	1	0	1	1	1	0	0	1	0	1
+HG01258	BASE_ERROR	bases in the release that its reads do not hold	those that pass every step of support	as listed	104	36	18	50	52	2	33	104	36	18	50	52	2	33
+HG01258	BASE_ERROR	bases in the release that its reads do not hold	those that pass every step of support	within 1 base	104	36	18	50	52	2	33	104	36	18	50	52	2	33
+HG01258	BASE_ERROR	bases in the release that its reads do not hold	those that pass every step of support	within 30 bases	104	36	18	50	52	2	33	104	36	18	50	52	2	33
+HG01258	every class	every listed place	every listed one	as listed	731	227	92	412	268	51	213	580	215	87	278	255	47	204
+HG01258	every class	every listed place	every listed one	within 1 base	731	228	132	371	271	89	255	580	216	114	250	258	72	234
+HG01258	every class	every listed place	every listed one	within 30 bases	731	228	136	367	275	89	260	580	216	116	248	260	72	237

@@ -1,0 +1,21 @@
+sample	found_by	class	in_plain_words	places	events	stretches	groups	bases	with_a_card	the_whole_of_their_sequence	places_where_nearly_all_long_reads_hold_the_allele	places_where_about_half_long_reads_hold_the_allele	places_where_a_minority_long_reads_hold_the_allele	at_a_flagger_call	at_a_nucflag_call	at_neither	places_where_the_parents_reads_hold_them	places_where_the_parents_reads_hold_some	places_where_the_parents_reads_do_not_hold_them	places_where_the_other_assemblies_hold_them	places_where_the_other_assemblies_do_not_hold_them
+HG00733	short reads, and the release's own long reads show it as well	MISSING_ALLELE	an allele in the reads that the release lacks	591	346	591	570	3702	591	0	196	258	137	0	18	573					
+HG00733	short reads, and the release's own long reads show it as well	BASE_ERROR	bases in the release that its reads do not hold	29	29	29	29	1548	29	0				0	3	26	1	1	27	0	21
+HG00733	short reads, and the release's own long reads show it as well	MISSING_HAPLOTYPE	a stretch of one haplotype in the reads that the release lacks	14	13	14	14	340641	14	0				0	13	1					
+HG00733	short reads, and the release's own long reads show it as well	EXPANSION	a copy more in the release than its reads hold: this copy or another of those named	8	8	8	8	1044000	8	0				3	4	3					
+HG00733	short reads, and the release's own long reads show it as well	EXPANSION	a copy more in the release than its reads hold: this copy, by its own k-mers	4	4	4	4	284541	4	1				3	4	0					
+HG00733	short reads, and the release's own long reads show it as well	EXPANSION	a copy more in the release than its reads hold: this copy or another locus of the event, by their own k-mers	4	2	4	4	387000	4	2				2	3	1					
+HG00733	short reads, and the release's own long reads show it as well	COLLAPSE	a copy fewer in the release than its reads hold: of this stretch or of another of those named	1	1	1	1	175000	1	0				0	0	1					
+HG00733	short reads, and the release's own long reads show it as well	COLLAPSE	a copy fewer in the release than its reads hold: of this stretch, by its own k-mers	1	1	1	1	64000	1	0				0	1	0					
+HG00733	short and long reads together, in the run with long reads	BASE_ERROR	bases in the release that its reads do not hold	435	435	421	306	36660	435	0				51	189	240	3	6	426	22	283
+HG00733	short and long reads together, in the run with long reads	FALSE_JOIN	bases that its reads do not hold, within 500 bases of the end of a sequence or of a run of N: called a false join, which cannot be told there	9	9	7	6	713	9	0				3	8	1	0	1	8	1	4
+HG00733	the list in all		every listed place; `bases` are those of the stretches, each counted once	1096	848	1055	903	2293276	1096	3											
+HG00733	beside the list	MISSING_ALLELE	an allele that part of the cells carry: no error of the release	14	13	14	0	122	14	0											
+HG00733	not listed	BASE_ERROR	the scored run has this place, and it is listed there	27	27	27	0	2258	27	0											
+HG00733	not listed	COLLAPSE	a row of an event that is listed at another of its rows	1	1	1	0	53000	1	0											
+HG00733	not listed	COLLAPSE	on a sequence of mitochondrial length, of which a cell holds many copies	1	1	1	0	16568	1	1											
+HG00733	not listed	EXPANSION	a row of an event that is listed at another of its rows	16	11	16	0	1636989	16	3											
+HG00733	not listed	MISSING_ALLELE	the allele is shown, but at this place no long read holds the allele	96	93	96	0	611	96	0											
+HG00733	not listed	MISSING_ALLELE	the allele is shown, but too few long reads at this place to say	4	4	4	0	15	4	0											
+HG00733	not listed	UNSUPPORTED_JOIN	a join across a run of N that no HiFi read spans; HiFi reads alone do not say that it is wrong	6	6	6	0	263247	6	0											
+HG00733	not listed, an allele that part of the cells carry	MISSING_ALLELE	the allele is shown, but at this place no long read holds the allele	14	12	14	0	130	14	0											

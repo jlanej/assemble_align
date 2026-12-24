@@ -1,0 +1,4 @@
+sample	check	value	beside	passes	in_words
+HG01258	the read cap of the missing-sequence step	false	440087 reads taken	yes	the cap was not reached: every read of the file was looked at
+HG01258	reads and release of one person	51.24	a quality value of 45 or more passes	yes	2.3 in ten thousand of the release's k-mers are in no read
+HG01258	the places asked of the long reads	2178	the run with long reads asks at 3000	yes	every qualifying run is asked

@@ -1,0 +1,73 @@
+labels	direction	size	discordances	assessable	found	found_high	issues	issues_confirmed	high	high_confirmed	low	low_confirmed
+verkko	gain	under 5 kb	141.0	39.0	0.0	0.0	1	1	0	0	1	1
+verkko	gain	5 to 20 kb	117.0	60.0	6.0	5.0	7	5	7	5	0	0
+verkko	gain	20 to 100 kb	47.0	41.0	1.0	1.0	1	1	1	1	0	0
+verkko	gain	over 100 kb	15.0	13.0	0.0	0.0	0	0	0	0	0	0
+verkko	gain	5 kb and more	179.0	114.0	7.0	6.0	8	6	8	6	0	0
+verkko	gain	all	320.0	153.0	7.0	6.0	9	7	8	6	1	1
+verkko	loss	under 5 kb	133.0	52.0	4.0	0.0	87	7	0	0	87	7
+verkko	loss	5 to 20 kb	65.0	32.0	9.0	8.0	13	12	9	9	4	3
+verkko	loss	20 to 100 kb	37.0	36.0	24.0	19.0	28	27	24	23	4	4
+verkko	loss	over 100 kb	18.0	18.0	7.0	7.0	9	8	9	8	0	0
+verkko	loss	5 kb and more	120.0	86.0	40.0	34.0	50	47	42	40	8	7
+verkko	loss	all	253.0	138.0	44.0	34.0	137	54	42	40	95	14
+verkko	both directions	under 5 kb	274.0	91.0	4.0	0.0	88	8	0	0	88	8
+verkko	both directions	5 to 20 kb	182.0	92.0	15.0	13.0	20	17	16	14	4	3
+verkko	both directions	20 to 100 kb	84.0	77.0	25.0	20.0	29	28	25	24	4	4
+verkko	both directions	over 100 kb	33.0	31.0	7.0	7.0	9	8	9	8	0	0
+verkko	both directions	5 kb and more	299.0	200.0	47.0	40.0	58	53	50	46	8	7
+verkko	both directions	all	573.0	291.0	51.0	40.0	146	61	50	46	96	15
+hifiasm	gain	under 5 kb	390.0	30.0	0.0	0.0	1	1	0	0	1	1
+hifiasm	gain	5 to 20 kb	309.0	49.0	8.0	7.0	7	7	7	7	0	0
+hifiasm	gain	20 to 100 kb	104.0	49.0	1.0	1.0	1	1	1	1	0	0
+hifiasm	gain	over 100 kb	10.0	7.0	0.0	0.0	0	0	0	0	0	0
+hifiasm	gain	5 kb and more	423.0	105.0	9.0	8.0	8	8	8	8	0	0
+hifiasm	gain	all	813.0	135.0	9.0	8.0	9	9	8	8	1	1
+hifiasm	loss	under 5 kb	146.0	38.0	2.0	0.0	87	6	0	0	87	6
+hifiasm	loss	5 to 20 kb	70.0	35.0	9.0	7.0	13	12	9	9	4	3
+hifiasm	loss	20 to 100 kb	49.0	40.0	27.0	22.0	28	26	24	22	4	4
+hifiasm	loss	over 100 kb	17.0	17.0	8.0	8.0	9	8	9	8	0	0
+hifiasm	loss	5 kb and more	136.0	92.0	44.0	37.0	50	46	42	39	8	7
+hifiasm	loss	all	282.0	130.0	46.0	37.0	137	52	42	39	95	13
+hifiasm	both directions	under 5 kb	536.0	68.0	2.0	0.0	88	7	0	0	88	7
+hifiasm	both directions	5 to 20 kb	379.0	84.0	17.0	14.0	20	19	16	16	4	3
+hifiasm	both directions	20 to 100 kb	153.0	89.0	28.0	23.0	29	27	25	23	4	4
+hifiasm	both directions	over 100 kb	27.0	24.0	8.0	8.0	9	8	9	8	0	0
+hifiasm	both directions	5 kb and more	559.0	197.0	53.0	45.0	58	54	50	47	8	7
+hifiasm	both directions	all	1095.0	265.0	55.0	45.0	146	61	50	47	96	14
+both	gain	under 5 kb	40.0	1.0	1.0	0.0	1	1	0	0	1	1
+both	gain	5 to 20 kb	19.0	7.0	2.0	2.0	7	2	7	2	0	0
+both	gain	20 to 100 kb	2.0	0.0	0.0	0.0	1	0	1	0	0	0
+both	gain	over 100 kb	0.0	0.0	0.0	0.0	0	0	0	0	0	0
+both	gain	5 kb and more	21.0	7.0	2.0	2.0	8	2	8	2	0	0
+both	gain	all	61.0	8.0	3.0	2.0	9	3	8	2	1	1
+both	loss	under 5 kb	92.0	27.0	4.0	1.0	87	4	0	0	87	4
+both	loss	5 to 20 kb	39.0	25.0	9.0	8.0	13	11	9	9	4	2
+both	loss	20 to 100 kb	46.0	44.0	28.0	23.0	28	23	24	19	4	4
+both	loss	over 100 kb	13.0	13.0	6.0	6.0	9	6	9	6	0	0
+both	loss	5 kb and more	98.0	82.0	43.0	37.0	50	40	42	34	8	6
+both	loss	all	190.0	109.0	47.0	38.0	137	44	42	34	95	10
+both	both directions	under 5 kb	132.0	28.0	5.0	1.0	88	5	0	0	88	5
+both	both directions	5 to 20 kb	58.0	32.0	11.0	10.0	20	13	16	11	4	2
+both	both directions	20 to 100 kb	48.0	44.0	28.0	23.0	29	23	25	19	4	4
+both	both directions	over 100 kb	13.0	13.0	6.0	6.0	9	6	9	6	0	0
+both	both directions	5 kb and more	119.0	89.0	45.0	39.0	58	42	50	36	8	6
+both	both directions	all	251.0	117.0	50.0	40.0	146	47	50	36	96	11
+either	gain	under 5 kb					1	1	0	0	1	1
+either	gain	5 to 20 kb					7	7	7	7	0	0
+either	gain	20 to 100 kb					1	1	1	1	0	0
+either	gain	over 100 kb					0	0	0	0	0	0
+either	gain	5 kb and more					8	8	8	8	0	0
+either	gain	all					9	9	8	8	1	1
+either	loss	under 5 kb					87	7	0	0	87	7
+either	loss	5 to 20 kb					13	12	9	9	4	3
+either	loss	20 to 100 kb					28	28	24	24	4	4
+either	loss	over 100 kb					9	8	9	8	0	0
+either	loss	5 kb and more					50	48	42	41	8	7
+either	loss	all					137	55	42	41	95	14
+either	both directions	under 5 kb					88	8	0	0	88	8
+either	both directions	5 to 20 kb					20	19	16	16	4	3
+either	both directions	20 to 100 kb					29	29	25	25	4	4
+either	both directions	over 100 kb					9	8	9	8	0	0
+either	both directions	5 kb and more					58	56	50	49	8	7
+either	both directions	all					146	64	50	49	96	15

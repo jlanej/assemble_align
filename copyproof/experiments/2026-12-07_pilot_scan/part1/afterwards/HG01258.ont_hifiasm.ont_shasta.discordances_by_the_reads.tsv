@@ -1,0 +1,152 @@
+sample	labels	contig	start	end	direction	len	kmers	frac	mean_delta	masked	found	found_high	mean_copies_in_the_release	reads_over_the_releases_copies	the_other_assemblies_over_the_releases_copies	towards_the_release	the_reads_hold	reads_nearer_to	covered_by_the_packages_own_segments	kind_of_the_one_that_covers_most	copy_number_channel_holds	share_aligned_in_an_immunoglobulin_locus	in_an_immunoglobulin_locus
+HG01258	both	HG01258#1#CM088109.1	47162000	47169000	loss	7000	1608	0.685	-0.685	0.0	True	True	4.23	0.873	0.838	0.213	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#CM088109.1	47172000	47188000	loss	16000	3841	0.828	-0.828	0.0	True	True	4.51	0.823	0.816	0.038	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#CM088109.1	47339000	47400000	loss	61000	12539	0.984	-0.986	0.13114754098360656	True	True	4.0	0.755	0.754	0.004	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#CM088109.1	67519000	67603000	loss	84000	17978	0.978	-0.979	0.07142857142857142	True	True	3.14	0.694	0.689	0.019	the other assemblies' number	the other assemblies	0.988	CN	CN	0.0	no
+HG01258	both	HG01258#1#CM088109.1	137458000	137479000	loss	21000	4450	0.8	-0.8	0.0	False	False	4.07	0.988	0.803	0.938	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#CM088109.1	243688000	243693000	loss	5000	1097	0.535	-0.534	0.0	False	False	2.64	0.972	0.798	0.86	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#CM088110.1	15361000	15419000	loss	58000	12663	0.992	-0.994	0.08620689655172414	True	True	3.1	0.657	0.679	-0.068	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#CM088112.1	142265000	142281000	gain	16000	3449	0.91	0.91	0.0	True	True	4.47	1.251	1.204	-0.231	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#CM088112.1	44990000	45177000	loss	187000	41911	0.993	-0.994	0.053475935828877004	True	True	3.06	0.652	0.676	-0.074	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#CM088113.1	5062000	5101000	loss	39000	9038	0.984	-0.987	0.0	True	True	3.02	0.703	0.673	0.092	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#CM088113.1	65676000	65710000	loss	34000	7895	0.993	-0.995	0.0	True	True	3.05	0.636	0.673	-0.116	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#CM088114.1	74210000	74225000	loss	15000	2760	0.947	-0.953	0.0	False	False	2.32	0.993	0.589	0.984	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#CM088114.1	151137000	151144000	loss	7000	1175	0.643	-0.717	0.0	False	False	3.25	0.974	0.779	0.883	the release's number	the release	0.429	DEPTH	DEPTH	0.0	no
+HG01258	both	HG01258#1#CM088115.1	77381000	77438000	loss	57000	12925	0.995	-0.996	0.07017543859649122	True	True	3.05	0.64	0.673	-0.102	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#CM088116.1	2411000	2458000	loss	47000	11512	0.997	-1.002	0.0	True	False	3.03	0.768	0.669	0.3	between	the other assemblies	1.0	CN_OR_DEPTH	CN_OR_DEPTH	0.0	no
+HG01258	both	HG01258#1#CM088116.1	46863000	46913000	loss	50000	10646	0.989	-0.99	0.0	True	True	3.14	0.714	0.685	0.092	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#CM088116.1	105281000	105368000	loss	87000	20069	0.99	-0.991	0.034482758620689655	True	True	3.04	0.644	0.674	-0.092	the other assemblies' number	the other assemblies	0.989	CN	CN	0.0	no
+HG01258	both	HG01258#1#CM088117.1	3879000	3944000	loss	65000	14945	0.987	-0.987	0.0	True	True	3.04	0.679	0.676	0.009	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#CM088117.1	129570000	129632000	loss	62000	14153	0.994	-0.994	0.0	True	True	3.07	0.664	0.676	-0.038	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#CM088119.1	2308000	2334000	loss	26000	3994	0.656	-0.661	0.34615384615384615	False	False	3.3	1.236	0.8	2.18	beyond the release's number	the release	0.154	DEPTH	DEPTH	0.0	no
+HG01258	both	HG01258#1#CM088119.1	15205000	15216000	loss	11000	2020	0.96	-0.96	0.0	False	False	3.78	1.031	0.746	1.124	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#CM088119.1	15310000	15321000	loss	11000	2086	0.98	-0.981	0.0	False	False	3.78	1.029	0.741	1.111	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#CM088119.1	21824000	21844000	loss	20000	3923	0.956	-0.958	0.0	False	False	3.73	1.063	0.743	1.244	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#CM088119.1	22991000	23012000	loss	21000	4105	0.965	-0.968	0.0	False	False	3.74	1.06	0.741	1.23	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#CM088119.1	71755000	71761000	loss	6000	1136	0.54	-0.543	0.0	False	False	3.72	1.043	0.854	1.295	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#CM088120.1	18932000	18952000	loss	20000	4677	0.977	-0.978	0.0	False	False	3.0	1.15	0.674	1.46	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#CM088120.1	28094000	28142000	loss	48000	11215	0.956	-0.957	0.0	True	True	3.01	0.697	0.682	0.047	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#CM088120.1	38173000	38183000	loss	10000	1767	0.697	-0.698	0.1	False	False	3.38	1.079	0.794	1.385	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#CM088120.1	45267000	45273000	loss	6000	1283	0.613	-0.613	0.0	False	False	4.25	1.215	0.856	2.492	beyond the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#CM088120.1	45275000	45293000	loss	18000	3480	0.635	-0.636	0.05555555555555555	False	False	4.26	1.064	0.851	1.427	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#CM088120.1	45296000	45311000	loss	15000	3028	0.749	-0.75	0.13333333333333333	False	False	4.39	1.033	0.829	1.195	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#CM088120.1	45807000	45987000	loss	180000	36992	0.983	-0.988	0.08888888888888889	False	False	3.59	1.043	0.725	1.157	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#CM088120.1	46038000	46053000	loss	15000	2265	0.788	-0.797	0.4	False	False	4.65	1.008	0.829	1.049	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#CM088120.1	64386000	64391000	loss	5000	855	0.673	-0.678	0.2	False	False	4.29	0.993	0.842	0.953	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#CM088120.1	64440000	64454000	loss	14000	2771	0.52	-0.521	0.0	False	False	4.0	1.078	0.87	1.603	beyond the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000003.1	98374000	98427000	loss	53000	12389	0.994	-0.996	0.0	True	True	3.05	0.68	0.673	0.021	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000007.1	2075000	2093000	gain	18000	3247	0.722	0.723	0.1111111111111111	False	False	3.84	1.162	1.188	0.142	the other assemblies' number	the other assemblies	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000007.1	17926000	17931000	gain	5000	1147	0.534	0.534	0.0	False	False	2.65	1.168	1.201	0.166	the other assemblies' number	the other assemblies	1.0	IRREGULAR	IRREGULAR	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000007.1	17937000	17944000	gain	7000	1577	0.564	0.562	0.0	False	False	2.58	1.242	1.218	-0.114	the other assemblies' number	the other assemblies	1.0	IRREGULAR	IRREGULAR	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000007.1	82038000	82096000	loss	58000	12158	0.987	-0.988	0.017241379310344827	True	False	3.07	0.758	0.678	0.246	the other assemblies' number	the other assemblies	1.0	CN_OR_DEPTH	CN_OR_DEPTH	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000010.1	3686000	3702000	loss	16000	3423	0.582	-0.582	0.0	False	False	3.99	0.971	0.854	0.799	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000010.1	3812000	3823000	loss	11000	1921	0.865	-0.866	0.0	False	False	1.99	1.164	0.565	1.376	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000011.1	1683000	1707000	loss	24000	3895	0.786	-0.842	0.25	False	False	2.67	0.772	0.684	0.277	between	the other assemblies	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000020.1	0	58817	loss	58817	12867	0.99	-0.992	0.15301698488532228	True	True	3.09	0.657	0.679	-0.068	the other assemblies' number	the other assemblies	0.847	CN	CN	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000028.1	0	54637	loss	54637	12923	0.996	-1.001	0.0	True	False	3.06	0.631	0.673	-0.127	the other assemblies' number	the other assemblies	1.0	CN_OR_DEPTH	CN_OR_DEPTH	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000029.1	0	84261	loss	84261	18026	0.979	-0.981	0.06243695185198372	True	True	3.14	0.694	0.688	0.019	the other assemblies' number	the other assemblies	0.985	CN	CN	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000031.1	0	60775	loss	60775	12471	0.989	-0.991	0.1974496092143151	True	True	4.0	0.754	0.752	0.006	the other assemblies' number	the other assemblies	0.868	CN	CN	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000038.1	79250000	79284000	loss	34000	8272	0.992	-0.994	0.0	True	True	3.07	0.624	0.676	-0.161	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000038.1	79298000	79333000	loss	35000	8360	0.99	-0.992	0.02857142857142857	True	True	3.06	0.623	0.676	-0.163	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000044.1	8573000	8596000	loss	23000	5332	0.991	-0.993	0.0	True	True	3.04	0.658	0.674	-0.05	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000044.1	19511000	19566000	loss	55000	13025	0.987	-0.992	0.0	True	False	3.05	0.632	0.674	-0.129	the other assemblies' number	the other assemblies	0.982	CN_OR_DEPTH	CN_OR_DEPTH	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000044.1	47918000	48038000	loss	120000	27916	0.995	-1.877	0.016666666666666666	False	False	3.82	1.043	0.508	1.087	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000044.1	48412000	48429000	loss	17000	4088	0.979	-1.85	0.0	False	False	3.81	0.977	0.514	0.953	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000044.1	49228000	49348000	loss	120000	28003	0.994	-1.873	0.016666666666666666	False	False	3.81	1.044	0.508	1.09	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000044.1	49505000	49522000	loss	17000	4111	0.978	-1.849	0.0	False	False	3.81	0.983	0.514	0.966	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000044.1	81284000	81293000	loss	9000	2158	0.635	-0.635	0.0	False	False	3.11	1.045	0.796	1.223	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000044.1	108068000	108086000	loss	18000	4020	0.987	-0.989	0.05555555555555555	True	True	3.02	0.652	0.673	-0.062	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000044.1	108135000	108152000	loss	17000	3920	0.993	-0.994	0.0	True	True	3.03	0.65	0.671	-0.066	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000045.1	98193000	98218000	loss	25000	5954	0.981	-0.983	0.0	True	True	3.02	0.724	0.674	0.152	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000045.1	98242000	98267000	loss	25000	5828	0.992	-0.993	0.04	True	True	3.03	0.718	0.672	0.14	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000047.1	13245000	13268000	loss	23000	4920	0.988	-0.988	0.0	False	False	2.07	0.989	0.522	0.978	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000059.1	0	187000	loss	187000	41905	0.993	-0.995	0.06417112299465241	True	True	3.06	0.652	0.675	-0.073	the other assemblies' number	the other assemblies	0.979	CN	CN	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000062.1	0	86554	loss	86554	19950	0.996	-0.997	0.03466044319153361	True	True	3.05	0.643	0.673	-0.092	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000065.1	0	50764	loss	50764	10762	0.988	-0.99	0.0	True	True	3.14	0.714	0.685	0.091	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#1#JAGYYV020000066.1	0	57425	loss	57425	13016	0.993	-0.995	0.09447104919460166	True	True	3.05	0.641	0.674	-0.101	the other assemblies' number	the other assemblies	0.993	CN	CN	0.0	no
+HG01258	both	HG01258#2#CM088139.1	15361000	15419000	loss	58000	12667	0.989	-0.991	0.10344827586206896	True	True	3.09	0.657	0.68	-0.07	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#2#CM088139.1	88935000	88946000	loss	11000	2541	0.992	-0.992	0.0	False	False	1.13	0.341	0.125	0.247	the other assemblies' number	the other assemblies	1.0	IRREGULAR	IRREGULAR	1.0	IGK
+HG01258	both	HG01258#2#CM088141.1	143795000	143800000	gain	5000	1139	0.817	0.817	0.0	False	False	4.24	1.228	1.193	-0.183	the other assemblies' number	the other assemblies	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#CM088141.1	45241000	45428000	loss	187000	41946	0.989	-0.99	0.0481283422459893	True	True	3.06	0.652	0.676	-0.074	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#2#CM088142.1	73415000	73429000	loss	14000	2578	0.98	-0.986	0.0	False	False	2.26	0.988	0.564	0.972	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#CM088142.1	150302000	150308000	loss	6000	979	0.658	-0.743	0.0	False	False	3.26	0.986	0.772	0.937	the release's number	the release	0.833	DEPTH	DEPTH	0.0	no
+HG01258	both	HG01258#2#CM088143.1	76824000	76881000	loss	57000	12933	0.979	-0.98	0.08771929824561403	True	True	3.03	0.643	0.677	-0.104	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#2#CM088144.1	39287000	39301000	gain	14000	3280	0.556	0.555	0.0	False	False	2.29	1.486	1.242	-1.006	beyond the other assemblies' number	the other assemblies	1.0	IRREGULAR	IRREGULAR	0.0	no
+HG01258	both	HG01258#2#CM088144.1	39907000	39925000	gain	18000	3258	0.722	0.723	0.1111111111111111	False	False	3.78	1.167	1.191	0.128	the other assemblies' number	the other assemblies	0.778	DEPTH	DEPTH	0.0	no
+HG01258	both	HG01258#2#CM088144.1	44475000	44493000	gain	18000	3264	0.719	0.72	0.0	False	False	3.86	1.158	1.186	0.152	the other assemblies' number	the other assemblies	0.333	DEPTH	DEPTH	0.0	no
+HG01258	both	HG01258#2#CM088144.1	62498000	62505000	gain	7000	1598	0.575	0.574	0.0	False	False	2.58	1.242	1.223	-0.086	the other assemblies' number	the other assemblies	1.0	IRREGULAR	IRREGULAR	0.0	no
+HG01258	both	HG01258#2#CM088144.1	62508000	62515000	gain	7000	1740	0.494	0.494	0.0	False	False	2.63	1.2	1.188	-0.065	the other assemblies' number	the other assemblies	1.0	IRREGULAR	IRREGULAR	0.0	no
+HG01258	both	HG01258#2#CM088144.1	126370000	126429000	loss	59000	12322	0.986	-0.987	0.03389830508474576	True	True	3.07	0.758	0.679	0.245	the other assemblies' number	the other assemblies	0.983	CN	CN	0.0	no
+HG01258	both	HG01258#2#CM088145.1	2613000	2637000	loss	24000	5913	0.981	-0.986	0.0	True	False	3.01	0.777	0.672	0.32	between	the other assemblies	0.958	CN_OR_DEPTH	CN_OR_DEPTH	0.0	no
+HG01258	both	HG01258#2#CM088145.1	47040000	47090000	loss	50000	10635	0.989	-0.991	0.02	True	True	3.14	0.714	0.684	0.093	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#2#CM088145.1	105198000	105285000	loss	87000	20082	0.988	-0.988	0.022988505747126436	True	True	3.04	0.645	0.675	-0.093	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#2#CM088146.1	3884000	3917000	loss	33000	7626	0.967	-0.967	0.0	True	True	3.02	0.681	0.68	0.003	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#2#CM088146.1	128225000	128255000	loss	30000	6913	0.993	-0.994	0.0	True	True	3.07	0.666	0.676	-0.031	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#2#CM088147.1	2158000	2182000	loss	24000	3764	0.672	-0.677	0.375	False	False	3.26	1.241	0.793	2.162	beyond the release's number	the release	0.125	DEPTH	DEPTH	0.0	no
+HG01258	both	HG01258#2#CM088147.1	15200000	15211000	loss	11000	2075	0.961	-0.962	0.0	False	False	3.79	1.028	0.746	1.11	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#CM088147.1	22350000	22370000	loss	20000	3921	0.986	-0.989	0.0	False	False	3.73	1.064	0.735	1.241	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#CM088147.1	29621000	29626000	loss	5000	933	0.629	-0.626	0.0	False	False	4.61	1.11	0.864	1.807	beyond the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#CM088147.1	67617000	67623000	loss	6000	1141	0.552	-0.555	0.0	False	False	3.76	1.047	0.852	1.316	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#CM088147.1	85903000	85910000	loss	7000	1697	0.567	-0.599	0.0	False	False	2.76	1.198	0.783	1.911	beyond the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000002.1	8559000	8582000	loss	23000	5329	0.987	-0.99	0.0	True	True	3.04	0.658	0.674	-0.05	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000002.1	8603000	8626000	loss	23000	5259	0.994	-0.996	0.0	True	True	3.04	0.658	0.673	-0.045	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000002.1	19539000	19594000	loss	55000	13025	0.987	-0.992	0.0	True	False	3.05	0.632	0.675	-0.13	the other assemblies' number	the other assemblies	0.982	CN_OR_DEPTH	CN_OR_DEPTH	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000002.1	47418000	47538000	loss	120000	27910	0.995	-1.877	0.016666666666666666	False	False	3.82	1.043	0.508	1.087	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000002.1	47912000	47929000	loss	17000	4072	0.986	-1.869	0.0	False	False	3.82	0.976	0.511	0.95	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000002.1	48728000	48848000	loss	120000	27988	0.994	-1.874	0.016666666666666666	False	False	3.81	1.044	0.508	1.09	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000002.1	49005000	49022000	loss	17000	4115	0.972	-1.837	0.0	False	False	3.8	0.985	0.517	0.969	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000002.1	80789000	80798000	loss	9000	2145	0.641	-0.641	0.0	False	False	3.11	1.046	0.794	1.221	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000002.1	107573000	107590000	loss	17000	3914	0.968	-0.969	0.0	True	True	3.0	0.656	0.677	-0.065	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000008.1	98224000	98278000	loss	54000	12641	0.991	-0.993	0.0	True	True	3.04	0.682	0.674	0.027	the other assemblies' number	the other assemblies	0.981	CN	CN	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000010.1	5056000	5096000	loss	40000	9223	0.981	-0.983	0.025	True	True	3.02	0.706	0.674	0.097	the other assemblies' number	the other assemblies	0.975	CN	CN	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000010.1	5115000	5155000	loss	40000	9180	0.947	-0.948	0.0	True	True	2.98	0.711	0.682	0.093	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000010.1	66404000	66472000	loss	68000	15801	0.994	-0.996	0.0	True	False	3.04	0.634	0.673	-0.117	the other assemblies' number	the other assemblies	0.985	CN_OR_DEPTH	CN_OR_DEPTH	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000011.1	49071000	49487000	gain	416000	92838	0.984	0.987	0.06490384615384616	False	False	1.11	0.988	1.888	1.013	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000011.1	49492000	49529000	gain	37000	7620	0.993	0.993	0.3783783783783784	False	False	1.1	0.942	1.905	1.064	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000011.1	49534000	49984000	gain	450000	103149	0.987	0.994	0.05333333333333334	False	False	1.1	0.963	1.9	1.041	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000011.1	49993000	50533000	gain	540000	124326	0.984	1.004	0.03518518518518519	False	False	1.11	0.956	1.901	1.048	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000011.1	50539000	50669000	gain	130000	29087	0.972	1.018	0.046153846153846156	False	False	1.18	0.946	1.862	1.063	the release's number	the release	0.0		no segment	0.009	part of it
+HG01258	both	HG01258#2#JAGYYU020000011.1	50671000	50688000	gain	17000	2822	0.973	0.978	0.35294117647058826	False	False	1.22	0.981	1.803	1.023	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000011.1	50690000	51646000	gain	956000	201412	0.978	1.142	0.14539748953974896	False	False	1.32	0.975	1.868	1.029	the release's number	the release	0.0		no segment	0.009	part of it
+HG01258	both	HG01258#2#JAGYYU020000011.1	51650000	51878000	gain	228000	51386	0.969	1.017	0.06140350877192982	False	False	1.18	0.978	1.861	1.026	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000011.1	51884000	51947000	gain	63000	15249	0.853	1.722	0.0	False	False	2.21	0.975	1.779	1.032	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000011.1	51949000	52079000	gain	130000	29948	0.864	1.147	0.023076923076923078	False	False	1.69	1.009	1.677	0.987	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000011.1	52081000	52103000	gain	22000	4932	0.617	0.649	0.0	False	False	2.08	1.043	1.313	0.864	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000011.1	18909000	18922000	loss	13000	2721	0.989	-0.989	0.07692307692307693	False	False	1.18	1.042	0.161	1.05	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000013.1	1737000	1761000	loss	24000	3930	0.775	-0.83	0.4583333333333333	False	False	2.66	0.767	0.688	0.252	between	the other assemblies	0.125	DEPTH	DEPTH	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000014.1	0	47000	loss	47000	10959	0.994	-0.994	0.0	True	True	3.05	0.688	0.674	0.044	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000014.1	10436000	10446000	loss	10000	1768	0.696	-0.698	0.1	False	False	3.38	1.079	0.794	1.384	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000014.1	17606000	17612000	loss	6000	1273	0.617	-0.617	0.0	False	False	4.32	1.22	0.857	2.54	beyond the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000014.1	17614000	17632000	loss	18000	3458	0.638	-0.64	0.05555555555555555	False	False	4.27	1.065	0.85	1.433	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000014.1	17635000	17651000	loss	16000	3188	0.736	-0.736	0.0	False	False	4.35	1.043	0.831	1.255	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000014.1	18146000	18325000	loss	179000	36762	0.986	-0.991	0.03910614525139665	False	False	3.59	1.043	0.724	1.157	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000014.1	18377000	18392000	loss	15000	2269	0.789	-0.799	0.3333333333333333	False	False	4.63	1.01	0.828	1.056	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000014.1	18450000	18630000	loss	180000	36987	0.982	-0.987	0.06111111111111111	False	False	3.59	1.043	0.725	1.157	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000014.1	18681000	18696000	loss	15000	2269	0.789	-0.799	0.3333333333333333	False	False	4.64	1.009	0.828	1.051	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000014.1	37033000	37039000	loss	6000	932	0.649	-0.661	0.3333333333333333	False	False	4.23	0.987	0.844	0.918	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000014.1	37095000	37100000	loss	5000	852	0.555	-0.558	0.2	False	False	4.18	1.125	0.866	1.939	beyond the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000015.1	1780000	1810000	loss	30000	6197	0.722	-0.734	0.0	False	False	4.11	0.979	0.822	0.88	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000015.1	113321000	113326000	loss	5000	1127	0.511	-0.511	0.0	False	False	2.61	1.005	0.805	1.026	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000016.1	98457000	98481000	loss	24000	5746	0.991	-0.993	0.0	True	True	3.03	0.718	0.672	0.14	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000048.1	46054000	46061000	loss	7000	1609	0.684	-0.684	0.0	True	True	4.23	0.874	0.838	0.222	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000048.1	46064000	46080000	loss	16000	3839	0.835	-0.835	0.0	True	True	4.53	0.823	0.816	0.038	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000048.1	46231000	46292000	loss	61000	12552	0.983	-0.985	0.11475409836065574	True	True	4.0	0.754	0.754	0.003	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000048.1	66403000	66487000	loss	84000	17998	0.976	-0.977	0.07142857142857142	True	True	3.14	0.694	0.689	0.016	the other assemblies' number	the other assemblies	0.988	CN	CN	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000052.1	255000	830000	gain	575000	121946	0.976	0.994	0.03304347826086956	False	False	1.17	1.012	1.848	0.986	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000052.1	875000	1072000	gain	197000	42653	0.973	0.988	0.050761421319796954	False	False	1.14	1.021	1.868	0.976	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000052.1	1074000	1212000	gain	138000	25942	0.973	1.001	0.11594202898550725	False	False	1.3	1.038	1.768	0.951	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000052.1	100249000	100260000	gain	11000	2753	0.869	0.866	0.0	False	False	1.06	1.146	1.815	0.82	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000052.1	16642000	16672000	loss	30000	6176	0.95	-0.954	0.0	False	False	1.46	0.963	0.348	0.943	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000052.1	25264000	25274000	loss	10000	1676	0.943	-0.943	0.4	False	False	1.52	0.983	0.379	0.972	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000052.1	73622000	73629000	loss	7000	1714	0.999	-0.999	0.0	False	False	1.08	0.889	0.077	0.88	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000052.1	102107000	102133000	loss	26000	5200	0.954	-0.954	0.038461538461538464	False	False	1.37	0.995	0.301	0.994	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000053.1	3137000	3153000	loss	16000	3398	0.591	-0.591	0.0	False	False	4.03	0.971	0.853	0.806	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000054.1	14000	26000	gain	12000	2777	0.917	0.917	0.0	True	True	1.6	1.537	1.575	0.066	the other assemblies' number	the other assemblies	0.917	CN	CN	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000054.1	79259000	79294000	loss	35000	8517	0.972	-0.974	0.0	True	True	3.04	0.628	0.68	-0.164	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000055.1	9071000	9118606	loss	47606	11093	0.987	-0.988	0.0	True	True	3.04	0.69	0.675	0.046	the other assemblies' number	the other assemblies	0.979	CN	CN	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000057.1	821000	828000	gain	7000	1477	0.838	0.838	0.14285714285714285	False	False	1.36	0.869	1.615	1.213	the release's number	the release	0.0		CN	1.0	IGH
+HG01258	both	HG01258#2#JAGYYU020000057.1	651000	664000	loss	13000	3302	0.951	-0.979	0.0	True	True	1.28	0.93	0.234	0.909	the release's number	the release	1.0	CN	CN	0.975	IGH
+HG01258	both	HG01258#2#JAGYYU020000058.1	18945000	18965000	loss	20000	4674	0.965	-0.965	0.0	False	False	2.99	1.151	0.677	1.469	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000058.1	19041000	19061000	loss	20000	4678	0.995	-0.996	0.0	False	False	2.99	1.151	0.667	1.453	the release's number	the release	0.0		no segment	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000080.1	0	58546	loss	58546	12275	0.989	-0.99	0.01708058620571858	True	True	3.08	0.757	0.678	0.246	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no
+HG01258	both	HG01258#2#JAGYYU020000091.1	0	53830	loss	53830	12591	0.996	-0.998	0.0	True	True	3.05	0.681	0.673	0.025	the other assemblies' number	the other assemblies	1.0	CN	CN	0.0	no

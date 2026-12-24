@@ -538,13 +538,24 @@ when the first of them is written.
 | `cards_for_every_issue.py` | since 2026-12-21: the card of every high-confidence issue, drawn before a sample's track goes |
 | `the_list.py`, `evidence_sheet.py` | since 2026-12-21: per release, the places its own reads do not support; and the long reads at a place, base by base, or their depth along the copies |
 | `checks_after_the_scored_run.py` | since 2026-12-21: two failures of a scored run that would pass unnoticed, and how many places the run with long reads leaves out |
-| `parents_as_a_witness.py` | since 2026-12-21: what the parents' reads, and a named sample's other assemblies, hold of the release's k-mers at the places asked of the long reads |
+| `parents_as_a_witness.py` | since 2026-12-21: what the parents' reads, and a named sample's other assemblies, hold of the release's k-mers at the places asked of the long reads; since 2026-12-22 also a chosen sample's other assembly that can judge bases, from the second judge's scan |
 | `collapse_candidates.py` | since 2026-12-21: stretches of excess depth, counted where the truth is known and listed apart for a sample |
-| `after_a_sample.py` | since 2026-12-21: the scripts above for one finished sample, in a fixed order, each step once |
-| `nanopore_trial.py` | since 2026-12-21: a trial on NA19240, not run yet: the release's nanopore reads asked what its HiFi reads were asked |
+| `after_a_sample.py` | since 2026-12-21: the scripts above and the two below for one finished sample, in a fixed order, each step once |
+| `nanopore_trial.py` | since 2026-12-21: the release's nanopore reads asked what its HiFi reads were asked; a trial on NA19240, run that day, and since then run on the pilot samples beside the list |
+| `wrong_bases_by_their_support.py` | since 2026-12-21, after the first sample's results: the listed wrong bases with every witness, counted step by step |
+| `reads_at_every_place_asked.py` | since 2026-12-21, after the first sample's results: the long reads read by read at every place a run with long reads asked about, and the release's bases that only part of them hold |
+| `stalled_remote_reads.py` | since 2026-12-21: a watch that stops a read of a remote alignment that no longer moves, so that its step asks again |
+| `nanopore_as_a_second_witness.py` | since 2026-12-22, after the three named samples' results: the nanopore reads' answers counted where a place's sequence is taken as real, at the listed wrong bases and at what only part of the long reads hold, each by what lies around the place |
+| `discordances_by_the_reads.py` | since 2026-12-22, after the three named samples' results: every assessable discordance of 5 kb and more with what the sample's own short reads hold there, whether the package's own segments cover it, and whether it lies in an immunoglobulin locus |
 | `long_run_every_place.py` | since 2026-12-21: a second pass that asks the long reads at every qualifying place, beside the declared run |
 | `mitochondrial.py` | since 2026-12-21: whether a release's sequence of 16 to 17 kb, on which the list names no place, is the mitochondrial genome |
-| `../../tests/test_pilot_as_run.py` | tests of what was added on 2026-12-21 |
+| `record_tables.py` | since 2026-12-22: copies into the record, byte for byte, the tables that the scripts added since 2026-12-21 write into a sample's folder; it computes nothing |
+| `hprcs_call_sets.py` | since 2026-12-22, after the results of all five samples and a review of the method: fetches the runs of HPRC's Flagger and NucFlag that the list did not compare, and sets every listed place beside all seven runs, by three rules for a call at a place, by the kind of change, by run, and with the places moved as a control |
+| `missing_alleles_by_their_places.py` | since 2026-12-22, after that review: the listed missing alleles an allele a row with the long reads at each place it is named at, and the counts of the faults of their rows |
+| `README.md` | since 2026-12-22: the record of part 1 |
+| `part1/declared/` | the declared tables of part 1, as `tables.py pilot` wrote them on 2026-12-22 from the five samples as run |
+| `part1/afterwards/` | the tables of what was added since 2026-12-21, a sample a set, as `record_tables.py` copied them; `FILES.tsv` names the script behind each |
+| `../../tests/test_pilot_as_run.py` | tests of what was added on 2026-12-21 and 2026-12-22 |
 | `../../scripts/run_pilot.py`, `../../tests/test_pilot.py` | the driver; tests of the draw, the driver's order of work and the rules that need no data |
 
 ## To decide
@@ -650,6 +661,64 @@ last, since it takes longest:
   the release's sequence of 16 to 17 kb, on which the list names no place, is the mitochondrial
   genome: the share of its 31-mers in the mitochondrial sequence of GRCh38, which is on the drive.
 
+Added after the first sample's results (pre-registration, section 7, the entry of 2026-12-21 and
+2026-12-22); what these give was looked at afterwards:
+
+- `wrong_bases_by_their_support.py SAMPLE LIST_DIR SHEETS_DIR OUT` puts every witness of a listed
+  wrong base in one table and counts the places step by step. It reads tables only and takes a
+  second. `after_a_sample.py` runs it after the sheets, and again after the second pass.
+- `reads_at_every_place_asked.py SAMPLE DATA/work/pilot/SAMPLE DATA/hprc_r2/SAMPLE OUT --long-run
+  RUN` reads the long reads at every place that the run asked about and writes, beside its counts,
+  the table of what only part of the long reads hold. One request to HPRC's alignment for some
+  thousands of short stretches, of which under 1 GB of reads is kept: 76 minutes for HG00733's
+  5,019 places and 31 for HG02818's 4,569. `after_a_sample.py` runs it last, at the
+  places of the second pass where there is one. With `--no-fetch` it makes its tables again from
+  the reads on the drive.
+- `nanopore_trial.py ask SAMPLE DATA/work/pilot/SAMPLE/long_every_place OUT --bam ADDRESS
+  --witness TABLE` asks HPRC's nanopore alignment of the release at the same places: 6 to 15 GiB
+  read and nothing kept but two tables, 86 minutes for HG00733 and 112 for HG02818. Not a step of
+  `after_a_sample.py`: it is started by hand when a sample's second pass is done. What it gives
+  is a second witness at places where the HiFi reads answer, and stays beside the list.
+- `stalled_remote_reads.py LOG --root PID` runs beside all of it since 2026-12-21, 20:33 CST.
+- A named sample without parents (NA19036) gets its two other assemblies as a witness from the
+  scan that the driver makes for its scoring (`labels/scan`); `after_a_sample.py` passes it.
+
+Added after the results of all five samples and a review of the method (pre-registration,
+section 7, the last entry of 2026-12-22); looked at afterwards:
+
+- `after_a_sample.py` has a last step, `counted`: the list is made once more with `the_list.py
+  --evidence`, the table of its sheets, and each wrong base then says what the long reads of its
+  sheet hold. A second, where the second pass made a list of its own.
+- `hprcs_call_sets.py fetch DATA SAMPLE ...` lists HPRC's bucket and brings a sample's files of the
+  six tracks that the list did not compare and the files of NucFlag v0.3.3 that were issued again,
+  each into a folder of its own under `DATA/hprc_r2/SAMPLE/qc_other_runs/`: 10 files and 2.5 to 4.4
+  MB a sample, in seconds. Only for a sample whose scored run is done (section 5). `hprcs_call_sets.py
+  count SAMPLE LIST CORRECTIONS DATA/hprc_r2/SAMPLE/qc DATA/hprc_r2/SAMPLE/qc_other_runs
+  DATA/work/pilot/SAMPLE/call_sets --support TABLE` reads tables only and takes a second.
+- `missing_alleles_by_their_places.py SAMPLE LIST CORRECTIONS OUT` reads the list and the table of
+  corrections and writes beside the list; a second.
+
+Neither of the two scripts is a step of `after_a_sample.py`: the fetch waits for the scored runs.
+
+Added after the three named samples' results (pre-registration, section 7, the entry of
+2026-12-22); looked at afterwards as well, and neither is a step of `after_a_sample.py`:
+
+- `nanopore_as_a_second_witness.py SAMPLE NANOPORE_DIR ASKED_DIR OUT --support TABLE --chemistry
+  NAME` counts the nanopore reads' answers from the tables of the two scripts above and of
+  `wrong_bases_by_their_support.py`. It reads tables only and takes seconds; it is run when a
+  sample's nanopore reading is done, into the folder of that reading.
+- A chosen sample's second judge runs before `after_a_sample.py`, and with `--keep-track` where
+  `judges.tsv` names an assembly of it that can judge bases (HG01258: `hifi_trio`): the witness
+  step then reads that scan too (`parents_as_a_witness.py --others-from`), and the list and the
+  table of witnesses have the other assembly beside the parents. The kept scan, about 20 GiB, is
+  removed when the steps after the sample are done.
+- `discordances_by_the_reads.py SAMPLE SEGMENTS DATA/work/pilot/SAMPLE/short OUT --release
+  DATA/hprc_r2/SAMPLE --indexes SHEETS_DIR --reference GRCh38` takes the scorer's table of
+  discordances (`short.eval.segments.tsv` of a named sample; the second judge's table of a chosen
+  one) and the windows and the summary of the scored run, so it is run before a sample is cleaned. It reads about
+  half a gigabyte from the drive, cuts the discordances out of the release and aligns them to the
+  three immunoglobulin loci of GRCh38 with minimap2 (2.30 here; samtools 1.22.1): under a minute.
+
 **Disk.** `disk_budget_as_run.tsv` (`as_run.py --free 848`) has the list as run without the other
 assemblies, and with the declared cleaning: the fullest moment of part 1 is then that of the three
 named samples, 272 GiB above the start. With nothing cleaned, part 1 ends with 447 GiB on the
@@ -665,10 +734,12 @@ has finished: the lists and the sheets are made on it first.
 
 Decided on 2026-12-21: the downloads of part 1 as it is run, 237.7 GiB; its fourth and fifth
 samples; that the method is reviewed as built and the review's findings are acted on before the
-first report; and, with that, that nothing is cleaned during part 1. Still open: who reviews the
-cards; HPRC's annotation of the two chosen samples, about 35 MB a sample, without which their
-lists do not say where a place lies; and what is cleaned before part 2, which as declared needs
-the cleaning.
+first report; and, with that, that nothing is cleaned during part 1. Later that day: that the
+pilot's downloads from the sources it already uses need no asking, each report saying what was
+fetched (with that, HPRC's annotation of the two chosen samples, 72.2 MiB, was fetched, and the
+nanopore alignments are read by region); and a table per sample of the release's bases that only
+part of its long reads hold. Still open: who reviews the cards; and what is cleaned before part
+2, which as declared needs the cleaning.
 
 ## Follow-ups, not part of the pilot
 
@@ -713,7 +784,7 @@ Found on the way and left as they are:
   - The run with long reads asks the long reads at 3,000 runs of unread k-mers and no more
     (`Config.max_points`), and the run script has no option for it: 1,377 of NA19240's 4,377 were
     never asked.
-  - e mitochondrial sequence is known by name only (next item), and NA19240's issue list has one
+  - The mitochondrial sequence is known by name only (next item), and NA19240's issue list has one
     row on it whose end lies before its start (cp002419, a low-confidence `MISSING_SEQUENCE` from
     0 to -40); the review reports one in HG01943's as well.
   - Nothing stops a run whose missing-sequence step reached its cap of reads, or whose reads are
@@ -748,6 +819,68 @@ Found on the way and left as they are:
 - **`scripts/fetch_manifest.sh` ends with an error when the server lists a file with a size of
   zero.** Two CRAM indexes of the NYGC set are listed so (HG00619, HG00620). The pilot fetches no
   index.
+- **The run with long reads calls a place carried when two long reads hold its k-mers, however
+  many lie there** (`copyproof.joins.audit_points`). Found on 2026-12-21, when the long reads at
+  every place asked were counted. On HG00733 about half of the long reads hold the release's
+  sequence at most carried places, and at 91 places of its 5,019 a quarter or fewer hold it while
+  over three quarters hold one other version: wrong bases in all but that rule
+  (`reads_at_every_place_asked.py` sets them apart, beside the list). A rule by the share of the
+  reads is for the long-read audit, after the pilot.
+- **The label `part_of_cells` and the long reads' three-quarter line.** The declared comparison
+  counts a labelled allele that nearly all long reads hold against the label. On HG02818 the long
+  reads hold a labelled allele at about six in ten on average, and by chance alone some places
+  come out over three quarters: six of its eight such alleles, with the release's sequence in 3 to
+  12 of its long reads. The comparison stands as declared; what the line should be is for the
+  decision on the label, after the pilot.
+- **A fetch that goes by size cannot see a server's error text inside a file.** On 2026-12-22 two
+  of NA19036's files from the HGSVC3 collection came out, twice each, with the published size and
+  another MD5: the server had written 199 bytes of its own error message
+  (`ConnectionClosedException`, "Premature end of Content-Length delimited message body") into the
+  body in place of the file's bytes, and `scripts/fetch_manifest.sh` went on from its byte count.
+  The driver's check stage caught it by the published MD5. A file without a published MD5 is not
+  guarded so: those of the first three samples were compared with the MD5 that the server gives
+  for them. A check of what a request returned belongs in the fetch script, after the pilot.
+- **The package keeps most missed surplus copies as anomalies of depth, and the lists do not name
+  the immunoglobulin loci.** Found on 2026-12-22, when the comparison of the surplus copies did not
+  hold on any named sample (`discordances_by_the_reads.py`). Of the 76 assessable discordances
+  of that kind that the package missed on the three samples, the package holds a segment of
+  its own at 69, at 62 of them of the kinds `DEPTH` and `IRREGULAR`, which it keeps as anomalies
+  of depth and makes no issue of, and the sample's short reads hold the other assemblies' number
+  of copies, or fewer, at 59 of the 76: the reads' deficit is seen and not made an issue. The
+  record of 2026-11-14 saw the same at 10 of NA19240's 12. And 34 of NA19036's 39 missed
+  ones lie in the three immunoglobulin loci, where a B-cell line's DNA differs from the person's
+  by the cells' own rearrangements. Whether a deficit of that kind is to be called, and a column
+  that names those loci (and the T-cell receptor loci for a sample that is no B-cell line), are for
+  the package and the list, after the pilot.
+- **The rows for missing alleles are to be made anew.** A review of the method on 2026-12-22 showed
+  what the faults named above (an issue at every place of a finding; an allele's interval that
+  misses its base by one) do to the lists of part 1, and found a third
+  (`missing_alleles_by_their_places.py`; the record of part 1, "Known faults of the lists"). The
+  1,522 listed rows are 959 alleles; at 648 rows more long reads hold the release's sequence than
+  the allele; at 222 of 584 exchanged bases the row lies on the base beside the base; and 240
+  alleles are held by long reads at one place only, where the long reads are split between the
+  allele and the release's sequence, 114 of them on NA19036, which has no parents and so no label
+  for a change in part of the cells (at 77 of the 114 nearly all long reads at the place hold the
+  allele, where an error of the release with a few stray reads fits as well; at 37 about half
+  do). What is to be made: an allele a row, with every place it is
+  named at and the long reads there; its position from the table of corrections; the alleles with
+  that pattern in a table of their own and out of the corrections; the alleles that are listed
+  only where a minority of the long reads hold them beside the list. The first lists stay beside
+  the new ones. Not done in part 1's record.
+- **The package's sentence at a wrong base of the run with long reads says "in no long read" of a
+  rule that lets one long read hold the release's k-mers** (`copyproof.joins.audit_points`; the
+  engine keeps a k-mer met once as absent). It stands on 1,754 of the 1,822 listed wrong bases of
+  part 1, and at 783 a long read holds the release's sequence by the sheets. The list now says
+  the sheets' count beside it; the sentence itself is the package's, for a later version.
+- **Where the row of a missing allele comes from** (`copyproof.missing`, `classify_reads` with
+  `_left_cut` and `_right_cut`): the gap between the two flanks of a read, from the read's first
+  and last missing k-mer, and then the median over the reads of a cluster. With every k-mer over
+  an exchanged base among the missing ones the row is the base. Where the k-mer at one end is not
+  among them, the row lies one base after the base. Why it lies one base before the base at
+  other rows was not found. For a later version of the package.
+- **The lists hold the calls of two of HPRC's seven runs, by overlap with the row.** The count
+  against all seven is beside the lists (`hprcs_call_sets.py`). Whether the list's own two columns
+  should hold all runs, and by which rule, is for the remaking of the lists.
 
 ## Not in scope
 

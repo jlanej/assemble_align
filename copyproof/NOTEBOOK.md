@@ -68,6 +68,61 @@ was written within the hour of its last table.
 The experiment folders are regenerated from the run directories by the scripts named in each, and are the
 reference where a number here and a number there differ.
 
+### 2026-12-22 (z): the pilot scan, part 1: five samples
+
+Note:      the result of part 1 of the pilot that entry y fixed. The record is
+           `experiments/2026-12-07_pilot_scan/README.md`; every number here is in a table that it names.
+           Part 2, the seventeen drawn samples, has not run. What was added after results had been seen is
+           marked as such in the record and dated in section 7 of the pre-registration.
+Question:  entry y's: do the thresholds of commit 1465496 and the label of 0.1.1 hold on people they were not
+           made or tested on, what does a release hold that its own reads do not support, and what do the
+           release's own long reads hold there?
+Run:       `scripts/run_pilot.py` at the tag `copyproof-0.1.1`, one sample at a time, every stage but the
+           last: HG00733, HG02818 and NA19036 (named), then HG01258 and HG02615 (chosen on 2026-12-21 for
+           their assemblies from other reads, in the place of the first two of the draw). From
+           2026-12-21, 15:15 CST, to 2026-12-22, 17:22. Then, for each sample, the scripts that section 7
+           names: the list and its sheets, the witnesses of a wrong base, the long reads read by read,
+           the nanopore reads, and for the two chosen samples the second judge. Tables in
+           `part1/declared/` (`tables.py pilot`) and `part1/afterwards/` (`record_tables.py`); the large
+           files are on the data drive, and nothing of a sample has been cleaned.
+Seen:      Declared (pre-registration, section 3).
+           3.2, on the three named samples: 17 of the 20 verdicts hold. The three that do not are one
+           comparison on each sample, the surplus copies of 5 kb and more that both other assemblies lack:
+           42 of 52, 87 of 114 and 43 of 82 found, together 172 of 248 against 117 of 127 predicted.
+           3.3, the label: 351 of 421 labelled events held beside the release's sequence, against 694 of
+           698: does not hold. On HG00733 no long read holds the allele at 48 of 61 labelled events.
+           3.4, the phase audit on the two Verkko assemblies: all four verdicts hold (4 of 4 and 69 of
+           69; 37 of 42 and 147 of 147).
+           3.1: no estimate, since part 1 as run holds no drawn sample.
+           4.1: the long reads show 91% of the missing alleles they can answer, 94% of the surplus
+           copies, 82% of the wrong bases, 72% of the collapses and 53% of the missing stretches of a
+           haplotype; at 570 control windows of ordinary sequence they show a copy change at none.
+           The lists: 3,561 places in 2,966 findings on the five releases. They are examples that met
+           the method's rules, not a count of a release's errors. Of 1,822 wrong bases, 480 pass every
+           witness that their sample has. The 1,522 rows for alleles that a release lacks stand for 959
+           alleles, and a review of the method on 2026-12-22 found faults in them, which the record
+           counts: at 648 rows more long reads hold the release's sequence than the allele, and 240
+           alleles have the pattern of a change in part of the cells, 114 of them on NA19036, which has
+           no parents.
+           Looked at afterwards, beside seven runs of Flagger and NucFlag from HPRC's bucket, where
+           the lists had compared two: of the 853 wrong bases at which a release is one base too long
+           or too short, 557 lie at no call of any run and 39 at a call of 1,000 bases or fewer; of
+           the 969 others, 37 and 825. Of the 480 best supported, 212 lie at no call, and 211 of
+           those are of that kind.
+           Looked at afterwards: of the 76 missed surplus copies the sample's own short reads hold the
+           other assemblies' number at 59, and the package holds a segment of its own at 69, kept as an
+           anomaly of depth at 62. NA19036's further shortfall is its immunoglobulin loci (43 of its 82
+           stretches; outside them 34 of 39 found). HG00733's release holds 954 bases that about half
+           of its HiFi reads hold and none of its short reads; the other four releases hold 16 to 32.
+Decision:  none on a rule or a threshold: the pilot decides nothing about them, and the verdicts stand as
+           they are. Whether part 2 runs is the maintainer's decision.
+Next:      the maintainer's decisions on part 2, on who makes the blind review of 4.2, and on what is
+           removed from the data drive. Owed by the record: the review's sheet, and the two tables of the
+           overlap with HPRC's calls. Owed by the lists: the rows for missing alleles made anew, an
+           allele a row. For the package, after the pilot: the surplus copies that it sees
+           and keeps as anomalies of depth, the label's use of the long reads, and the follow-ups of the
+           plan.
+
 ### 2026-12-07 (y): a pilot scan of 20 release-2 samples, fixed before the first run; its rehearsal
 
 Note:      written on the day, before the pre-registration was committed and before any read, assembly or
@@ -92,6 +147,14 @@ Note:      written on the day, before the pre-registration was committed and bef
            cleaned during part 1, two checks stand beside the driver, and a second pass asks the long
            reads at every qualifying place (section 7, "after a review of the method"). The faults
            found in the package are listed in the plan for a later version.
+           Added on 2026-12-22: after results of the first two samples had been seen, section 7 has an
+           entry more. The nanopore trial ran on NA19240 and is reported there, with the control that
+           limits it to a second witness where the HiFi reads answer. Two tables are added per sample
+           without a prediction: the witnesses of each listed wrong base side by side, and what only
+           part of a release's long reads hold. The list names telomere repeats, lists a labelled
+           allele where no long read holds the release's sequence, and gives a sample without parents
+           its other assemblies as a witness. No rule, threshold or prediction changed, and no declared
+           script or table. The result of part 1 comes with its record.
 Question:  the third step of the review (`UPDATE_2026-11-16.md`; D6, D9): do the thresholds of commit 1465496
            and the label of 0.1.1 hold on people they were not made or tested on, how many issues of each
            class does a release carry, and what do the release's own long reads hold at them?

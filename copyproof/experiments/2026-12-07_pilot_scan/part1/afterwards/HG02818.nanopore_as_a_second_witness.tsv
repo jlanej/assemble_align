@@ -1,0 +1,78 @@
+sample	chemistry	kind	the_places	witness	around_it	places	nanopore_carried	nanopore_not_carried	nanopore_unclear	without_a_nanopore_answer	median_hifi_reads_over	median_nanopore_reads_over
+HG02818	R1041	asked	every place asked at which the HiFi reads carry the release's k-mers	asked	every	1089	939	104	46	0	19.0	30.0
+HG02818	R1041	asked	every place asked at which the HiFi reads carry the release's k-mers	asked	none of these	225	179	40	6	0	18.0	30.0
+HG02818	R1041	asked	every place asked at which the HiFi reads carry the release's k-mers	asked	a short repeat of 12 bases or more	132	109	22	1	0	21.0	31.0
+HG02818	R1041	asked	every place asked at which the HiFi reads carry the release's k-mers	asked	a run of 8 or more of one base	712	640	34	38	0	19.0	29.0
+HG02818	R1041	asked	every place asked at which the HiFi reads carry the release's k-mers	asked	telomere repeats	20	11	8	1	0	10.0	29.5
+HG02818	R1041	asked	every place asked at which the HiFi reads do not carry them	asked	every	717	41	656	20	0	10.0	36.0
+HG02818	R1041	asked	every place asked at which the HiFi reads do not carry them	asked	none of these	317	17	287	13	0	7.0	48.0
+HG02818	R1041	asked	every place asked at which the HiFi reads do not carry them	asked	a short repeat of 12 bases or more	301	15	282	4	0	17.0	32.0
+HG02818	R1041	asked	every place asked at which the HiFi reads do not carry them	asked	a run of 8 or more of one base	37	9	27	1	0	15.0	30.0
+HG02818	R1041	asked	every place asked at which the HiFi reads do not carry them	asked	telomere repeats	62	0	60	2	0	12.0	31.0
+HG02818	R1041	asked	every place asked at which the HiFi reads cannot say	asked	every	2763	129	2258	376	0	2.0	31.0
+HG02818	R1041	asked	every place asked at which the HiFi reads cannot say	asked	none of these	2098	85	1791	222	0	2.0	32.0
+HG02818	R1041	asked	every place asked at which the HiFi reads cannot say	asked	a short repeat of 12 bases or more	403	20	339	44	0	2.0	33.0
+HG02818	R1041	asked	every place asked at which the HiFi reads cannot say	asked	a run of 8 or more of one base	130	23	84	23	0	2.0	30.0
+HG02818	R1041	asked	every place asked at which the HiFi reads cannot say	asked	telomere repeats	132	1	44	87	0	1.0	0.0
+HG02818	R1041	real	taken as real: the HiFi reads carry them and a parent's reads hold them	asked	every	564	545	9	10	0	21.0	30.0
+HG02818	R1041	real	taken as real: the HiFi reads carry them and a parent's reads hold them	asked	none of these	139	137	1	1	0	21.0	30.0
+HG02818	R1041	real	taken as real: the HiFi reads carry them and a parent's reads hold them	asked	a short repeat of 12 bases or more	81	80	1	0	0	21.0	31.0
+HG02818	R1041	real	taken as real: the HiFi reads carry them and a parent's reads hold them	asked	a run of 8 or more of one base	338	323	6	9	0	21.0	29.0
+HG02818	R1041	real	taken as real: the HiFi reads carry them and a parent's reads hold them	asked	telomere repeats	6	5	1	0	0	8.5	33.5
+HG02818	R1041	real	taken as real: the HiFi reads carry them and the other assemblies hold them	asked	every	681	640	25	16	0	20.0	29.0
+HG02818	R1041	real	taken as real: the HiFi reads carry them and the other assemblies hold them	asked	none of these	147	144	3	0	0	21.0	30.0
+HG02818	R1041	real	taken as real: the HiFi reads carry them and the other assemblies hold them	asked	a short repeat of 12 bases or more	105	99	6	0	0	21.0	31.0
+HG02818	R1041	real	taken as real: the HiFi reads carry them and the other assemblies hold them	asked	a run of 8 or more of one base	417	392	10	15	0	20.0	29.0
+HG02818	R1041	real	taken as real: the HiFi reads carry them and the other assemblies hold them	asked	telomere repeats	12	5	6	1	0	11.0	29.5
+HG02818	R1041	real	taken as real: the HiFi reads carry them, and a parent's reads and the other assemblies hold them	asked	every	480	470	4	6	0	21.0	30.0
+HG02818	R1041	real	taken as real: the HiFi reads carry them, and a parent's reads and the other assemblies hold them	asked	none of these	135	135	0	0	0	21.0	30.0
+HG02818	R1041	real	taken as real: the HiFi reads carry them, and a parent's reads and the other assemblies hold them	asked	a short repeat of 12 bases or more	79	79	0	0	0	21.0	31.0
+HG02818	R1041	real	taken as real: the HiFi reads carry them, and a parent's reads and the other assemblies hold them	asked	a run of 8 or more of one base	262	253	3	6	0	21.0	29.0
+HG02818	R1041	real	taken as real: the HiFi reads carry them, and a parent's reads and the other assemblies hold them	asked	telomere repeats	4	3	1	0	0	11.5	25.5
+HG02818	R1041	thin	taken as real where the HiFi reads cannot say: a parent's reads hold them	asked	every	30	7	14	9	0	2.0	19.0
+HG02818	R1041	thin	taken as real where the HiFi reads cannot say: a parent's reads hold them	asked	none of these	18	5	9	4	0	1.0	14.5
+HG02818	R1041	thin	taken as real where the HiFi reads cannot say: a parent's reads hold them	asked	a short repeat of 12 bases or more	3	0	2	1	0	3.0	53.0
+HG02818	R1041	thin	taken as real where the HiFi reads cannot say: a parent's reads hold them	asked	a run of 8 or more of one base	3	1	2	0	0	3.0	30.0
+HG02818	R1041	thin	taken as real where the HiFi reads cannot say: a parent's reads hold them	asked	telomere repeats	6	1	1	4	0	2.0	5.0
+HG02818	R1041	thin	taken as real where the HiFi reads cannot say: the other assemblies hold them	asked	every	68	13	29	26	0	2.0	16.5
+HG02818	R1041	thin	taken as real where the HiFi reads cannot say: the other assemblies hold them	asked	none of these	16	2	14	0	0	2.0	33.5
+HG02818	R1041	thin	taken as real where the HiFi reads cannot say: the other assemblies hold them	asked	a short repeat of 12 bases or more	14	8	5	1	0	2.0	43.5
+HG02818	R1041	thin	taken as real where the HiFi reads cannot say: the other assemblies hold them	asked	a run of 8 or more of one base	3	2	1	0	0	3.0	27.0
+HG02818	R1041	thin	taken as real where the HiFi reads cannot say: the other assemblies hold them	asked	telomere repeats	35	1	9	25	0	1.0	1.0
+HG02818	R1041	listed	a listed wrong base	asked	every	498	21	464	13	0	10.0	36.0
+HG02818	R1041	listed	a listed wrong base	asked	none of these	233	9	213	11	0	7.0	46.0
+HG02818	R1041	listed	a listed wrong base	asked	a short repeat of 12 bases or more	201	8	192	1	0	17.0	34.0
+HG02818	R1041	listed	a listed wrong base	asked	a run of 8 or more of one base	21	4	17	0	0	15.0	30.0
+HG02818	R1041	listed	a listed wrong base	asked	telomere repeats	43	0	42	1	0	12.0	31.0
+HG02818	R1041	listed	a listed wrong base in ordinary sequence	asked	every	217	8	208	1	0	17.0	31.0
+HG02818	R1041	listed	a listed wrong base in ordinary sequence	asked	none of these	77	1	75	1	0	8.0	32.0
+HG02818	R1041	listed	a listed wrong base in ordinary sequence	asked	a short repeat of 12 bases or more	124	4	120	0	0	20.0	31.0
+HG02818	R1041	listed	a listed wrong base in ordinary sequence	asked	a run of 8 or more of one base	16	3	13	0	0	13.5	30.0
+HG02818	R1041	listed	a listed wrong base with the fullest support	asked	every	70	2	68	0	0	17.0	30.0
+HG02818	R1041	listed	a listed wrong base with the fullest support	asked	none of these	31	0	31	0	0	9.0	29.0
+HG02818	R1041	listed	a listed wrong base with the fullest support	asked	a short repeat of 12 bases or more	35	0	35	0	0	20.0	31.0
+HG02818	R1041	listed	a listed wrong base with the fullest support	asked	a run of 8 or more of one base	4	2	2	0	0	13.0	32.5
+HG02818	R1041	part	a place with a base that part of the cells behind the long reads carry	asked	every	17	16	1	0	0	18.0	31.0
+HG02818	R1041	part	a place with a base that part of the cells behind the long reads carry	asked	none of these	11	11	0	0	0	18.0	31.0
+HG02818	R1041	part	a place with a base that part of the cells behind the long reads carry	asked	a short repeat of 12 bases or more	2	2	0	0	0	22.5	23.0
+HG02818	R1041	part	a place with a base that part of the cells behind the long reads carry	asked	a run of 8 or more of one base	4	3	1	0	0	19.0	34.5
+HG02818	R1041	part	a place with a length that part of the long reads hold	asked	every	208	157	35	16	0	18.0	30.0
+HG02818	R1041	part	a place with a length that part of the long reads hold	asked	none of these	6	5	1	0	0	10.0	28.5
+HG02818	R1041	part	a place with a length that part of the long reads hold	asked	a short repeat of 12 bases or more	28	12	15	1	0	23.5	30.0
+HG02818	R1041	part	a place with a length that part of the long reads hold	asked	a run of 8 or more of one base	172	140	17	15	0	17.5	30.0
+HG02818	R1041	part	a place with a length that part of the long reads hold	asked	telomere repeats	2	0	2	0	0	29.0	35.5
+HG02818	R1041	part	a place with a version that a few long reads hold against nearly all the others	asked	every	28	15	12	1	0	23.0	32.5
+HG02818	R1041	part	a place with a version that a few long reads hold against nearly all the others	asked	none of these	17	9	7	1	0	23.0	32.0
+HG02818	R1041	part	a place with a version that a few long reads hold against nearly all the others	asked	a short repeat of 12 bases or more	2	1	1	0	0	26.0	34.0
+HG02818	R1041	part	a place with a version that a few long reads hold against nearly all the others	asked	a run of 8 or more of one base	6	5	1	0	0	23.0	30.5
+HG02818	R1041	part	a place with a version that a few long reads hold against nearly all the others	asked	telomere repeats	3	0	3	0	0	14.0	33.0
+HG02818	R1041	part	a place with in a parent's reads too	asked	every	305	280	9	16	0	19.0	29.0
+HG02818	R1041	part	a place with in a parent's reads too	asked	none of these	6	6	0	0	0	20.5	23.5
+HG02818	R1041	part	a place with in a parent's reads too	asked	a short repeat of 12 bases or more	9	8	1	0	0	21.0	30.0
+HG02818	R1041	part	a place with in a parent's reads too	asked	a run of 8 or more of one base	287	264	7	16	0	19.0	29.0
+HG02818	R1041	part	a place with in a parent's reads too	asked	telomere repeats	3	2	1	0	0	14.0	23.0
+HG02818	R1041	part	a place with too few long reads there to say	asked	every	88	48	35	5	0	6.0	28.0
+HG02818	R1041	part	a place with too few long reads there to say	asked	none of these	35	12	21	2	0	5.0	31.0
+HG02818	R1041	part	a place with too few long reads there to say	asked	a short repeat of 12 bases or more	8	3	5	0	0	5.5	24.5
+HG02818	R1041	part	a place with too few long reads there to say	asked	a run of 8 or more of one base	38	31	5	2	0	6.5	28.0
+HG02818	R1041	part	a place with too few long reads there to say	asked	telomere repeats	7	2	4	1	0	7.0	25.0

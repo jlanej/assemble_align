@@ -1,0 +1,541 @@
+sample	run	tool	version	reads	track	compared_by_the_list	rule	class	label	places	findings
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	as listed	every class	any label	10	10
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	as listed	every class	Col	4	4
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	as listed	every class	Dup	4	4
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	as listed	every class	Err	2	2
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	as listed	BASE_ERROR	any label	6	6
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	as listed	BASE_ERROR	Col	4	4
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	as listed	BASE_ERROR	Dup	2	2
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	as listed	EXPANSION	any label	4	4
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	as listed	EXPANSION	Dup	2	2
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	as listed	EXPANSION	Err	2	2
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	within 1 base	every class	any label	10	10
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	within 1 base	every class	Col	4	4
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	within 1 base	every class	Dup	4	4
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	within 1 base	every class	Err	2	2
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	within 1 base	BASE_ERROR	any label	6	6
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	within 1 base	BASE_ERROR	Col	4	4
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	within 1 base	BASE_ERROR	Dup	2	2
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	within 1 base	EXPANSION	any label	4	4
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	within 1 base	EXPANSION	Dup	2	2
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	within 1 base	EXPANSION	Err	2	2
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	within 30 bases	every class	any label	10	10
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	within 30 bases	every class	Col	4	4
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	within 30 bases	every class	Dup	4	4
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	within 30 bases	every class	Err	2	2
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	within 30 bases	BASE_ERROR	any label	6	6
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	within 30 bases	BASE_ERROR	Col	4	4
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	within 30 bases	BASE_ERROR	Dup	2	2
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	within 30 bases	EXPANSION	any label	4	4
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	within 30 bases	EXPANSION	Dup	2	2
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	within 30 bases	EXPANSION	Err	2	2
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	as listed	every class	any label	98	97
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	as listed	every class	COLLAPSE_OTHER	11	11
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	as listed	every class	COLLAPSE_VAR	3	3
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	as listed	every class	MISJOIN	86	85
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	as listed	BASE_ERROR	any label	79	79
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	as listed	BASE_ERROR	COLLAPSE_OTHER	9	9
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	as listed	BASE_ERROR	COLLAPSE_VAR	3	3
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	as listed	BASE_ERROR	MISJOIN	69	69
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	as listed	EXPANSION	any label	8	8
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	as listed	EXPANSION	MISJOIN	8	8
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	as listed	FALSE_JOIN	any label	1	1
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	as listed	FALSE_JOIN	MISJOIN	1	1
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	as listed	MISSING_ALLELE	any label	5	4
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	as listed	MISSING_ALLELE	MISJOIN	5	4
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	as listed	MISSING_HAPLOTYPE	any label	4	4
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	as listed	MISSING_HAPLOTYPE	COLLAPSE_OTHER	2	2
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	as listed	MISSING_HAPLOTYPE	MISJOIN	2	2
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	as listed	UNSUPPORTED	any label	1	1
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	as listed	UNSUPPORTED	MISJOIN	1	1
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 1 base	every class	any label	98	97
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 1 base	every class	COLLAPSE_OTHER	11	11
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 1 base	every class	COLLAPSE_VAR	3	3
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 1 base	every class	MISJOIN	86	85
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 1 base	BASE_ERROR	any label	79	79
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 1 base	BASE_ERROR	COLLAPSE_OTHER	9	9
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 1 base	BASE_ERROR	COLLAPSE_VAR	3	3
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 1 base	BASE_ERROR	MISJOIN	69	69
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 1 base	EXPANSION	any label	8	8
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 1 base	EXPANSION	MISJOIN	8	8
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 1 base	FALSE_JOIN	any label	1	1
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 1 base	FALSE_JOIN	MISJOIN	1	1
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 1 base	MISSING_ALLELE	any label	5	4
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 1 base	MISSING_ALLELE	MISJOIN	5	4
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 1 base	MISSING_HAPLOTYPE	any label	4	4
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 1 base	MISSING_HAPLOTYPE	COLLAPSE_OTHER	2	2
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 1 base	MISSING_HAPLOTYPE	MISJOIN	2	2
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 1 base	UNSUPPORTED	any label	1	1
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 1 base	UNSUPPORTED	MISJOIN	1	1
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 30 bases	every class	any label	98	97
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 30 bases	every class	COLLAPSE_OTHER	11	11
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 30 bases	every class	COLLAPSE_VAR	3	3
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 30 bases	every class	MISJOIN	86	85
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 30 bases	BASE_ERROR	any label	79	79
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 30 bases	BASE_ERROR	COLLAPSE_OTHER	9	9
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 30 bases	BASE_ERROR	COLLAPSE_VAR	3	3
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 30 bases	BASE_ERROR	MISJOIN	69	69
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 30 bases	EXPANSION	any label	8	8
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 30 bases	EXPANSION	MISJOIN	8	8
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 30 bases	FALSE_JOIN	any label	1	1
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 30 bases	FALSE_JOIN	MISJOIN	1	1
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 30 bases	MISSING_ALLELE	any label	5	4
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 30 bases	MISSING_ALLELE	MISJOIN	5	4
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 30 bases	MISSING_HAPLOTYPE	any label	4	4
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 30 bases	MISSING_HAPLOTYPE	COLLAPSE_OTHER	2	2
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 30 bases	MISSING_HAPLOTYPE	MISJOIN	2	2
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 30 bases	UNSUPPORTED	any label	1	1
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	within 30 bases	UNSUPPORTED	MISJOIN	1	1
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	as listed	every class	any label	23	23
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	as listed	every class	Col	4	4
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	as listed	every class	Dup	19	19
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	as listed	every class	Err	2	2
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	as listed	BASE_ERROR	any label	15	15
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	as listed	BASE_ERROR	Col	4	4
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	as listed	BASE_ERROR	Dup	11	11
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	as listed	EXPANSION	any label	7	7
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	as listed	EXPANSION	Dup	7	7
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	as listed	EXPANSION	Err	2	2
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	as listed	MISSING_HAPLOTYPE	any label	1	1
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	as listed	MISSING_HAPLOTYPE	Dup	1	1
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 1 base	every class	any label	23	23
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 1 base	every class	Col	4	4
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 1 base	every class	Dup	19	19
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 1 base	every class	Err	2	2
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 1 base	BASE_ERROR	any label	15	15
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 1 base	BASE_ERROR	Col	4	4
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 1 base	BASE_ERROR	Dup	11	11
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 1 base	EXPANSION	any label	7	7
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 1 base	EXPANSION	Dup	7	7
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 1 base	EXPANSION	Err	2	2
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 1 base	MISSING_HAPLOTYPE	any label	1	1
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 1 base	MISSING_HAPLOTYPE	Dup	1	1
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 30 bases	every class	any label	23	23
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 30 bases	every class	Col	4	4
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 30 bases	every class	Dup	19	19
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 30 bases	every class	Err	2	2
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 30 bases	BASE_ERROR	any label	15	15
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 30 bases	BASE_ERROR	Col	4	4
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 30 bases	BASE_ERROR	Dup	11	11
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 30 bases	EXPANSION	any label	7	7
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 30 bases	EXPANSION	Dup	7	7
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 30 bases	EXPANSION	Err	2	2
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 30 bases	MISSING_HAPLOTYPE	any label	1	1
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	within 30 bases	MISSING_HAPLOTYPE	Dup	1	1
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	as listed	every class	any label	43	43
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	as listed	every class	Col	28	28
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	as listed	every class	Dup	13	13
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	as listed	every class	Err	3	3
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	as listed	BASE_ERROR	any label	30	30
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	as listed	BASE_ERROR	Col	23	23
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	as listed	BASE_ERROR	Dup	7	7
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	as listed	EXPANSION	any label	8	8
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	as listed	EXPANSION	Col	1	1
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	as listed	EXPANSION	Dup	5	5
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	as listed	EXPANSION	Err	3	3
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	as listed	FALSE_JOIN	any label	2	2
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	as listed	FALSE_JOIN	Col	2	2
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	as listed	MISSING_ALLELE	any label	1	1
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	as listed	MISSING_ALLELE	Col	1	1
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	as listed	MISSING_HAPLOTYPE	any label	2	2
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	as listed	MISSING_HAPLOTYPE	Col	1	1
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	as listed	MISSING_HAPLOTYPE	Dup	1	1
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 1 base	every class	any label	43	43
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 1 base	every class	Col	28	28
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 1 base	every class	Dup	13	13
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 1 base	every class	Err	3	3
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 1 base	BASE_ERROR	any label	30	30
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 1 base	BASE_ERROR	Col	23	23
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 1 base	BASE_ERROR	Dup	7	7
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 1 base	EXPANSION	any label	8	8
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 1 base	EXPANSION	Col	1	1
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 1 base	EXPANSION	Dup	5	5
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 1 base	EXPANSION	Err	3	3
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 1 base	FALSE_JOIN	any label	2	2
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 1 base	FALSE_JOIN	Col	2	2
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 1 base	MISSING_ALLELE	any label	1	1
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 1 base	MISSING_ALLELE	Col	1	1
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 1 base	MISSING_HAPLOTYPE	any label	2	2
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 1 base	MISSING_HAPLOTYPE	Col	1	1
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 1 base	MISSING_HAPLOTYPE	Dup	1	1
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 30 bases	every class	any label	43	43
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 30 bases	every class	Col	28	28
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 30 bases	every class	Dup	13	13
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 30 bases	every class	Err	3	3
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 30 bases	BASE_ERROR	any label	30	30
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 30 bases	BASE_ERROR	Col	23	23
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 30 bases	BASE_ERROR	Dup	7	7
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 30 bases	EXPANSION	any label	8	8
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 30 bases	EXPANSION	Col	1	1
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 30 bases	EXPANSION	Dup	5	5
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 30 bases	EXPANSION	Err	3	3
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 30 bases	FALSE_JOIN	any label	2	2
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 30 bases	FALSE_JOIN	Col	2	2
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 30 bases	MISSING_ALLELE	any label	1	1
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 30 bases	MISSING_ALLELE	Col	1	1
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 30 bases	MISSING_HAPLOTYPE	any label	2	2
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 30 bases	MISSING_HAPLOTYPE	Col	1	1
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	within 30 bases	MISSING_HAPLOTYPE	Dup	1	1
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	as listed	every class	any label	24	24
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	as listed	every class	Col	4	4
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	as listed	every class	Dup	20	20
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	as listed	every class	Err	1	1
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	as listed	BASE_ERROR	any label	15	15
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	as listed	BASE_ERROR	Col	4	4
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	as listed	BASE_ERROR	Dup	11	11
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	as listed	EXPANSION	any label	8	8
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	as listed	EXPANSION	Dup	8	8
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	as listed	EXPANSION	Err	1	1
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	as listed	MISSING_HAPLOTYPE	any label	1	1
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	as listed	MISSING_HAPLOTYPE	Dup	1	1
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 1 base	every class	any label	24	24
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 1 base	every class	Col	4	4
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 1 base	every class	Dup	20	20
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 1 base	every class	Err	1	1
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 1 base	BASE_ERROR	any label	15	15
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 1 base	BASE_ERROR	Col	4	4
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 1 base	BASE_ERROR	Dup	11	11
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 1 base	EXPANSION	any label	8	8
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 1 base	EXPANSION	Dup	8	8
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 1 base	EXPANSION	Err	1	1
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 1 base	MISSING_HAPLOTYPE	any label	1	1
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 1 base	MISSING_HAPLOTYPE	Dup	1	1
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 30 bases	every class	any label	24	24
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 30 bases	every class	Col	4	4
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 30 bases	every class	Dup	20	20
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 30 bases	every class	Err	1	1
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 30 bases	BASE_ERROR	any label	15	15
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 30 bases	BASE_ERROR	Col	4	4
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 30 bases	BASE_ERROR	Dup	11	11
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 30 bases	EXPANSION	any label	8	8
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 30 bases	EXPANSION	Dup	8	8
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 30 bases	EXPANSION	Err	1	1
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 30 bases	MISSING_HAPLOTYPE	any label	1	1
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	within 30 bases	MISSING_HAPLOTYPE	Dup	1	1
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	as listed	every class	any label	42	42
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	as listed	every class	Col	33	33
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	as listed	every class	Dup	9	9
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	as listed	BASE_ERROR	any label	35	35
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	as listed	BASE_ERROR	Col	29	29
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	as listed	BASE_ERROR	Dup	6	6
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	as listed	EXPANSION	any label	2	2
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	as listed	EXPANSION	Dup	2	2
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	as listed	FALSE_JOIN	any label	2	2
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	as listed	FALSE_JOIN	Col	2	2
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	as listed	MISSING_ALLELE	any label	1	1
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	as listed	MISSING_ALLELE	Col	1	1
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	as listed	MISSING_HAPLOTYPE	any label	2	2
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	as listed	MISSING_HAPLOTYPE	Col	1	1
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	as listed	MISSING_HAPLOTYPE	Dup	1	1
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 1 base	every class	any label	42	42
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 1 base	every class	Col	33	33
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 1 base	every class	Dup	9	9
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 1 base	BASE_ERROR	any label	35	35
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 1 base	BASE_ERROR	Col	29	29
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 1 base	BASE_ERROR	Dup	6	6
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 1 base	EXPANSION	any label	2	2
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 1 base	EXPANSION	Dup	2	2
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 1 base	FALSE_JOIN	any label	2	2
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 1 base	FALSE_JOIN	Col	2	2
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 1 base	MISSING_ALLELE	any label	1	1
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 1 base	MISSING_ALLELE	Col	1	1
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 1 base	MISSING_HAPLOTYPE	any label	2	2
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 1 base	MISSING_HAPLOTYPE	Col	1	1
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 1 base	MISSING_HAPLOTYPE	Dup	1	1
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 30 bases	every class	any label	42	42
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 30 bases	every class	Col	33	33
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 30 bases	every class	Dup	9	9
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 30 bases	BASE_ERROR	any label	35	35
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 30 bases	BASE_ERROR	Col	29	29
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 30 bases	BASE_ERROR	Dup	6	6
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 30 bases	EXPANSION	any label	2	2
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 30 bases	EXPANSION	Dup	2	2
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 30 bases	FALSE_JOIN	any label	2	2
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 30 bases	FALSE_JOIN	Col	2	2
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 30 bases	MISSING_ALLELE	any label	1	1
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 30 bases	MISSING_ALLELE	Col	1	1
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 30 bases	MISSING_HAPLOTYPE	any label	2	2
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 30 bases	MISSING_HAPLOTYPE	Col	1	1
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	within 30 bases	MISSING_HAPLOTYPE	Dup	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	every class	any label	155	144
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	every class	collapse	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	every class	deletion	32	31
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	every class	dinucleotide	21	20
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	every class	false_dup	10	10
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	every class	het_mismap	67	60
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	every class	homopolymer	11	11
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	every class	insertion	29	28
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	every class	misjoin	8	8
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	every class	mismatch	18	18
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	every class	simple_repeat	20	20
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	every class	softclip	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	BASE_ERROR	any label	110	110
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	BASE_ERROR	collapse	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	BASE_ERROR	deletion	28	28
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	BASE_ERROR	dinucleotide	14	14
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	BASE_ERROR	false_dup	3	3
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	BASE_ERROR	het_mismap	40	40
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	BASE_ERROR	homopolymer	9	9
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	BASE_ERROR	insertion	24	24
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	BASE_ERROR	misjoin	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	BASE_ERROR	mismatch	9	9
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	BASE_ERROR	simple_repeat	16	16
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	COLLAPSE	any label	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	COLLAPSE	dinucleotide	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	EXPANSION	any label	8	8
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	EXPANSION	dinucleotide	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	EXPANSION	false_dup	7	7
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	EXPANSION	het_mismap	3	3
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	EXPANSION	homopolymer	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	EXPANSION	misjoin	3	3
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	EXPANSION	mismatch	5	5
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	FALSE_JOIN	any label	3	3
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	FALSE_JOIN	het_mismap	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	FALSE_JOIN	insertion	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	FALSE_JOIN	misjoin	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	FALSE_JOIN	softclip	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	MISSING_ALLELE	any label	28	17
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	MISSING_ALLELE	deletion	2	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	MISSING_ALLELE	dinucleotide	2	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	MISSING_ALLELE	het_mismap	18	11
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	MISSING_ALLELE	insertion	2	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	MISSING_ALLELE	misjoin	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	MISSING_ALLELE	mismatch	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	MISSING_ALLELE	simple_repeat	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	MISSING_HAPLOTYPE	any label	4	4
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	MISSING_HAPLOTYPE	deletion	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	MISSING_HAPLOTYPE	dinucleotide	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	MISSING_HAPLOTYPE	het_mismap	4	4
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	MISSING_HAPLOTYPE	insertion	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	MISSING_HAPLOTYPE	mismatch	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	MISSING_HAPLOTYPE	simple_repeat	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	UNSUPPORTED	any label	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	UNSUPPORTED	deletion	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	UNSUPPORTED	het_mismap	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	UNSUPPORTED	insertion	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	UNSUPPORTED	misjoin	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	UNSUPPORTED	mismatch	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	as listed	UNSUPPORTED	softclip	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	every class	any label	163	150
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	every class	collapse	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	every class	deletion	32	31
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	every class	dinucleotide	21	20
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	every class	false_dup	10	10
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	every class	het_mismap	73	64
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	every class	homopolymer	11	11
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	every class	insertion	29	28
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	every class	misjoin	8	8
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	every class	mismatch	20	20
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	every class	simple_repeat	20	20
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	every class	softclip	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	BASE_ERROR	any label	110	110
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	BASE_ERROR	collapse	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	BASE_ERROR	deletion	28	28
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	BASE_ERROR	dinucleotide	14	14
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	BASE_ERROR	false_dup	3	3
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	BASE_ERROR	het_mismap	40	40
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	BASE_ERROR	homopolymer	9	9
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	BASE_ERROR	insertion	24	24
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	BASE_ERROR	misjoin	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	BASE_ERROR	mismatch	9	9
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	BASE_ERROR	simple_repeat	16	16
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	COLLAPSE	any label	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	COLLAPSE	dinucleotide	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	EXPANSION	any label	8	8
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	EXPANSION	dinucleotide	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	EXPANSION	false_dup	7	7
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	EXPANSION	het_mismap	3	3
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	EXPANSION	homopolymer	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	EXPANSION	misjoin	3	3
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	EXPANSION	mismatch	5	5
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	FALSE_JOIN	any label	3	3
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	FALSE_JOIN	het_mismap	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	FALSE_JOIN	insertion	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	FALSE_JOIN	misjoin	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	FALSE_JOIN	softclip	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	MISSING_ALLELE	any label	36	23
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	MISSING_ALLELE	deletion	2	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	MISSING_ALLELE	dinucleotide	2	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	MISSING_ALLELE	het_mismap	24	15
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	MISSING_ALLELE	insertion	2	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	MISSING_ALLELE	misjoin	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	MISSING_ALLELE	mismatch	4	4
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	MISSING_ALLELE	simple_repeat	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	MISSING_HAPLOTYPE	any label	4	4
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	MISSING_HAPLOTYPE	deletion	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	MISSING_HAPLOTYPE	dinucleotide	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	MISSING_HAPLOTYPE	het_mismap	4	4
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	MISSING_HAPLOTYPE	insertion	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	MISSING_HAPLOTYPE	mismatch	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	MISSING_HAPLOTYPE	simple_repeat	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	UNSUPPORTED	any label	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	UNSUPPORTED	deletion	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	UNSUPPORTED	het_mismap	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	UNSUPPORTED	insertion	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	UNSUPPORTED	misjoin	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	UNSUPPORTED	mismatch	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 1 base	UNSUPPORTED	softclip	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	every class	any label	164	151
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	every class	collapse	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	every class	deletion	33	32
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	every class	dinucleotide	24	23
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	every class	false_dup	10	10
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	every class	het_mismap	75	66
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	every class	homopolymer	11	11
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	every class	insertion	31	30
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	every class	misjoin	9	9
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	every class	mismatch	21	21
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	every class	simple_repeat	20	20
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	every class	softclip	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	BASE_ERROR	any label	111	111
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	BASE_ERROR	collapse	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	BASE_ERROR	deletion	29	29
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	BASE_ERROR	dinucleotide	16	16
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	BASE_ERROR	false_dup	3	3
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	BASE_ERROR	het_mismap	42	42
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	BASE_ERROR	homopolymer	9	9
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	BASE_ERROR	insertion	26	26
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	BASE_ERROR	misjoin	3	3
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	BASE_ERROR	mismatch	10	10
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	BASE_ERROR	simple_repeat	16	16
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	COLLAPSE	any label	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	COLLAPSE	dinucleotide	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	EXPANSION	any label	8	8
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	EXPANSION	dinucleotide	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	EXPANSION	false_dup	7	7
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	EXPANSION	het_mismap	3	3
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	EXPANSION	homopolymer	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	EXPANSION	misjoin	3	3
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	EXPANSION	mismatch	5	5
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	FALSE_JOIN	any label	3	3
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	FALSE_JOIN	het_mismap	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	FALSE_JOIN	insertion	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	FALSE_JOIN	misjoin	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	FALSE_JOIN	softclip	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	MISSING_ALLELE	any label	36	23
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	MISSING_ALLELE	deletion	2	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	MISSING_ALLELE	dinucleotide	3	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	MISSING_ALLELE	het_mismap	24	15
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	MISSING_ALLELE	insertion	2	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	MISSING_ALLELE	misjoin	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	MISSING_ALLELE	mismatch	4	4
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	MISSING_ALLELE	simple_repeat	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	MISSING_HAPLOTYPE	any label	4	4
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	MISSING_HAPLOTYPE	deletion	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	MISSING_HAPLOTYPE	dinucleotide	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	MISSING_HAPLOTYPE	het_mismap	4	4
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	MISSING_HAPLOTYPE	insertion	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	MISSING_HAPLOTYPE	mismatch	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	MISSING_HAPLOTYPE	simple_repeat	2	2
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	UNSUPPORTED	any label	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	UNSUPPORTED	deletion	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	UNSUPPORTED	het_mismap	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	UNSUPPORTED	insertion	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	UNSUPPORTED	misjoin	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	UNSUPPORTED	mismatch	1	1
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	within 30 bases	UNSUPPORTED	softclip	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	every class	any label	30	30
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	every class	collapse	7	7
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	every class	deletion	7	7
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	every class	dinucleotide	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	every class	false_dup	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	every class	het_mismap	3	3
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	every class	insertion	7	7
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	every class	misjoin	4	4
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	every class	simple_repeat	2	2
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	every class	softclip	4	4
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	BASE_ERROR	any label	19	19
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	BASE_ERROR	collapse	6	6
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	BASE_ERROR	deletion	5	5
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	BASE_ERROR	het_mismap	2	2
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	BASE_ERROR	insertion	6	6
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	EXPANSION	any label	7	7
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	EXPANSION	collapse	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	EXPANSION	false_dup	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	EXPANSION	het_mismap	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	EXPANSION	insertion	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	EXPANSION	misjoin	2	2
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	EXPANSION	softclip	2	2
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	FALSE_JOIN	any label	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	FALSE_JOIN	dinucleotide	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	FALSE_JOIN	misjoin	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	FALSE_JOIN	softclip	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	MISSING_ALLELE	any label	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	MISSING_ALLELE	simple_repeat	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	MISSING_HAPLOTYPE	any label	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	MISSING_HAPLOTYPE	deletion	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	UNSUPPORTED	any label	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	UNSUPPORTED	deletion	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	UNSUPPORTED	misjoin	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	UNSUPPORTED	simple_repeat	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	as listed	UNSUPPORTED	softclip	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	every class	any label	30	30
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	every class	collapse	7	7
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	every class	deletion	7	7
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	every class	dinucleotide	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	every class	false_dup	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	every class	het_mismap	3	3
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	every class	insertion	7	7
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	every class	misjoin	4	4
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	every class	simple_repeat	2	2
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	every class	softclip	4	4
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	BASE_ERROR	any label	19	19
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	BASE_ERROR	collapse	6	6
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	BASE_ERROR	deletion	5	5
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	BASE_ERROR	het_mismap	2	2
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	BASE_ERROR	insertion	6	6
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	EXPANSION	any label	7	7
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	EXPANSION	collapse	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	EXPANSION	false_dup	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	EXPANSION	het_mismap	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	EXPANSION	insertion	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	EXPANSION	misjoin	2	2
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	EXPANSION	softclip	2	2
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	FALSE_JOIN	any label	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	FALSE_JOIN	dinucleotide	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	FALSE_JOIN	misjoin	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	FALSE_JOIN	softclip	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	MISSING_ALLELE	any label	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	MISSING_ALLELE	simple_repeat	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	MISSING_HAPLOTYPE	any label	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	MISSING_HAPLOTYPE	deletion	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	UNSUPPORTED	any label	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	UNSUPPORTED	deletion	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	UNSUPPORTED	misjoin	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	UNSUPPORTED	simple_repeat	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 1 base	UNSUPPORTED	softclip	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	every class	any label	30	30
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	every class	collapse	7	7
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	every class	deletion	7	7
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	every class	dinucleotide	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	every class	false_dup	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	every class	het_mismap	3	3
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	every class	insertion	7	7
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	every class	misjoin	4	4
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	every class	simple_repeat	2	2
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	every class	softclip	4	4
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	BASE_ERROR	any label	19	19
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	BASE_ERROR	collapse	6	6
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	BASE_ERROR	deletion	5	5
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	BASE_ERROR	het_mismap	2	2
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	BASE_ERROR	insertion	6	6
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	EXPANSION	any label	7	7
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	EXPANSION	collapse	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	EXPANSION	false_dup	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	EXPANSION	het_mismap	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	EXPANSION	insertion	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	EXPANSION	misjoin	2	2
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	EXPANSION	softclip	2	2
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	FALSE_JOIN	any label	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	FALSE_JOIN	dinucleotide	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	FALSE_JOIN	misjoin	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	FALSE_JOIN	softclip	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	MISSING_ALLELE	any label	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	MISSING_ALLELE	simple_repeat	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	MISSING_HAPLOTYPE	any label	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	MISSING_HAPLOTYPE	deletion	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	UNSUPPORTED	any label	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	UNSUPPORTED	deletion	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	UNSUPPORTED	misjoin	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	UNSUPPORTED	simple_repeat	1	1
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	within 30 bases	UNSUPPORTED	softclip	1	1

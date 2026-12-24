@@ -1,0 +1,10 @@
+sample	run	judge_a	judge_b	high_confidence_copy_number_issues	confirmed_by_a	confirmed_by_b	confirmed_by_both	confirmed_by_either	assessable_discordances_of_a	found_of_a	assessable_discordances_of_b	found_of_b	assessable_discordances_of_both	found_of_both
+HG01258	the scored run	hifi_trio	ont_hifiasm	74	65	66	56	67	664	84	2971	87	210	81
+HG01258	the run with long reads	hifi_trio	ont_hifiasm	74	65	66	56	67	664	82	2971	85	210	79
+HG01258	the run with long reads, every channel counted	hifi_trio	ont_hifiasm	75	66	67	57	68	664	84	2971	87	210	81
+HG01258	the scored run	hifi_trio	ont_shasta	74	65	65	49	72	664	84	2729	80	152	69
+HG01258	the run with long reads	hifi_trio	ont_shasta	74	65	65	49	72	664	82	2729	78	152	67
+HG01258	the run with long reads, every channel counted	hifi_trio	ont_shasta	75	66	66	50	73	664	84	2729	80	152	69
+HG01258	the scored run	ont_hifiasm	ont_shasta	74	66	65	50	72	2971	87	2729	80	203	71
+HG01258	the run with long reads	ont_hifiasm	ont_shasta	74	66	65	50	72	2971	85	2729	78	203	69
+HG01258	the run with long reads, every channel counted	ont_hifiasm	ont_shasta	75	67	66	51	73	2971	87	2729	80	203	71

@@ -1,0 +1,28 @@
+sample	score	what	predicted	found	share	p_lower_one_sided	holds
+HG00733	1	high-confidence copy-number issues confirmed by both other assemblies	74 of 119	32 of 59	0.542	0.1961	yes
+HG00733	2 gain	assessable discordances of 5 kb and more found: the other assemblies hold more (collapse)	1 of 3	5 of 17	0.294	0.6807	yes
+HG00733	2 loss	assessable discordances of 5 kb and more found: the other assemblies hold fewer (surplus copy)	117 of 127	42 of 52	0.808	0.0303	no
+HG00733	3a	planted false duplications found, from 5 kb	46 of 47	45 of 48	0.938	0.3165	yes
+HG00733	3b	planted deletions found as a collapse on the homologue, from 5 kb	25 of 28	27 of 29	0.931	0.8347	yes
+HG00733	3c	planted deleted or overwritten stretches found as a missing haplotype, from 5 kb	34 of 40	37 of 41	0.902	0.8542	yes
+HG00733	3d	planted swaps found as a phase switch	7 of 12	9 of 12	0.75	0.9035	yes
+HG02818	1	high-confidence copy-number issues confirmed by both other assemblies	74 of 119	66 of 87	0.759	0.9877	yes
+HG02818	2 gain	assessable discordances of 5 kb and more found: the other assemblies hold more (collapse)	1 of 3	9 of 33	0.273	0.6359	yes
+HG02818	2 loss	assessable discordances of 5 kb and more found: the other assemblies hold fewer (surplus copy)	117 of 127	87 of 114	0.763	0.0006	no
+HG02818	3a	planted false duplications found, from 5 kb	46 of 47	44 of 45	0.978	0.7418	yes
+HG02818	3b	planted deletions found as a collapse on the homologue, from 5 kb	25 of 28	28 of 28	1.0	1.0	yes
+HG02818	3c	planted deleted or overwritten stretches found as a missing haplotype, from 5 kb	34 of 40	35 of 40	0.875	0.7411	yes
+HG02818	3d	planted swaps found as a phase switch	7 of 12	10 of 12	0.833	0.9657	yes
+NA19036	1	high-confidence copy-number issues confirmed by both other assemblies	74 of 119	36 of 50	0.72	0.9203	yes
+NA19036	2 gain	assessable discordances of 5 kb and more found: the other assemblies hold more (collapse)	1 of 3	2 of 7	0.286	0.7083	yes
+NA19036	2 loss	assessable discordances of 5 kb and more found: the other assemblies hold fewer (surplus copy)	117 of 127	43 of 82	0.524	0.0	no
+NA19036	3a	planted false duplications found, from 5 kb	46 of 47	44 of 45	0.978	0.7418	yes
+NA19036	3b	planted deletions found as a collapse on the homologue, from 5 kb	25 of 28	26 of 28	0.929	0.8242	yes
+NA19036	3c	planted deleted or overwritten stretches found as a missing haplotype, from 5 kb	34 of 40	38 of 40	0.95	0.9716	yes
+the named samples together (second reading)	1	high-confidence copy-number issues confirmed by both other assemblies	74 of 119	134 of 196	0.684	0.8934	yes
+the named samples together (second reading)	2 gain	assessable discordances of 5 kb and more found: the other assemblies hold more (collapse)	1 of 3	16 of 57	0.281	0.6394	yes
+the named samples together (second reading)	2 loss	assessable discordances of 5 kb and more found: the other assemblies hold fewer (surplus copy)	117 of 127	172 of 248	0.694	0.0	no
+the named samples together (second reading)	3a	planted false duplications found, from 5 kb	46 of 47	133 of 138	0.964	0.5226	yes
+the named samples together (second reading)	3b	planted deletions found as a collapse on the homologue, from 5 kb	25 of 28	81 of 85	0.953	0.9377	yes
+the named samples together (second reading)	3c	planted deleted or overwritten stretches found as a missing haplotype, from 5 kb	34 of 40	110 of 121	0.909	0.908	yes
+the named samples together (second reading)	3d	planted swaps found as a phase switch	7 of 12	19 of 24	0.792	0.9545	yes

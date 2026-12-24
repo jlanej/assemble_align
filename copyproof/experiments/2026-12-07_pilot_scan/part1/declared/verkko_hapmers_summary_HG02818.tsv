@@ -1,0 +1,32 @@
+what	n
+sequences	1221
+sequences assessed by the audit	383
+... bases in them	6111334180
+... parent agrees with the trio-phased haplotypes	311
+... parent disagrees	31
+... unclear by the trio-phased haplotypes	41
+PHASE_SWITCH calls	141
+... bases	19947077
+... confirmed	73
+... contradicted	22
+... unclear	46
+PHASE_SWITCH calls with 10 sites or more	47
+... bases with 10 sites or more	18450000
+... confirmed with 10 sites or more	37
+... contradicted with 10 sites or more	5
+... unclear with 10 sites or more	5
+PHASE_SWITCH calls with under 10 sites	94
+... bases with under 10 sites	1497077
+... confirmed with under 10 sites	36
+... contradicted with under 10 sites	17
+... unclear with under 10 sites	41
+MISPLACED_PIECE calls	0
+... bases	0
+... confirmed	0
+... contradicted	0
+... unclear	0
+50-kb bins of assessed sequences	122411
+bins that follow the other parent by the trio-phased haplotypes	568
+... of those, flagged by the audit	342
+bins flagged by the audit	390
+... of those, following the other parent by the trio-phased haplotypes	342

@@ -1,0 +1,37 @@
+sample	class	of_them	rule	kind_of_change	places	places_at_a_call_of_the_two_runs_compared	places_at_a_call_of_other_runs_only	places_at_no_call	places_at_a_label_counted_as_an_error	places_at_a_possibly_het_label_alone	places_at_a_call_of_at_most_1_kb
+HG00733	BASE_ERROR	every listed one	as listed	a length off by one base	216	29	44	143	71	2	5
+HG00733	BASE_ERROR	every listed one	as listed	a length off by two or more	130	79	45	6	124	0	110
+HG00733	BASE_ERROR	every listed one	as listed	an exchanged base	127	97	30	0	112	15	119
+HG00733	BASE_ERROR	every listed one	as listed	no correction written	0	0	0	0	0	0	0
+HG00733	BASE_ERROR	every listed one	within 1 base	a length off by one base	216	29	44	143	71	2	5
+HG00733	BASE_ERROR	every listed one	within 1 base	a length off by two or more	130	79	45	6	124	0	110
+HG00733	BASE_ERROR	every listed one	within 1 base	an exchanged base	127	97	30	0	112	15	119
+HG00733	BASE_ERROR	every listed one	within 1 base	no correction written	0	0	0	0	0	0	0
+HG00733	BASE_ERROR	every listed one	within 30 bases	a length off by one base	216	29	44	143	71	2	5
+HG00733	BASE_ERROR	every listed one	within 30 bases	a length off by two or more	130	79	45	6	124	0	112
+HG00733	BASE_ERROR	every listed one	within 30 bases	an exchanged base	127	98	29	0	112	15	119
+HG00733	BASE_ERROR	every listed one	within 30 bases	no correction written	0	0	0	0	0	0	0
+HG00733	MISSING_ALLELE	every listed one	as listed	a length off by one base	173	2	3	168	4	1	0
+HG00733	MISSING_ALLELE	every listed one	as listed	a length off by two or more	33	2	9	22	11	0	11
+HG00733	MISSING_ALLELE	every listed one	as listed	an exchanged base	245	10	163	72	30	143	126
+HG00733	MISSING_ALLELE	every listed one	as listed	no correction written	140	4	6	130	4	6	5
+HG00733	MISSING_ALLELE	every listed one	within 1 base	a length off by one base	173	2	3	168	4	1	0
+HG00733	MISSING_ALLELE	every listed one	within 1 base	a length off by two or more	33	3	13	17	16	0	16
+HG00733	MISSING_ALLELE	every listed one	within 1 base	an exchanged base	245	12	232	1	47	197	197
+HG00733	MISSING_ALLELE	every listed one	within 1 base	no correction written	140	4	9	127	4	9	8
+HG00733	MISSING_ALLELE	every listed one	within 30 bases	a length off by one base	173	2	3	168	4	1	0
+HG00733	MISSING_ALLELE	every listed one	within 30 bases	a length off by two or more	33	3	17	13	20	0	20
+HG00733	MISSING_ALLELE	every listed one	within 30 bases	an exchanged base	245	14	230	1	47	197	197
+HG00733	MISSING_ALLELE	every listed one	within 30 bases	no correction written	140	4	9	127	4	9	8
+HG00733	BASE_ERROR	those that pass every step of support	as listed	a length off by one base	80	8	21	51	28	1	2
+HG00733	BASE_ERROR	those that pass every step of support	as listed	a length off by two or more	29	18	11	0	29	0	29
+HG00733	BASE_ERROR	those that pass every step of support	as listed	an exchanged base	25	11	14	0	19	6	21
+HG00733	BASE_ERROR	those that pass every step of support	as listed	no correction written	0	0	0	0	0	0	0
+HG00733	BASE_ERROR	those that pass every step of support	within 1 base	a length off by one base	80	8	21	51	28	1	2
+HG00733	BASE_ERROR	those that pass every step of support	within 1 base	a length off by two or more	29	18	11	0	29	0	29
+HG00733	BASE_ERROR	those that pass every step of support	within 1 base	an exchanged base	25	11	14	0	19	6	21
+HG00733	BASE_ERROR	those that pass every step of support	within 1 base	no correction written	0	0	0	0	0	0	0
+HG00733	BASE_ERROR	those that pass every step of support	within 30 bases	a length off by one base	80	8	21	51	28	1	2
+HG00733	BASE_ERROR	those that pass every step of support	within 30 bases	a length off by two or more	29	18	11	0	29	0	29
+HG00733	BASE_ERROR	those that pass every step of support	within 30 bases	an exchanged base	25	12	13	0	19	6	21
+HG00733	BASE_ERROR	those that pass every step of support	within 30 bases	no correction written	0	0	0	0	0	0	0

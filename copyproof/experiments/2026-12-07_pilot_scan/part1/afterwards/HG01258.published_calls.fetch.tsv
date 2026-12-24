@@ -1,0 +1,5 @@
+sample	file	fetched	curl	bytes	bytes_in_the_table	size_ok	md5	etag_of_the_server	md5_is_the_etag
+HG01258	HG01258.hifi_DC_minimap2_2.28.corrected.downsample_1.0.hmm_flagger_v1.2.0_prediction.conservative.canonical.no_Hap.hap1.bed	2026-12-22 16:52:32	0	6910	6910	True	78369d1c81f6e593deb120192a976b89	78369d1c81f6e593deb120192a976b89	True
+HG01258	HG01258.hifi_DC_minimap2_2.28.corrected.downsample_1.0.hmm_flagger_v1.2.0_prediction.conservative.canonical.no_Hap.hap2.bed	2026-12-22 16:52:33	0	8200	8200	True	529b57fa087387a9c097379ee4acbf8c	529b57fa087387a9c097379ee4acbf8c	True
+HG01258	HG01258_pat_hprc_r2_v1.0.1.nucflag.bed	2026-12-22 16:52:34	0	177112	177112	True	e93edea76362dc53a44f764363ca6b34	e93edea76362dc53a44f764363ca6b34	True
+HG01258	HG01258_mat_hprc_r2_v1.0.1.nucflag.bed	2026-12-22 16:52:34	0	186596	186596	True	1abc1f165eeda2f9f6901e5854bb6209	1abc1f165eeda2f9f6901e5854bb6209	True

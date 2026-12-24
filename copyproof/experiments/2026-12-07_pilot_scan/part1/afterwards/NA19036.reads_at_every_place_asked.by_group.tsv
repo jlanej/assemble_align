@@ -1,0 +1,13 @@
+sample	the_run_with_long_reads_said	the_parents_reads	a_run_of_8_or_more_of_one_base	places	with_reads_counted	no_position_at_which_a_quarter_differ	three_quarters_or_more_hold_the_releases_sequence	between_a_quarter_and_three_quarters_do	a_quarter_or_fewer_do	share_median	share_lower_quartile	share_upper_quartile	the_other_assemblies_hold_them	the_other_assemblies_do_not_hold_them
+NA19036	carried	every	every	615	615	220	140	339	136	0.444	0.281	0.696	167	330
+NA19036	not_carried	every	every	470	470	0	0	1	469	0.0	0.0	0.045	33	354
+NA19036	unclear	every	every	897	743	633	304	296	143	0.5	0.333	1.0	40	675
+NA19036	carried		every	615	615	220	140	339	136	0.444	0.281	0.696	167	330
+NA19036	not_carried		every	470	470	0	0	1	469	0.0	0.0	0.045	33	354
+NA19036	unclear		every	897	743	633	304	296	143	0.5	0.333	1.0	40	675
+NA19036	carried		no	300	300	166	126	87	87	0.623	0.143	0.879	63	182
+NA19036	carried		yes	315	315	54	14	252	49	0.393	0.3	0.5	104	148
+NA19036	not_carried		no	439	439	0	0	1	438	0.0	0.0	0.049	28	336
+NA19036	not_carried		yes	31	31	0	0	0	31	0.0	0.0	0.029	5	18
+NA19036	unclear		no	853	713	605	297	289	127	0.5	0.333	1.0	37	647
+NA19036	unclear		yes	44	30	28	7	7	16	0.25	0.0	0.5	3	28

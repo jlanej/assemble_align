@@ -1,0 +1,61 @@
+sample	chemistry	kind	the_places	witness	around_it	places	nanopore_carried	nanopore_not_carried	nanopore_unclear	without_a_nanopore_answer	median_hifi_reads_over	median_nanopore_reads_over
+NA19036	R1041	asked	every place asked at which the HiFi reads carry the release's k-mers	asked	every	615	493	81	41	0	25.0	30.0
+NA19036	R1041	asked	every place asked at which the HiFi reads carry the release's k-mers	asked	none of these	189	146	24	19	0	8.0	6.0
+NA19036	R1041	asked	every place asked at which the HiFi reads carry the release's k-mers	asked	a short repeat of 12 bases or more	95	51	37	7	0	27.0	32.0
+NA19036	R1041	asked	every place asked at which the HiFi reads carry the release's k-mers	asked	a run of 8 or more of one base	315	287	13	15	0	28.0	33.0
+NA19036	R1041	asked	every place asked at which the HiFi reads carry the release's k-mers	asked	telomere repeats	16	9	7	0	0	5.5	24.0
+NA19036	R1041	asked	every place asked at which the HiFi reads do not carry them	asked	every	470	10	442	18	0	21.0	32.0
+NA19036	R1041	asked	every place asked at which the HiFi reads do not carry them	asked	none of these	125	3	119	3	0	20.0	30.0
+NA19036	R1041	asked	every place asked at which the HiFi reads do not carry them	asked	a short repeat of 12 bases or more	266	5	250	11	0	25.0	34.0
+NA19036	R1041	asked	every place asked at which the HiFi reads do not carry them	asked	a run of 8 or more of one base	31	2	25	4	0	23.0	33.0
+NA19036	R1041	asked	every place asked at which the HiFi reads do not carry them	asked	telomere repeats	48	0	48	0	0	6.0	23.0
+NA19036	R1041	asked	every place asked at which the HiFi reads cannot say	asked	every	897	24	630	243	0	1.0	20.0
+NA19036	R1041	asked	every place asked at which the HiFi reads cannot say	asked	none of these	424	14	262	148	0	1.0	19.0
+NA19036	R1041	asked	every place asked at which the HiFi reads cannot say	asked	a short repeat of 12 bases or more	186	3	147	36	0	1.0	27.5
+NA19036	R1041	asked	every place asked at which the HiFi reads cannot say	asked	a run of 8 or more of one base	36	4	21	11	0	1.0	24.5
+NA19036	R1041	asked	every place asked at which the HiFi reads cannot say	asked	telomere repeats	251	3	200	48	0	2.0	19.0
+NA19036	R1041	real	taken as real: the HiFi reads carry them and a parent's reads hold them	no such witness for this sample	every							
+NA19036	R1041	real	taken as real: the HiFi reads carry them and the other assemblies hold them	asked	every	167	153	8	6	0	28.0	32.0
+NA19036	R1041	real	taken as real: the HiFi reads carry them and the other assemblies hold them	asked	none of these	22	21	0	1	0	29.5	30.5
+NA19036	R1041	real	taken as real: the HiFi reads carry them and the other assemblies hold them	asked	a short repeat of 12 bases or more	28	25	2	1	0	29.5	36.0
+NA19036	R1041	real	taken as real: the HiFi reads carry them and the other assemblies hold them	asked	a run of 8 or more of one base	104	99	1	4	0	29.0	32.0
+NA19036	R1041	real	taken as real: the HiFi reads carry them and the other assemblies hold them	asked	telomere repeats	13	8	5	0	0	5.0	23.0
+NA19036	R1041	real	taken as real: the HiFi reads carry them, and a parent's reads and the other assemblies hold them	no such witness for this sample	every							
+NA19036	R1041	thin	taken as real where the HiFi reads cannot say: a parent's reads hold them	no such witness for this sample	every							
+NA19036	R1041	thin	taken as real where the HiFi reads cannot say: the other assemblies hold them	asked	every	40	3	29	8	0	2.0	19.0
+NA19036	R1041	thin	taken as real where the HiFi reads cannot say: the other assemblies hold them	asked	none of these	3	0	1	2	0	1.0	10.0
+NA19036	R1041	thin	taken as real where the HiFi reads cannot say: the other assemblies hold them	asked	a short repeat of 12 bases or more	2	0	2	0	0	0.5	31.5
+NA19036	R1041	thin	taken as real where the HiFi reads cannot say: the other assemblies hold them	asked	a run of 8 or more of one base	3	1	1	1	0	2.0	25.0
+NA19036	R1041	thin	taken as real where the HiFi reads cannot say: the other assemblies hold them	asked	telomere repeats	32	2	25	5	0	2.0	19.0
+NA19036	R1041	listed	a listed wrong base	asked	every	305	6	289	10	0	19.0	32.0
+NA19036	R1041	listed	a listed wrong base	asked	none of these	98	3	92	3	0	20.0	29.0
+NA19036	R1041	listed	a listed wrong base	asked	a short repeat of 12 bases or more	158	2	151	5	0	24.0	34.0
+NA19036	R1041	listed	a listed wrong base	asked	a run of 8 or more of one base	18	1	15	2	0	24.0	32.5
+NA19036	R1041	listed	a listed wrong base	asked	telomere repeats	31	0	31	0	0	7.0	22.0
+NA19036	R1041	listed	a listed wrong base in ordinary sequence	asked	every	181	5	173	3	0	27.0	33.0
+NA19036	R1041	listed	a listed wrong base in ordinary sequence	asked	none of these	66	3	62	1	0	20.0	31.0
+NA19036	R1041	listed	a listed wrong base in ordinary sequence	asked	a short repeat of 12 bases or more	102	1	100	1	0	29.0	34.0
+NA19036	R1041	listed	a listed wrong base in ordinary sequence	asked	a run of 8 or more of one base	13	1	11	1	0	26.0	33.0
+NA19036	R1041	listed	a listed wrong base with the fullest support	asked	every	107	4	102	1	0	25.0	33.0
+NA19036	R1041	listed	a listed wrong base with the fullest support	asked	none of these	59	3	56	0	0	21.0	31.0
+NA19036	R1041	listed	a listed wrong base with the fullest support	asked	a short repeat of 12 bases or more	42	0	41	1	0	26.5	34.0
+NA19036	R1041	listed	a listed wrong base with the fullest support	asked	a run of 8 or more of one base	6	1	5	0	0	31.0	36.0
+NA19036	R1041	part	a place with a base that part of the cells behind the long reads carry	asked	every	25	22	2	1	0	17.0	6.0
+NA19036	R1041	part	a place with a base that part of the cells behind the long reads carry	asked	none of these	13	12	0	1	0	20.0	6.0
+NA19036	R1041	part	a place with a base that part of the cells behind the long reads carry	asked	a short repeat of 12 bases or more	5	4	1	0	0	19.0	20.0
+NA19036	R1041	part	a place with a base that part of the cells behind the long reads carry	asked	a run of 8 or more of one base	5	5	0	0	0	16.0	28.0
+NA19036	R1041	part	a place with a base that part of the cells behind the long reads carry	asked	telomere repeats	2	1	1	0	0	13.0	26.5
+NA19036	R1041	part	a place with a length that part of the long reads hold	asked	every	286	240	32	14	0	28.0	34.0
+NA19036	R1041	part	a place with a length that part of the long reads hold	asked	none of these	10	7	2	1	0	22.0	29.5
+NA19036	R1041	part	a place with a length that part of the long reads hold	asked	a short repeat of 12 bases or more	35	11	19	5	0	32.0	37.0
+NA19036	R1041	part	a place with a length that part of the long reads hold	asked	a run of 8 or more of one base	239	221	10	8	0	28.0	33.0
+NA19036	R1041	part	a place with a length that part of the long reads hold	asked	telomere repeats	2	1	1	0	0	13.0	26.5
+NA19036	R1041	part	a place with a version that a few long reads hold against nearly all the others	asked	every	71	31	33	7	0	38.0	34.0
+NA19036	R1041	part	a place with a version that a few long reads hold against nearly all the others	asked	none of these	36	16	16	4	0	41.0	35.5
+NA19036	R1041	part	a place with a version that a few long reads hold against nearly all the others	asked	a short repeat of 12 bases or more	18	3	14	1	0	32.5	36.5
+NA19036	R1041	part	a place with a version that a few long reads hold against nearly all the others	asked	a run of 8 or more of one base	17	12	3	2	0	34.0	32.0
+NA19036	R1041	part	a place with too few long reads there to say	asked	every	24	12	10	2	0	6.0	25.0
+NA19036	R1041	part	a place with too few long reads there to say	asked	none of these	9	6	2	1	0	7.0	29.0
+NA19036	R1041	part	a place with too few long reads there to say	asked	a short repeat of 12 bases or more	5	1	4	0	0	6.0	22.0
+NA19036	R1041	part	a place with too few long reads there to say	asked	a run of 8 or more of one base	3	2	0	1	0	5.0	25.0
+NA19036	R1041	part	a place with too few long reads there to say	asked	telomere repeats	7	3	4	0	0	6.0	25.0

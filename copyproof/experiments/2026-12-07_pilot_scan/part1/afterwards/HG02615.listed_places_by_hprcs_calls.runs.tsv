@@ -1,0 +1,9 @@
+sample	run	tool	version	reads	track	compared_by_the_list	calls	calls_of_at_most_1_kb	bases_of_the_shortest	median_bases	bases_of_the_longest
+HG02615	flagger_v1.2.0_hifi_conservative	Flagger	v1.2.0	HiFi	the conservative track	yes	104	7	148	15976	144000
+HG02615	nucflag_v0.3.3_hifi	NucFlag	v0.3.3	HiFi		yes	1723	450	1	14819	1787772
+HG02615	flagger_v1.2.0_hifi	Flagger	v1.2.0	HiFi	every call	no	223	3	148	16000	320000
+HG02615	flagger_v1.2.0_nanopore	Flagger	v1.2.0	nanopore	every call	no	251	3	148	16000	361048
+HG02615	flagger_v1.2.1_hifi	Flagger	v1.2.1	HiFi	every call	no	296	3	148	16000	304000
+HG02615	flagger_v1.2.1_nanopore	Flagger	v1.2.1	nanopore	every call	no	187	3	148	16000	361048
+HG02615	nucflag_v1.0.0-a2_hifi	NucFlag	v1.0.0-a2	HiFi		no	10387	9717	1	2	70103
+HG02615	nucflag_v1.0.0-a2_nanopore	NucFlag	v1.0.0-a2	nanopore		no	762	559	1	40	273935

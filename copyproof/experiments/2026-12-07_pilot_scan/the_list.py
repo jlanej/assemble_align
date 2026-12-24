@@ -2,7 +2,7 @@
 """Per release: the places that the reads it was built from do not support.
 
   the_list.py SAMPLE SAMPLE_DIR OUT_DIR [--qc QC_DIR] [--annot ANNOTATION_DIR] [--witness TABLE] [--long-run FOLDER]
-              [--downloads downloads_as_run.tsv]
+              [--evidence TABLE] [--downloads downloads_as_run.tsv]
 
 Added on 2026-12-21, after the pre-registration (PREREGISTRATION.md, section 7), and changed the
 same day on a review of the method that the maintainer asked for. It makes no call: it lists
@@ -48,7 +48,16 @@ Every finding once, where its own reads point.
 
 A change that part of the cells carry is no error of the release: an allele labelled
 `part_of_cells` is written to the table with `a_change_in_part_of_the_cells` = yes, is counted
-beside the list and is not in the BED file.
+beside the list and is not in the BED file. The label goes by the short reads' count alone. Where
+long reads at the place hold a labelled allele and not one of them holds the release's sequence,
+the release's own long reads do not bear the release out there, whatever share of the cells
+carries the allele: the place is listed as any other allele that the release lacks, with words
+that say both (2 places of HG02818, the second pilot sample, on which this was seen on 2026-12-22
+after its results; 1 of NA19240 and none of HG00733 or HG01943). That nearly all long reads hold
+the allele is not enough: on HG02818 the long reads hold a labelled allele at about six in ten on
+average, and by chance alone some places come out over three quarters with the release's
+sequence still in 3 to 12 of its long reads (6 places there, 1 of NA19240). Those stay beside
+the list.
 
 The mitochondrial genome. A cell holds many copies of it, so more reads than one copy is what is
 expected on it and on its copies in the nuclear sequence, whose k-mers the same reads hold. The
@@ -72,6 +81,13 @@ rDNA, in a satellite, between the satellites of a centromere or in a segmental d
 Places under 10 kb apart are one `group`: a count of places in satellite sequence is a count of
 few groups.
 
+Telomere repeats are in neither file of that annotation, so a wrong base in the repeats at the end
+of a chromosome came out as lying in none of these: 64 of the 336 such places of HG00733, the
+first pilot sample, on which this was seen (2026-12-21, after its results). `where` now names
+them from the release's own sequence: a place of the run with long reads whose stretch, as that
+run cut it out (`joins/points.regions.fa`), is TTAGGG or CCCTAA for a third or more, and for which
+the annotation names nothing or was not given, lies in "telomere repeats".
+
 A row is an issue of the package, and two rows can lie at one stretch of the release: a wrong base
 and the allele that the reads hold in its place. The counts therefore give, beside the places,
 the findings (`events`: an allele at two places is one, and so is a missing haplotype at its locus
@@ -94,10 +110,28 @@ assemblies), the table has their k-mers too, and `the_other_assemblies_there` sa
 hold the release's k-mers at the place: assemblies from other reads, which is the strongest of the
 three witnesses where there is one.
 
+The long reads at a wrong base. `what_was_found` is the package's own sentence. For a wrong base of
+the run with long reads it says that the release's k-mers are "in no short read and in no long
+read". The second half is the package's rule and not a count of reads: its engine keeps a k-mer
+that it met in one long read as absent, so the sentence stands where one long read holds the
+release's sequence, and a place counts as not held where up to a fifth of its k-mers are in two
+long reads or more. A review of the method found this on 2026-12-22, after the results of the five
+samples of part 1: the sentence is on every such row, and at about four in ten of them a long read
+holds the release's sequence. With --evidence, the table that `evidence_sheet.py` writes from the
+long reads at each listed place, `the_long_reads_here` says for a wrong base what the sheet
+counted: the long reads over the place, those that hold something else than the release's sequence
+and those that hold the release's sequence. The sheets are drawn from the list, so the list is made
+first without this and once more with it (`after_a_sample.py`, step `counted`); nothing else of
+the list changes by it. The package's sentence is left as the package wrote it.
+
 It needs only what a cleaned sample keeps: the two issue lists, the tables of the long-read check
 and the cards. With --qc, the folder of HPRC's own Flagger and NucFlag calls of the release, each
 place gets the calls that overlap it (any label but NNN, as in the held-out record). That folder is
-given only when the sample's scored run is done (section 5).
+given only when the sample's scored run is done (section 5). In the pilot it holds the two files
+that HPRC's index of release 2 names for a sample: the conservative track of Flagger v1.2.0 and
+NucFlag v0.3.3, both run on the HiFi reads. HPRC's bucket holds five more runs of the two tools;
+`hprcs_call_sets.py` sets the listed places beside all seven, and by a wider rule than overlap
+with the row, which misses a call of one base where a row lies beside its base.
 
 Writes OUT_DIR/SAMPLE.not_supported_by_its_reads.tsv, .bed, SAMPLE.counts.tsv and SAMPLE.where.tsv.
 """
@@ -135,6 +169,9 @@ ONE_OF_THE_LOCI = {"EXPANSION": ": this copy or another locus of the event, by t
                    "COLLAPSE": ": of this stretch or of another locus of the event, by their own k-mers"}
 SOME_COPY = {"EXPANSION": ": this copy or another of those named", "COLLAPSE": ": of this stretch or of another of those named"}
 AT_AN_END = "bases that its reads do not hold, within 500 bases of the end of a sequence or of a run of N: called a false join, which cannot be told there"
+LABELLED_BUT_HELD = ("an allele in the reads that the release lacks; the package labels it as carried by part of the cells, "
+                     "but at the place long reads hold it and none holds the release's sequence")
+NONE_FOR_THE_RELEASE = " and 0 the release's sequence"  # how `the_long_reads_here` ends where no long read holds the release's sequence
 PLACE = ["contig", "start", "end", "class"]
 HOLD_IT = ("a minority do", "about half do", "nearly all do")  # the groups of the long-read record in which long reads hold the allele
 MITOCHONDRIAL = (16_000, 17_000)  # bases of a sequence that is taken for the mitochondrial genome
@@ -150,6 +187,8 @@ NEAR = 500  # the join audit needs this many bases on both sides of a place (cop
 GROUP = 10_000  # places nearer to each other than this are one group
 SIZES = ((10_000_000, "10 Mb or more"), (1_000_000, "1 Mb to 10 Mb"), (0, "under 1 Mb"))
 NOT_LOOKED = "not looked at"
+TELOMERE_REPEATS, A_THIRD = "telomere repeats", 1 / 3  # a stretch of which this share or more is the telomere's repeat
+COMPARED_AT_POSITIONS = "the positions that differ"  # evidence_sheet.py: where the reads of a sheet were compared with the release
 COLUMNS = ["sample", "haplotype", "contig", "start", "end", "bases", "bases_of_its_sequence", "size_of_its_sequence", "the_whole_of_its_sequence",
            "bases_to_the_end_of_its_sequence", "where", "group", "in_plain_words", "class", "role", "event", "allele", "other_copies_named",
            "other_rows_of_the_event", "a_change_in_part_of_the_cells", "listed", "found_by", "what_was_found", "short_read_numbers",
@@ -204,6 +243,32 @@ def where_it_lies(annot: Path | None, t: pd.DataFrame) -> list[str]:
     return out
 
 
+def telomere_share(seq: str) -> float:
+    """The share of a stretch that is the telomere's repeat: TTAGGG, or CCCTAA on the other strand."""
+    seq = seq.upper()
+    return 6 * (seq.count("TTAGGG") + seq.count("CCCTAA")) / len(seq) if seq else 0.0
+
+
+def stretches_asked(w: Path, long_run: str) -> dict[tuple[str, int], str]:
+    """The release's sequence at every place that a run with long reads asked the long reads about, by sequence and
+    start: the stretches that the run cut out for its audit. Empty where the run kept none."""
+    bed, fa = w / long_run / "joins" / "points.regions.bed", w / long_run / "joins" / "points.regions.fa"
+    if not (bed.is_file() and fa.is_file()):
+        return {}
+    at = {}
+    for line in open(bed):
+        f = line.rstrip("\n").split("\t")
+        if len(f) >= 4:
+            at[f[3]] = (f[0], int(f[1]))
+    out, name = {}, None
+    for line in open(fa):
+        if line.startswith(">"):
+            name = line[1:].strip()
+        elif name in at:
+            out[at[name]] = out.get(at[name], "") + line.strip()
+    return out
+
+
 def other_copies(numbers: str) -> list[tuple[str, int, int]]:
     """The stretches that a copy-number issue names as the other copies of its sequence (other_copies=contig:start-end:kmers,...)."""
     m = re.search(r"other_copies=([^;]+)", numbers)
@@ -243,7 +308,14 @@ def near_a_run_of_n(gaps: dict[str, list[tuple[int, int]]], contig: str, start: 
     return any(s - NEAR < end and e + NEAR > start for s, e in gaps.get(contig, []))
 
 
-def the_list(sample: str, w: Path, annot: Path | None = None, long_run: str = "long", witness: Path | None = None) -> pd.DataFrame:
+def at_a_wrong_base(over: int, releases: int, other: int, where: str) -> str:
+    """What the long reads hold at a wrong base, as the sheet of the place counted them."""
+    words = f"of {over} long reads over the place, {other} {'holds' if other == 1 else 'hold'} something else and {releases} the release's sequence"
+    return words if where == COMPARED_AT_POSITIONS else words + "; at no position do a quarter or more of them differ from the release"
+
+
+def the_list(sample: str, w: Path, annot: Path | None = None, long_run: str = "long", witness: Path | None = None,
+             evidence: Path | None = None) -> pd.DataFrame:
     """Every listed place of a sample, and beside them the alleles that part of the cells carry and the rows left out."""
     short = pd.read_csv(w / "short" / "issues.tsv", sep="\t", dtype={"contig": str, "label": str}).fillna({"label": "", "evidence": ""})
     long_ = pd.read_csv(w / long_run / "issues.tsv", sep="\t", dtype={"contig": str, "label": str}).fillna({"label": "", "evidence": ""})
@@ -344,6 +416,12 @@ def the_list(sample: str, w: Path, annot: Path | None = None, long_run: str = "l
     t["the_whole_of_its_sequence"] = (t["bases"] >= WHOLE * t["bases_of_its_sequence"]).map({True: "yes", False: ""})
     t["bases_to_the_end_of_its_sequence"] = np.minimum(t["start"], t["bases_of_its_sequence"] - t["end"]).clip(lower=0)
     t["a_change_in_part_of_the_cells"] = t["label"].eq("part_of_cells").map({True: "yes", False: "no"})
+    # the label goes by the short reads' count: where long reads at the place hold the allele (enough of them to be sorted as nearly
+    # all) and none holds the release's sequence, the release's own long reads do not bear it out there
+    held = ((t["a_change_in_part_of_the_cells"] == "yes") & (t["class"] == "MISSING_ALLELE") & t["the_long_reads_here"].str.startswith(HOLD_IT[2])
+            & t["the_long_reads_here"].str.endswith(NONE_FOR_THE_RELEASE))
+    t.loc[held, "a_change_in_part_of_the_cells"] = "no"
+    t.loc[held, "in_plain_words"] = LABELLED_BUT_HELD
     t.loc[t["contig"].isin(mitochondrial), "listed"] = OF_MANY_COPIES
     # a false join within 500 bases of the end of its sequence or of a run of N: the audit cannot tell a join there
     gaps = defaultdict(list)
@@ -355,6 +433,11 @@ def the_list(sample: str, w: Path, annot: Path | None = None, long_run: str = "l
     at_an_end = (t["class"] == "FALSE_JOIN") & ((t["bases_to_the_end_of_its_sequence"] < NEAR) | by_n)
     t.loc[at_an_end, "in_plain_words"] = AT_AN_END
     t["where"] = where_it_lies(annot, t)
+    # telomere repeats are in no file of the annotation: named from the release's own sequence, where the run cut the place out
+    stretch = stretches_asked(w, long_run)
+    in_repeats = pd.Series([cls in ("BASE_ERROR", "FALSE_JOIN") and telomere_share(stretch.get((c, int(s)), "")) >= A_THIRD
+                            for cls, c, s in zip(t["class"], t["contig"], t["start"])], index=t.index, dtype=bool)
+    t.loc[in_repeats & t["where"].isin(["none of these", NOT_LOOKED]), "where"] = TELOMERE_REPEATS
     # what the parents' reads hold of the release's k-mers at a wrong base or a false join: by the place's sequence and start
     t["the_parents_reads_there"] = t["the_other_assemblies_there"] = ""
     asked = t["class"].isin(["BASE_ERROR", "FALSE_JOIN"])
@@ -367,13 +450,22 @@ def the_list(sample: str, w: Path, annot: Path | None = None, long_run: str = "l
             if r is None:
                 continue
             n = int(r["unread_kmers"])
-            t.at[i, "the_parents_reads_there"] = (f"the parents' reads {r['the_parents_reads']}: of {n} k-mers of the release that no short read of "
-                                                  f"the sample holds, the mother's reads hold {r['in_the_mothers_reads']} and the father's {r['in_the_fathers_reads']}")
+            if r["the_parents_reads"]:  # empty for a sample without parents, whose table holds its other assemblies alone
+                t.at[i, "the_parents_reads_there"] = (f"the parents' reads {r['the_parents_reads']}: of {n} k-mers of the release that no short read of "
+                                                      f"the sample holds, the mother's reads hold {r['in_the_mothers_reads']} and the father's {r['in_the_fathers_reads']}")
             others = {k[len("held_by_"):]: int(v) for k, v in r.items() if k.startswith("held_by_")}
             if others and n:  # by the bounds of the witness table: from 0.8 of the k-mers a set holds them, up to 0.2 it does not
                 words = ("hold them" if all(v >= 0.8 * n for v in others.values()) else
                          "do not hold them" if all(v <= 0.2 * n for v in others.values()) else "hold some, or one does and one does not")
                 t.at[i, "the_other_assemblies_there"] = f"the other assemblies {words}: of {n} k-mers, " + ", ".join(f"{k} holds {v}" for k, v in others.items())
+    # a wrong base: the long reads that the sheet of the place counted (the package's sentence is a rule, not a count)
+    if evidence is not None:
+        counted = {(r["run"], r["id"]): r for r in csv.DictReader(open(evidence), delimiter="\t") if r["class"] == "BASE_ERROR"}
+        for i in t.index[t["class"] == "BASE_ERROR"]:
+            r = counted.get((t.at[i, "run"], t.at[i, "id"]))
+            if r is not None and r["long_reads_over_the_place"] != "":
+                t.at[i, "the_long_reads_here"] = at_a_wrong_base(int(r["long_reads_over_the_place"]), int(r["reading_the_releases_sequence"]),
+                                                                 int(r["reading_something_else"]), r["compared_where"])
     # places under 10 kb apart are one group, over the places that are listed
     t["group"] = ""
     is_listed = (t["listed"] == "yes") & (t["a_change_in_part_of_the_cells"] == "no")
@@ -425,10 +517,11 @@ def counts(t: pd.DataFrame) -> pd.DataFrame:
         if cls in ("BASE_ERROR", "FALSE_JOIN") and g["the_parents_reads_there"].str.startswith("the parents' reads").any():
             for words in ("hold them", "hold some", "do not hold them"):  # what the parents' reads hold of the release's k-mers there
                 r[f"places_where_the_parents_reads_{words.replace(' ', '_')}"] = int(g["the_parents_reads_there"].str.startswith(f"the parents' reads {words}:").sum())
-            if g["the_other_assemblies_there"].str.startswith("the other assemblies").any():
-                for words in ("hold them", "do not hold them"):
-                    r[f"places_where_the_other_assemblies_{words.replace(' ', '_')}"] = int(
-                        g["the_other_assemblies_there"].str.startswith(f"the other assemblies {words}:").sum())
+        # what other assemblies of the person hold there: also for a sample without parents, whose witness table holds them alone
+        if cls in ("BASE_ERROR", "FALSE_JOIN") and g["the_other_assemblies_there"].str.startswith("the other assemblies").any():
+            for words in ("hold them", "do not hold them"):
+                r[f"places_where_the_other_assemblies_{words.replace(' ', '_')}"] = int(
+                    g["the_other_assemblies_there"].str.startswith(f"the other assemblies {words}:").sum())
         if looked:
             r.update({"at_a_flagger_call": int((g["hprc_flagger_calls_there"] != "").sum()), "at_a_nucflag_call": int((g["hprc_nucflag_calls_there"] != "").sum()),
                       "at_neither": int(((g["hprc_flagger_calls_there"] == "") & (g["hprc_nucflag_calls_there"] == "")).sum())})
@@ -472,11 +565,13 @@ def main() -> None:
     ap.add_argument("--annot", help="folder with HPRC's annotation of the release: satellites (cenSat) and segmental duplications")
     ap.add_argument("--witness", help="the table of parents_as_a_witness.py: what the parents' reads hold at a wrong base")
     ap.add_argument("--long-run", default="long", help="the folder of the run with long reads: long, or long_every_place")
+    ap.add_argument("--evidence", help="the table of evidence_sheet.py: the long reads that each sheet counted, said at a wrong base")
     ap.add_argument("--downloads", default=str(HERE / "downloads_as_run.tsv"))
     a = ap.parse_args()
     w, out = Path(a.sample_dir), Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    t = the_list(a.sample, w, Path(a.annot) if a.annot else None, a.long_run, Path(a.witness) if a.witness else None)
+    t = the_list(a.sample, w, Path(a.annot) if a.annot else None, a.long_run, Path(a.witness) if a.witness else None,
+                 Path(a.evidence) if a.evidence else None)
     for tool in ("flagger", "nucflag"):
         if a.qc:
             calls = calls_there(Path(a.qc), tool)

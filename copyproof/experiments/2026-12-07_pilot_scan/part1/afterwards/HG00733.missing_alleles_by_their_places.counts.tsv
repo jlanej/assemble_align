@@ -1,0 +1,22 @@
+sample	what	n	of
+HG00733	places listed for a missing allele	591	
+HG00733	alleles that these places stand for	346	
+HG00733	alleles listed at two places	245	346
+HG00733	listed places at which nearly all long reads hold the allele	196	591
+HG00733	listed places at which about half of the long reads hold the allele	258	591
+HG00733	listed places at which a minority of the long reads hold the allele	137	591
+HG00733	listed places at which more long reads hold the release's sequence than the allele	263	591
+HG00733	alleles listed only where a minority of the long reads hold them	7	346
+HG00733	alleles at whose every listed place more long reads hold the release's sequence than the allele	40	346
+HG00733	alleles held by long reads at one place only, where 2 or more hold the allele and 2 or more the release's sequence	33	346
+HG00733	... of them named at one place only	6	33
+HG00733	... of them with nearly all long reads at that place holding the allele	11	33
+HG00733	... of them with about half	17	33
+HG00733	... of them with a minority	5	33
+HG00733	listed places at which nearly all long reads hold the allele, of alleles with that pattern	11	196
+HG00733	alleles with a listed place at which nearly all long reads hold the allele and none the release's sequence	71	346
+HG00733	exchanged bases that the sheets wrote for these places	244	
+HG00733	... inside the row	159	244
+HG00733	... on the base before the row's start	46	244
+HG00733	... on the base at the row's end	33	244
+HG00733	... further from the row	6	244

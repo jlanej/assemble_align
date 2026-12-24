@@ -1,0 +1,10 @@
+sample	what_the_long_reads_said	the_parents_reads	places	all_the_other_sets_hold_them	no_other_set_holds_them
+HG01258	carried	do not hold them	261	87	166
+HG01258	carried	hold some	115	66	12
+HG01258	carried	hold them	629	590	26
+HG01258	not_carried	do not hold them	516	19	493
+HG01258	not_carried	hold some	21	0	18
+HG01258	not_carried	hold them	9	1	6
+HG01258	unclear	do not hold them	580	23	536
+HG01258	unclear	hold some	37	1	25
+HG01258	unclear	hold them	10	2	6

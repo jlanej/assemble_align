@@ -1,0 +1,123 @@
+sample	run	class	role	confidence	channel	haplotype	label	issues
+HG00733	short	BASE_ERROR	locus	high	S1	mat		26
+HG00733	short	BASE_ERROR	locus	high	S1	pat		27
+HG00733	short	BASE_ERROR	locus	low	S1	mat		9
+HG00733	short	BASE_ERROR	locus	low	S1	pat		8
+HG00733	short	COLLAPSE	locus	high	S1	mat		5
+HG00733	short	COLLAPSE	locus	high	S1	pat		1
+HG00733	short	COLLAPSE	locus	low	S1	pat		2
+HG00733	short	COLLAPSE	partner	high	S1	mat		4
+HG00733	short	COLLAPSE	partner	high	S1	pat		1
+HG00733	short	COLLAPSE	unresolved	high	S1	mat		1
+HG00733	short	COLLAPSE	unresolved	high	S1	pat		2
+HG00733	short	EXPANSION	locus	high	S1	mat		6
+HG00733	short	EXPANSION	locus	high	S1	pat		4
+HG00733	short	EXPANSION	locus	low	S1	mat		21
+HG00733	short	EXPANSION	locus	low	S1	pat		17
+HG00733	short	EXPANSION	partner	high	S1	mat		9
+HG00733	short	EXPANSION	partner	high	S1	pat		14
+HG00733	short	EXPANSION	partner	low	S1	mat		2
+HG00733	short	EXPANSION	unresolved	high	S1	mat		8
+HG00733	short	EXPANSION	unresolved	high	S1	pat		4
+HG00733	short	EXPANSION	unresolved	low	S1	mat		2
+HG00733	short	MISSING_ALLELE	locus	high	S2	mat		8
+HG00733	short	MISSING_ALLELE	locus	high	S2	pat		370
+HG00733	short	MISSING_ALLELE	locus	high	S2	pat	part_of_cells	58
+HG00733	short	MISSING_ALLELE	locus	low	S2	mat		14
+HG00733	short	MISSING_ALLELE	locus	low	S2	mat	part_of_cells	1
+HG00733	short	MISSING_ALLELE	locus	low	S2	pat		99
+HG00733	short	MISSING_ALLELE	locus	low	S2	pat	part_of_cells	37
+HG00733	short	MISSING_ALLELE	twin	high	S2	mat		369
+HG00733	short	MISSING_ALLELE	twin	high	S2	mat	part_of_cells	62
+HG00733	short	MISSING_ALLELE	twin	high	S2	pat		7
+HG00733	short	MISSING_ALLELE	twin	high	S2	pat	part_of_cells	4
+HG00733	short	MISSING_ALLELE	twin	low	S2	mat		96
+HG00733	short	MISSING_ALLELE	twin	low	S2	mat	part_of_cells	37
+HG00733	short	MISSING_ALLELE	twin	low	S2	pat		7
+HG00733	short	MISSING_HAPLOTYPE	locus	high	S2	mat		9
+HG00733	short	MISSING_HAPLOTYPE	locus	high	S2	pat		19
+HG00733	short	MISSING_HAPLOTYPE	locus	low	S2	mat		6
+HG00733	short	MISSING_HAPLOTYPE	locus	low	S2	pat		25
+HG00733	short	MISSING_HAPLOTYPE	twin	high	S2	mat		18
+HG00733	short	MISSING_HAPLOTYPE	twin	high	S2	pat		7
+HG00733	short	MISSING_HAPLOTYPE	twin	low	S2	mat		26
+HG00733	short	MISSING_HAPLOTYPE	twin	low	S2	pat		2
+HG00733	short	MISSING_JUNCTION	locus	high	S2	pat		1
+HG00733	short	MISSING_JUNCTION	locus	low	S2	pat		2
+HG00733	short	MISSING_SEQUENCE	locus	low	S2	mat		19
+HG00733	short	MISSING_SEQUENCE	locus	low	S2	pat		78
+HG00733	short	MISSING_SEQUENCE	twin	low	S2	mat		100
+HG00733	short	MISSING_SEQUENCE	twin	low	S2	pat		36
+HG00733	short	PHASE_SWITCH	locus	high	S3	mat		7
+HG00733	short	PHASE_SWITCH	locus	high	S3	pat		2
+HG00733	short	PHASE_SWITCH	locus	low	S3	mat		35
+HG00733	short	PHASE_SWITCH	locus	low	S3	pat		10
+HG00733	short	UNSUPPORTED	locus	low	S1	mat		4
+HG00733	short	UNSUPPORTED	locus	low	S1	pat		2
+HG00733	long	BASE_ERROR	locus	high	S1	mat		26
+HG00733	long	BASE_ERROR	locus	high	S1	pat		27
+HG00733	long	BASE_ERROR	locus	high	S1+S4	mat		255
+HG00733	long	BASE_ERROR	locus	high	S1+S4	pat		207
+HG00733	long	BASE_ERROR	locus	low	S1	mat		9
+HG00733	long	BASE_ERROR	locus	low	S1	pat		8
+HG00733	long	BASE_ERROR	locus	low	S1+S4	mat		48
+HG00733	long	BASE_ERROR	locus	low	S1+S4	pat		5
+HG00733	long	COLLAPSE	locus	high	S1	mat		5
+HG00733	long	COLLAPSE	locus	high	S1	pat		1
+HG00733	long	COLLAPSE	locus	low	S1	pat		2
+HG00733	long	COLLAPSE	partner	high	S1	mat		4
+HG00733	long	COLLAPSE	partner	high	S1	pat		1
+HG00733	long	COLLAPSE	unresolved	high	S1	mat		1
+HG00733	long	COLLAPSE	unresolved	high	S1	pat		2
+HG00733	long	EXPANSION	locus	high	S1	mat		3
+HG00733	long	EXPANSION	locus	high	S1	pat		3
+HG00733	long	EXPANSION	locus	low	S1	pat		1
+HG00733	long	EXPANSION	locus	low	S1+S4	mat		15
+HG00733	long	EXPANSION	locus	low	S1+S4	pat		11
+HG00733	long	EXPANSION	partner	high	S1	mat		9
+HG00733	long	EXPANSION	partner	high	S1	pat		14
+HG00733	long	EXPANSION	partner	low	S1	mat		2
+HG00733	long	EXPANSION	unresolved	high	S1	mat		8
+HG00733	long	EXPANSION	unresolved	high	S1	pat		4
+HG00733	long	EXPANSION	unresolved	low	S1	mat		4
+HG00733	long	FALSE_JOIN	locus	high	S1+S4	mat		8
+HG00733	long	FALSE_JOIN	locus	high	S1+S4	pat		1
+HG00733	long	FALSE_JOIN	locus	low	S1+S4	mat		1
+HG00733	long	MISSING_ALLELE	locus	high	S2	mat		8
+HG00733	long	MISSING_ALLELE	locus	high	S2	pat		370
+HG00733	long	MISSING_ALLELE	locus	high	S2	pat	part_of_cells	58
+HG00733	long	MISSING_ALLELE	locus	low	S2	mat		14
+HG00733	long	MISSING_ALLELE	locus	low	S2	mat	part_of_cells	1
+HG00733	long	MISSING_ALLELE	locus	low	S2	pat		99
+HG00733	long	MISSING_ALLELE	locus	low	S2	pat	part_of_cells	37
+HG00733	long	MISSING_ALLELE	twin	high	S2	mat		369
+HG00733	long	MISSING_ALLELE	twin	high	S2	mat	part_of_cells	62
+HG00733	long	MISSING_ALLELE	twin	high	S2	pat		7
+HG00733	long	MISSING_ALLELE	twin	high	S2	pat	part_of_cells	4
+HG00733	long	MISSING_ALLELE	twin	low	S2	mat		96
+HG00733	long	MISSING_ALLELE	twin	low	S2	mat	part_of_cells	37
+HG00733	long	MISSING_ALLELE	twin	low	S2	pat		7
+HG00733	long	MISSING_HAPLOTYPE	locus	high	S2	mat		9
+HG00733	long	MISSING_HAPLOTYPE	locus	high	S2	pat		19
+HG00733	long	MISSING_HAPLOTYPE	locus	low	S2	mat		6
+HG00733	long	MISSING_HAPLOTYPE	locus	low	S2	pat		25
+HG00733	long	MISSING_HAPLOTYPE	twin	high	S2	mat		18
+HG00733	long	MISSING_HAPLOTYPE	twin	high	S2	pat		7
+HG00733	long	MISSING_HAPLOTYPE	twin	low	S2	mat		26
+HG00733	long	MISSING_HAPLOTYPE	twin	low	S2	pat		2
+HG00733	long	MISSING_JUNCTION	locus	high	S2	pat		1
+HG00733	long	MISSING_JUNCTION	locus	low	S2	pat		2
+HG00733	long	MISSING_SEQUENCE	locus	low	S2	mat		19
+HG00733	long	MISSING_SEQUENCE	locus	low	S2	pat		78
+HG00733	long	MISSING_SEQUENCE	twin	low	S2	mat		100
+HG00733	long	MISSING_SEQUENCE	twin	low	S2	pat		36
+HG00733	long	PHASE_SWITCH	locus	high	S3	mat		7
+HG00733	long	PHASE_SWITCH	locus	high	S3	pat		2
+HG00733	long	PHASE_SWITCH	locus	low	S3	mat		35
+HG00733	long	PHASE_SWITCH	locus	low	S3	pat		10
+HG00733	long	UNSUPPORTED	locus	low	S1	mat		1
+HG00733	long	UNSUPPORTED	locus	low	S1	pat		1
+HG00733	long	UNSUPPORTED_JOIN	locus	high	S4	mat		4
+HG00733	long	UNSUPPORTED_JOIN	locus	high	S4	pat		2
+HG00733	long	UNSUPPORTED_JOIN	locus	low	S4	mat		5
+HG00733	long	UNSUPPORTED_JOIN	locus	low	S4	pat		8

@@ -1,0 +1,10 @@
+sample	what_the_long_reads_said	the_parents_reads	places	all_the_other_sets_hold_them	no_other_set_holds_them
+HG00733	carried	do not hold them	2637	499	1132
+HG00733	carried	hold some	292	114	105
+HG00733	carried	hold them	595	375	140
+HG00733	not_carried	do not hold them	734	39	456
+HG00733	not_carried	hold some	20	0	14
+HG00733	not_carried	hold them	5	0	4
+HG00733	unclear	do not hold them	669	42	365
+HG00733	unclear	hold some	51	4	16
+HG00733	unclear	hold them	16	6	2

@@ -1,0 +1,37 @@
+sample	class	of_them	rule	kind_of_change	places	places_at_a_call_of_the_two_runs_compared	places_at_a_call_of_other_runs_only	places_at_no_call	places_at_a_label_counted_as_an_error	places_at_a_possibly_het_label_alone	places_at_a_call_of_at_most_1_kb
+NA19036	BASE_ERROR	every listed one	as listed	a length off by one base	144	54	3	87	56	1	3
+NA19036	BASE_ERROR	every listed one	as listed	a length off by two or more	101	57	44	0	101	0	92
+NA19036	BASE_ERROR	every listed one	as listed	an exchanged base	60	43	17	0	50	10	55
+NA19036	BASE_ERROR	every listed one	as listed	no correction written	0	0	0	0	0	0	0
+NA19036	BASE_ERROR	every listed one	within 1 base	a length off by one base	144	54	3	87	56	1	3
+NA19036	BASE_ERROR	every listed one	within 1 base	a length off by two or more	101	57	44	0	101	0	92
+NA19036	BASE_ERROR	every listed one	within 1 base	an exchanged base	60	43	17	0	50	10	55
+NA19036	BASE_ERROR	every listed one	within 1 base	no correction written	0	0	0	0	0	0	0
+NA19036	BASE_ERROR	every listed one	within 30 bases	a length off by one base	144	54	3	87	56	1	4
+NA19036	BASE_ERROR	every listed one	within 30 bases	a length off by two or more	101	57	44	0	101	0	92
+NA19036	BASE_ERROR	every listed one	within 30 bases	an exchanged base	60	43	17	0	50	10	56
+NA19036	BASE_ERROR	every listed one	within 30 bases	no correction written	0	0	0	0	0	0	0
+NA19036	MISSING_ALLELE	every listed one	as listed	a length off by one base	46	3	1	42	3	1	0
+NA19036	MISSING_ALLELE	every listed one	as listed	a length off by two or more	5	1	2	2	3	0	3
+NA19036	MISSING_ALLELE	every listed one	as listed	an exchanged base	144	6	84	54	6	84	81
+NA19036	MISSING_ALLELE	every listed one	as listed	no correction written	39	0	2	37	0	2	2
+NA19036	MISSING_ALLELE	every listed one	within 1 base	a length off by one base	46	3	1	42	3	1	0
+NA19036	MISSING_ALLELE	every listed one	within 1 base	a length off by two or more	5	1	2	2	3	0	3
+NA19036	MISSING_ALLELE	every listed one	within 1 base	an exchanged base	144	7	136	1	10	133	134
+NA19036	MISSING_ALLELE	every listed one	within 1 base	no correction written	39	0	2	37	0	2	2
+NA19036	MISSING_ALLELE	every listed one	within 30 bases	a length off by one base	46	3	1	42	3	1	0
+NA19036	MISSING_ALLELE	every listed one	within 30 bases	a length off by two or more	5	1	3	1	4	0	4
+NA19036	MISSING_ALLELE	every listed one	within 30 bases	an exchanged base	144	7	137	0	10	134	135
+NA19036	MISSING_ALLELE	every listed one	within 30 bases	no correction written	39	0	2	37	0	2	2
+NA19036	BASE_ERROR	those that pass every step of support	as listed	a length off by one base	65	19	1	45	19	1	0
+NA19036	BASE_ERROR	those that pass every step of support	as listed	a length off by two or more	31	20	11	0	31	0	31
+NA19036	BASE_ERROR	those that pass every step of support	as listed	an exchanged base	11	6	5	0	8	3	10
+NA19036	BASE_ERROR	those that pass every step of support	as listed	no correction written	0	0	0	0	0	0	0
+NA19036	BASE_ERROR	those that pass every step of support	within 1 base	a length off by one base	65	19	1	45	19	1	0
+NA19036	BASE_ERROR	those that pass every step of support	within 1 base	a length off by two or more	31	20	11	0	31	0	31
+NA19036	BASE_ERROR	those that pass every step of support	within 1 base	an exchanged base	11	6	5	0	8	3	10
+NA19036	BASE_ERROR	those that pass every step of support	within 1 base	no correction written	0	0	0	0	0	0	0
+NA19036	BASE_ERROR	those that pass every step of support	within 30 bases	a length off by one base	65	19	1	45	19	1	0
+NA19036	BASE_ERROR	those that pass every step of support	within 30 bases	a length off by two or more	31	20	11	0	31	0	31
+NA19036	BASE_ERROR	those that pass every step of support	within 30 bases	an exchanged base	11	6	5	0	8	3	11
+NA19036	BASE_ERROR	those that pass every step of support	within 30 bases	no correction written	0	0	0	0	0	0	0

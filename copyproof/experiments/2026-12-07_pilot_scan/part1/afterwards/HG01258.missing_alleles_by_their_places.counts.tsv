@@ -1,0 +1,22 @@
+sample	what	n	of
+HG01258	places listed for a missing allele	353	
+HG01258	alleles that these places stand for	216	
+HG01258	alleles listed at two places	137	216
+HG01258	listed places at which nearly all long reads hold the allele	90	353
+HG01258	listed places at which about half of the long reads hold the allele	179	353
+HG01258	listed places at which a minority of the long reads hold the allele	84	353
+HG01258	listed places at which more long reads hold the release's sequence than the allele	163	353
+HG01258	alleles listed only where a minority of the long reads hold them	4	216
+HG01258	alleles at whose every listed place more long reads hold the release's sequence than the allele	32	216
+HG01258	alleles held by long reads at one place only, where 2 or more hold the allele and 2 or more the release's sequence	47	216
+HG01258	... of them named at one place only	17	47
+HG01258	... of them with nearly all long reads at that place holding the allele	7	47
+HG01258	... of them with about half	38	47
+HG01258	... of them with a minority	2	47
+HG01258	listed places at which nearly all long reads hold the allele, of alleles with that pattern	7	90
+HG01258	alleles with a listed place at which nearly all long reads hold the allele and none the release's sequence	29	216
+HG01258	exchanged bases that the sheets wrote for these places	90	
+HG01258	... inside the row	38	90
+HG01258	... on the base before the row's start	29	90
+HG01258	... on the base at the row's end	20	90
+HG01258	... further from the row	3	90

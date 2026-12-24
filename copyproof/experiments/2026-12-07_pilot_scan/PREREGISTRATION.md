@@ -867,3 +867,341 @@ few to say, what the nanopore reads say; and at each of these, what NA19240's tw
 hold. A nanopore read has more errors than a HiFi read and they are not spread evenly, so the
 package's rule, made for HiFi reads, may not hold for them: the trial is to say, and nothing of it
 enters a list before that is known.
+
+### 2026-12-21 and 2026-12-22: after results of the first two samples
+
+What follows was added or changed after results of pilot samples had been seen: HG00733's from
+19:24 CST on 2026-12-21, HG02818's from 00:11 on 2026-12-22. None of it changes a rule, a
+threshold, a prediction, a declared script or a declared table, and none of it is a declared
+number: what these scripts give was looked at afterwards and is reported as such. Where a rule of
+an added script was fixed on a pilot sample's tables, the entry names the sample; it is applied to
+the other samples as it stands. The counts given for pilot samples are those seen when the rule
+was made; their tables come with the record of part 1.
+
+**The trial with the nanopore reads has run** (NA19240, 2026-12-21, 21:16 to 22:24 CST, all 3,000
+places answered in one round; `rehearsal/NA19240.nanopore_points.tsv`,
+`rehearsal/NA19240.nanopore_beside_hifi.tsv`). What it was set to report:
+
+| The HiFi reads | Nanopore: carried | not carried | unclear |
+|---|---|---|---|
+| carried (505) | 434 | 45 | 26 |
+| not carried (520) | 16 | 491 | 13 |
+| too few to say (1,975) | 80 | 1,612 | 283 |
+
+Where both kinds of read answer, they give the same answer at 925 of 986 places. Her two other
+assemblies: both hold the release's k-mers at 343 of the 434 places that both kinds of read carry,
+and neither holds them at 432 of the 491 that neither kind carries; at the 45 places that the HiFi
+reads carry and the nanopore reads do not, neither assembly holds them at 37.
+
+What the trial was not set to ask, and what limits it: whether a nanopore answer can be trusted
+where the HiFi reads cannot give one. The same table answers that. Of the places at which the
+HiFi reads are too few to say, both other assemblies hold the release's k-mers at 32, so that the
+sequence there is real: the nanopore reads carry it at 4, do not at 13 and cannot say at 15. In
+the sequence where HiFi reads are thin, the package's rule fails on nanopore reads for most of what
+is real. So the 1,612 places are no findings of the nanopore reads; at 1,575 of them neither other
+assembly holds the release's k-mers, and it is that, with the parents' reads, on which they rest.
+A nanopore answer is a second witness where the HiFi reads answer, and none where they do not.
+
+The trial read reads of the R10.4.1 chemistry. HPRC's nanopore alignments of part 1's samples are
+of that chemistry for HG02818 and NA19036 and of the older R9.4.1 for HG00733, HG01258 and HG02615,
+on which the rule was not tried. `nanopore_trial.py ask` is run on the pilot samples as it stands,
+each into a folder of its own; a sample's own table of the two kinds of read is the trial for its
+chemistry, and nothing that the nanopore reads give enters a list.
+
+**The witnesses of a listed wrong base, side by side** (`wrong_bases_by_their_support.py`). A row a
+listed wrong base, a column a witness that the list or the sheets already hold, and the places
+counted step by step: listed; in ordinary sequence (the list's `where` is "none of these"); on a
+sequence of 10 Mb or more; neither parent's reads hold the release's k-mers; no other assembly of
+the person holds them; nearly all long reads hold one other version at a position there. A sample
+without a witness of a kind skips that step, and the table says so. The steps were fixed on
+HG00733's tables. On NA19240, from the rehearsal's tables: 485, 188, 169, 164, 147 and 79 places,
+the 79 in 61 groups, 42 of them at no Flagger or NucFlag call
+(`rehearsal/NA19240.wrong_bases_by_their_support.counts.tsv`).
+
+**The long reads read by read at every place asked, and what only part of them hold**
+(`reads_at_every_place_asked.py`). The run with long reads calls a run of the release's k-mers
+carried when 80% of them are each found in two long reads or more. Two reads are enough, and the
+run keeps no reads, so its answer does not say what share of the long reads hold the release's
+sequence. The script reads the long reads at every place asked, from the alignment that the
+long-read check read, and counts them as the sheets do. On HG00733 a median of about half of the
+long reads hold the release's sequence at a carried place, and three quarters or more do at few.
+At the maintainer's word (2026-12-21) it writes, for each sample, a table of the positions at
+carried places where a quarter or more of the long reads hold something else than the release,
+each with what it is taken for:
+
+- *a base that part of the cells behind the long reads carry*: the reads differ by another base,
+  ten long reads or more lie there, and neither parent's reads hold the place's k-mers (for a
+  sample without parents, that witness is missing and the table says so);
+- *a length that part of the long reads hold*: the reads differ by a number of bases, which at a
+  run of one base or a short repeat is not told apart from an error of the reads;
+- *a version that a few long reads hold against nearly all the others*: a quarter or fewer hold
+  the release's version and over three quarters hold one other version. But for those few reads
+  such a place is a wrong base of the list;
+- *in a parent's reads too*; and *too few long reads there to say*.
+
+Beside each: how many of the reads are placed with a mapping quality of 20 or more, what lies
+around the place (telomere repeats, a run of 8 or more of one base, a short repeat of 12 bases or
+more, or none of these), the other assemblies, and HPRC's annotation and calls where given. The
+rules were fixed on HG00733's tables; the third value was added after the first table of that
+sample had been seen. Nothing of this table is on the list.
+
+**Telomere repeats are named** (`the_list.py`, column `where`). HPRC's annotation, as the list
+reads it, names no telomere repeats, so a wrong base in the repeats at a chromosome's end was said
+to lie in none of the annotated kinds: 64 of HG00733's 336 such places, on which it was seen. A
+place of the run with long reads whose stretch, as that run cut it out, is TTAGGG or CCCTAA for a
+third or more, and for which the annotation names nothing or was not given, now lies in "telomere
+repeats". Nothing else of a list changes. In the rehearsal's lists that is 23 wrong bases and 2
+false joins of NA19240 and 22 and 3 of HG01943; NA19240's wrong bases in none of the annotated
+kinds are 188 in 157 groups, where the entry above has 211 in 166, and the 118 of them on
+sequences of 10 Mb or more at no call of HPRC are unchanged (`rehearsal/the_list_where.tsv`).
+
+**A labelled allele at a place where no long read holds the release's sequence is listed**
+(`the_list.py`). An allele labelled `part_of_cells` stands beside the list. The label goes by the
+short reads' count alone. Where long reads at the place hold the allele, enough of them to be
+sorted as nearly all, and not one holds the release's sequence, the release's own long reads do
+not bear the release out there, whatever share of the cells carries the allele: the place is
+listed as any other allele that the release lacks, with words that say both. That is 2 places of
+HG02818, on which it was seen, 1 of NA19240 and none of HG00733 or HG01943; NA19240's list is 709
+places in 646 findings, where the entry above has 708 in 645 (`rehearsal/the_list_counts.tsv`).
+For half an hour on 2026-12-22 the rule was wider, every labelled allele that nearly all long
+reads hold (8 places of HG02818 and 2 of NA19240). It was narrowed when the reads were looked at:
+at seven of those ten the release's sequence is in 3 to 12 of its own long reads, which is what
+chance gives where the cells that carry a change are about six in ten. Those stay beside the list.
+
+**A named sample without parents** (NA19036). Its two other assemblies are not in its scored
+run but in a scan of their own, which the driver makes for the scoring. `parents_as_a_witness.py`
+given that scan writes what those assemblies hold at each place and nothing of parents, the list
+then says nothing of parents there, and its counts take the other assemblies all the same (they
+had been counted only where parents were). Made before that sample had finished its stages.
+
+**The steps for a finished sample** (`after_a_sample.py`) are two more: the table of the
+witnesses of a wrong base after the sheets, and again after the second pass; and last the long
+reads read by read at the places of the second pass, or of the declared run where there is none.
+
+**A watch for remote reads that stop moving** (`stalled_remote_reads.py`). On 2026-12-21 the
+machine ran out of battery and slept from 20:24 to 20:28 CST. One read of HPRC's alignment never
+moved again after the wake, with its connections open; it was stopped by hand and its step asked
+again. The steps that read a remote alignment ask again when a request fails, and none gives up
+on one that neither fails nor moves. The watch looks once a minute at this session's reads of a
+remote alignment and stops one that was running across a sleep and has not moved for 5 minutes
+since the wake, or any other after 45 minutes, which is longer than the data drive's own pauses.
+It makes no call and reads no result.
+
+**Files fetched beside the driver.** HPRC's annotation of HG01258 and HG02615 (satellites and
+segmental duplications, 8 files, 37,477,863 and 38,237,715 bytes) on 2026-12-21 at 20:10 CST,
+after the change above had reached GitHub and with the maintainer's word; each file has the MD5
+that the server gives for it, and none has been used: neither sample has run. HPRC's nanopore
+alignments were read by region for NA19240, HG00733 and HG02818, and its HiFi alignments once more
+for the counts above; nothing of them is kept but tables and the alignments' indexes.
+
+**A third fetch for NA19036, a step outside section 6.** On 2026-12-22 the driver stopped at
+NA19036's check stage twice, after the first fetch (01:34 CST) and after the second (01:50): the
+same two files of the HGSVC3 collection, one haplotype of the Verkko assembly and one of the
+hifiasm assembly, did not match their published MD5, with another MD5 each time and the published
+size both times. By section 6 the pilot stopped there and the maintainer was told. The cause was
+read from the two files of the second fetch: each holds, once, 199 bytes of the server's own
+error text (`ConnectionClosedException`, "Premature end of Content-Length delimited message
+body") in the place of the file's bytes, at the byte that the numbers in the text give; every
+other block of both files checks. The server had lost the connection to its own store in the
+middle of an answer and written its error into the body, and the fetch went on from its byte
+count. The maintainer's word, to "Let the pilot's driver go on with NA19036, using the two
+checked copies?": "Yes, go on" (2026-12-22). The two files of the second fetch were moved aside
+and are kept; copies fetched over one connection, each with its published MD5, were put in their
+place; and the driver's check stage, unchanged, found all twelve of the sample's files to match
+their published MD5 (08:27 CST) before anything of the sample was counted or run. The two files
+of the first fetch had been removed to make the second.
+
+### 2026-12-22: after results of the three named samples
+
+What follows was added on 2026-12-22 after the three named samples had finished their declared
+stages (NA19036 at 10:43 CST) and after the comparisons of section 3.2 had been computed for them
+with the declared script. It was written from 12:08 to 12:19 CST, while HG01258's reads were being
+counted and no result of the fourth or the fifth sample existed, but for one paragraph, which gives
+its own time. As in the entry above, none of it changes a rule, a threshold, a prediction, a
+declared script or a declared table, and none of it is a declared number.
+
+**What the sample's own reads hold where the other assemblies differ from the release**
+(`discordances_by_the_reads.py`). The comparison "2 loss" of section 3.2, of the surplus copies of
+5 kb and more that both other assemblies lack, those that the package finds, did not hold on any
+of the three named samples: 42 of 52, 87 of 114 and 43 of 82, against the 117 of 127 predicted. The
+verdicts stand as they are. The script was written to see what the missed ones are: errors that
+the package does not call, or places where both other assemblies are wrong. For every assessable
+discordance of 5 kb and more it takes, from the windows that the scored run keeps, the sample's
+short reads over the release's copies (1 where the reads hold what the release holds), sets beside
+it the other assemblies' copies over the release's, and says where the reads lie between the two:
+"the other assemblies' number" up to a quarter of the way to the release's, "the release's number"
+from three quarters, "between" otherwise, and "beyond" one of them where the reads lie outside the
+two by more than half the distance between them. It also says whether one of the package's own
+copy-number segments of that direction, issue or anomaly of depth, covers half of the discordance.
+The bounds were fixed on the three samples' tables. Seen on them when the script was written: at
+the 248 assessable discordances of that kind the reads hold the other assemblies' number, or still
+fewer copies, at 206, lie between at 39 and hold the release's number at 3; of the 76 that the
+package missed, at 58, 15 and 3. A discordance is no finding by itself: the scorer marks every
+stretch whose k-mers the other assemblies hold at another number, the copy that is surplus and the
+copies that are not, so that neither the number of discordances nor their bases is that of errors.
+
+**The script was brought in line with the record of 2026-11-14** (13:07 to 13:15 CST, after
+HG01258's scored run had finished at 13:05:47; nothing of that sample was read for it, and its
+discordances cannot exist before its second judge, which had not run). The record of the held-out
+test on NA19240 had looked at her twelve missed discordances in the same way, with the same two
+ratios (`../2026-11-14_na19240_heldout/after.py`, `after_missed_summary.tsv`,
+`after_reads_as_referee.tsv`). Three things follow that record now. The depth of one copy is the
+run's own, from its summary, where the script first took the first estimate that the windows' file
+holds, which is up to 1.3% lower. Two columns go by that record's rules: to which of the two the
+reads are nearer, by the midpoint, and the kind of the package's own segments, of either direction,
+that covers most of the discordance, with "no segment" under a tenth. Run on the rehearsal's run of
+NA19240, the script gives that record's two tables row for row, counts, bases and medians. With
+the run's own depth the counts of the paragraph above are, as the script stands: 209, 36 and 3 at
+the 248, and 59, 14 and 3 at the 76 missed. By that record's rules the reads are nearer to the
+other assemblies at 236 of the 248 and at 68 of the 76 missed, and at the 76 missed the package
+holds a segment judged a change of depth at 40, an irregular one at 22, an ambiguous one at 5, a
+change of copies at 2, and no segment at 7. It makes no issue of the first two kinds.
+
+**The immunoglobulin loci are named for a discordance** (the same script). The samples are B-cell
+lines. In the three immunoglobulin loci a B cell removes DNA when it rearranges them, and the
+cells of a line need not all carry one rearrangement, so that a difference there between
+assemblies, or between an assembly and the reads, is no plain error of an assembly. A discordance
+is said to lie in a locus when half or more of it aligns inside the locus on GRCh38 (the reference
+that the pilot already holds; minimap2 2.30 with `-x asm20`, alignments of 1 kb or more at 95%
+identity or more; the loci by NCBI Gene on GRCh38.p14: IGK, chromosome 2, 88,857,361 to 90,235,368;
+IGH, chromosome 14, 105,586,437 to 106,879,844; IGL, chromosome 22, 22,026,076 to 22,922,913).
+This was added when NA19036's largest missed discordances were seen to lie where those loci are.
+Seen then: 43 of NA19036's 82 assessable discordances of that kind lie in a locus, and the package
+found 9 of the 43; outside the loci it found 34 of 39. Seven sequences of its release of under
+1 Mb, 2.6 Mb together, carry such discordances and lie in a locus over their whole length. None of
+HG00733's 52 or HG02818's 114 lies in a locus. So the loci account for what NA19036 falls short by
+beyond the other two samples, and not for the shortfall: outside the loci the three samples
+together are 163 of 205, which by the test of section 3 still does not hold (p = 0.0013), and
+NA19036 alone is 34 of 39 (p = 0.26). The lists do not name the loci; of the 2,704 listed places of the
+three samples 17 lie in one by the same measure on the place and 5 kb either side, counted once by
+hand and by no script of this folder.
+
+**The nanopore reads' answers are counted by a script** (`nanopore_as_a_second_witness.py`). The
+entry above says that a nanopore answer is a second witness where the HiFi reads answer and none
+where they do not, from one table of NA19240. For the pilot samples the counts behind that were
+first made by hand. The script makes them, the same way for each sample: the nanopore reads'
+answers at every place asked by the HiFi reads' answer; at places whose sequence is taken as real
+because a parent's reads or both other assemblies hold its k-mers, where the HiFi reads carry them
+and where the HiFi reads cannot say; at the listed wrong bases; and at the places of the table of
+what only part of the long reads hold; each also by what lies around the place. The break-down by
+what lies around was added on NA19036's table: of its 40 places taken as real at which the HiFi
+reads cannot say, 32 are in telomere repeats, so that its own table says little of other
+sequence. On HG02818 the sentence above does not rest on telomere repeats: where a parent's reads
+hold the k-mers and the HiFi reads cannot say, in neither a repeat nor a run of one base, the
+nanopore reads carry them at 5 places, do not at 9 and cannot say at 4; where the HiFi reads carry
+them, at 137 of 139. A listed place is matched to the place asked by its first base, since the
+scored run and the run with long reads give a place's end differently.
+
+**A chosen sample's other assembly as a witness** (`parents_as_a_witness.py`, `after_a_sample.py`;
+14:02 to 14:05 CST, after HG01258 had finished its declared stages at 14:00 and its declared tables
+had been made and read as a preview, and before a list of it existed). A named sample's two HGSVC3
+assemblies are a witness at every place asked of the long reads, because they are in its scored
+run or in the scan made for its scoring. A chosen sample's other assemblies are in the second
+judge's scan only, which that script removes when it has scored. So that a chosen sample's listed
+wrong bases have that witness as well, the scan is kept until the witness step has read it, and
+the step sets beside the parents what those other assemblies hold of which `judges.tsv` says that
+they can judge bases. That table was written on 2026-12-21, before any sample ran: for HG01258 it
+names one assembly, of other HiFi reads (`hifi_trio`), and for HG02615 none, whose table of
+witnesses then says that it has no such witness. The two scans are of the same release and the
+same reads of the sample, and the step stops if a place has another number of unread k-mers in the
+second. For HG01258 the scan was kept by writing the second judge's own marker of its last step
+before that step ran (14:02), the script being under way without `--keep-track`.
+
+**Words of one table** (`nanopore_as_a_second_witness.py`; 16:28 CST, after HG01258's table had been
+read). The script said "both other assemblies" where the table of witnesses holds every other
+assembly asked: two of a named sample, one of HG01258. It now says "the other assemblies". No
+count changes; the tables of the four samples were made again with the new words.
+
+**A script that copies tables** (`record_tables.py`; 16:57 CST). The declared script copies the
+declared tables into the record. The tables of what this section added lie in each sample's
+folder on the drive; this script copies them beside the record as they are and lists them with
+their checksums. It computes nothing and stops if a table holds a local path.
+
+**A count corrected** (17:55 CST, when the record of part 1 was written). The paragraph on the
+immunoglobulin loci above says that 17 of the 2,704 listed places of the three named samples lie
+in a locus. The 2,704 are the rows that the three lists mark as listed, and they include the 250
+alleles that stand beside the lists as carried by part of the cells (14 of HG00733 and 236 of
+HG02818). The three lists hold 2,454 places, and all 17 are among them.
+
+### 2026-12-22: after the results of all five samples, and a review of the method
+
+Written from 21:13 to 21:50 CST on 2026-12-22. By then every sample of part 1 had finished its
+declared stages (the last at 17:22), every table of part 1 had been read, and the record of part 1
+had been written and not committed. Nothing below is a declared number, changes a call, or takes
+a place on or off a list.
+
+**What led to it.** The maintainer had a review of the method made in another session on
+2026-12-22. At about 18:45 CST the session that started the pilot passed on five of its findings,
+all on the lists and on the words of the record: the rows for missing alleles, a pattern of a
+change in part of the cells on NA19036, the package's sentence at a wrong base, that a list is no
+count, and that "at no call of HPRC" was said of two files. At about 20:30 it passed on its
+recount of the review's comparison of the three named samples' lists with four further files of
+HPRC's calls. The pilot's session read neither the review's report nor its notes, which speak of
+drawn samples (section 5). It checked the numbers passed on from the tables of part 1 and from the
+review's copies of the call files, which lie on the data drive. The maintainer's word for the
+changes below was given at about 21:10 CST.
+
+**The listed places beside every run of HPRC's calls** (`hprcs_call_sets.py`; the files fetched
+from 21:22:38 to 21:23:04, the tables last made at 21:36). The list holds the calls of the two
+files that HPRC's index of release 2 names for a sample: the conservative track of Flagger v1.2.0
+and NucFlag v0.3.3, on the HiFi reads. HPRC's bucket holds seven runs of Flagger v1.2.0 and v1.2.1
+and of NucFlag v0.3.3 and v1.0.0-a2 for each of the five samples, and for four of them runs of
+Flagger v1.1.0, an earlier version, which are left out. The script's `fetch` lists the bucket and
+takes, for a sample whose scored run
+is done, the files of the six tracks that the list did not compare (every call of Flagger v1.2.0
+on the HiFi and on the nanopore reads, Flagger v1.2.1 on both, NucFlag v1.0.0-a2 on both) and the
+files of NucFlag v0.3.3 that were issued a second time: 50 files of the five samples, 17,485,027
+bytes, each with the size and the MD5 that the bucket lists. The 15 of them that the review had
+fetched are the same by MD5. Its `count` sets every listed place beside all eight tracks, by three
+rules for a call at a place (the list's own, overlap with the row; a call up to one base away; a
+call up to 30 bases away), and writes the tables that the script's head names.
+
+What was known when its rules were fixed: the three rules, and that the two labels of a possibly
+heterozygous site are kept apart from the other labels, were fixed on the three named samples'
+numbers as they were passed on, before the two chosen samples were counted. The sorting by the
+kind of change and the table of moved places were written with them. The bound of 1,000 bases for
+a call that names a place and not a region, and the table of the runs' own calls, were added after
+the first tables of all five samples had been read.
+
+For the three named samples the script gives the numbers that were passed on, which were of six
+of the eight tracks. Wrong bases at a call of the two runs that the list compared, of other runs
+only and of no run: 632, 275 and 369 by the list's own rule. Alleles, each counted once: 52, 242
+and 381 by the list's own rule; 56, 368 and 251 with a call up to one base away; 57, 376 and 242
+with a call up to 30 bases away. The two tracks more (every call of Flagger v1.2.0 on the HiFi
+reads, NucFlag v1.0.0-a2 on the nanopore reads) change none of these numbers.
+
+**A wrong base says what the long reads of its sheet hold** (`the_list.py --evidence`;
+`after_a_sample.py`, step `counted`; made for the five samples from 21:29:07 to 21:29:15). The
+package's sentence at a wrong base of the run with long reads, "in no short read and in no long
+read", is its rule and no count: its engine keeps a k-mer that it met in one long read as absent.
+The list's column `the_long_reads_here`, which was empty at a wrong base, now holds what the sheet
+of the place counted: the long reads over the place, those that hold something else and those
+that hold the release's sequence. The sheets are drawn from the list, so the list is made first
+without this and, as the last step for a sample, once more with it. The seven lists of the five
+samples (two samples have one of the declared run's places and one of the second pass) were made
+again and compared with those before: every column but this one is the same in every row, this
+column is the same in every row that is no wrong base, and the `.bed` file and the two tables of
+counts are the same byte for byte. `evidence_sheet.py` prints the line of the declared check for
+an allele's k-mers at a missing allele only, where it had printed any text of that column.
+
+**The faults of the rows for missing alleles are counted** (`missing_alleles_by_their_places.py`;
+21:31, its tables last made at 21:45). An allele a row, with every place it is named at and the
+long reads there, from the list's own column, and the counts: the rows and the alleles they stand
+for; the rows at which more long reads hold the release's sequence than the allele; the alleles
+that long reads hold at one place only where two or more hold the allele and two or more the
+release's sequence, with how the long reads at that place are split; and, for every exchanged
+base that the sheets wrote for a listed place of a missing allele, where it lies by the row. The
+bound of two reads is that of the count passed on. That count took the pattern for a change in
+part of the cells. The split was added here when the first tables had been read: where nearly all
+long reads at the place hold the allele, an error of the release with a few reads of the other
+haplotype fits as well, and the record says so. For NA19036 the script gives
+114 of 180 alleles with that pattern and 77 of the 126 rows at which nearly all long reads hold
+the allele, and for the three named samples 295 exchanged bases inside their row, 95 on the base
+before its start, 68 on the base at its end and 8 further away: the numbers that were passed on.
+
+**The tables are copied** by `record_tables.py`, which names the new ones and the log of the
+fetch.
+
+**What is not done.** The rows for missing alleles are as they were. Making them anew, an allele a
+row with its position from the correction and the alleles with the pattern set apart, is a
+follow-up (`PLAN.md`).

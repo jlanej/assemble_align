@@ -1,0 +1,27 @@
+sample	what	predicted	found	p_lower_one_sided	holds
+HG00733	switch calls with 10 sites or more on the Verkko assembly that the trio-phased haplotypes confirm, of those they confirm or contradict	7 of 7	4 of 4	1.0	yes
+HG00733	assessed sequences of the two haplotype files for which hapmers and the trio-phased haplotypes name the same parent, of those the haplotypes can name	103 of 103	69 of 69	1.0	yes
+HG00733	PHASE_SWITCH calls		48		reported without a verdict
+HG00733	PHASE_SWITCH calls with 10 sites or more		9		reported without a verdict
+HG00733	... unclear with 10 sites or more		5		reported without a verdict
+HG00733	... bases		0		reported without a verdict
+HG00733	... confirmed with under 10 sites		10		reported without a verdict
+HG00733	... contradicted with under 10 sites		10		reported without a verdict
+HG00733	MISPLACED_PIECE calls		0		reported without a verdict
+HG00733	bins that follow the other parent by the trio-phased haplotypes		94		reported without a verdict
+HG00733	... of those, flagged by the audit		8		reported without a verdict
+HG00733	bins flagged by the audit		27		reported without a verdict
+HG00733	... of those, following the other parent by the trio-phased haplotypes		8		reported without a verdict
+HG02818	switch calls with 10 sites or more on the Verkko assembly that the trio-phased haplotypes confirm, of those they confirm or contradict	7 of 7	37 of 42	0.4461	yes
+HG02818	assessed sequences of the two haplotype files for which hapmers and the trio-phased haplotypes name the same parent, of those the haplotypes can name	103 of 103	147 of 147	1.0	yes
+HG02818	PHASE_SWITCH calls		141		reported without a verdict
+HG02818	PHASE_SWITCH calls with 10 sites or more		47		reported without a verdict
+HG02818	... unclear with 10 sites or more		5		reported without a verdict
+HG02818	... bases		0		reported without a verdict
+HG02818	... confirmed with under 10 sites		36		reported without a verdict
+HG02818	... contradicted with under 10 sites		17		reported without a verdict
+HG02818	MISPLACED_PIECE calls		0		reported without a verdict
+HG02818	bins that follow the other parent by the trio-phased haplotypes		568		reported without a verdict
+HG02818	... of those, flagged by the audit		342		reported without a verdict
+HG02818	bins flagged by the audit		390		reported without a verdict
+HG02818	... of those, following the other parent by the trio-phased haplotypes		342		reported without a verdict
