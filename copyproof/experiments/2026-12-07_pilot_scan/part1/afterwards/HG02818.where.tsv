@@ -1,0 +1,38 @@
+sample	found_by	class	where	size_of_its_sequence	places	groups	within_10_kb_of_the_end_of_their_sequence	at_no_call_of_hprc
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	between the satellites of a centromere	10 Mb or more	3	2	0	3
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	none of these	1 Mb to 10 Mb	30	13	0	8
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	none of these	10 Mb or more	170	162	1	122
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	none of these	under 1 Mb	9	6	0	1
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	rDNA	1 Mb to 10 Mb	8	8	0	1
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	rDNA	10 Mb or more	6	3	0	1
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	rDNA	under 1 Mb	9	9	1	1
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	satellite: HSat1A	1 Mb to 10 Mb	104	30	0	26
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	satellite: HSat1A	10 Mb or more	53	15	0	28
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	satellite: HSat1A	under 1 Mb	1	1	0	0
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	satellite: HSat1B	1 Mb to 10 Mb	4	2	0	2
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	satellite: HSat1B	10 Mb or more	1	1	0	0
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	satellite: HSat3	10 Mb or more	5	4	0	2
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	satellite: active_hor	1 Mb to 10 Mb	9	1	0	0
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	satellite: active_hor	10 Mb or more	3	3	0	1
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	satellite: active_hor	under 1 Mb	6	4	5	1
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	satellite: bSat	10 Mb or more	1	1	0	0
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	satellite: mon	10 Mb or more	2	1	0	2
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	segmental duplication	1 Mb to 10 Mb	2	2	0	0
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	segmental duplication	10 Mb or more	31	15	16	9
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	segmental duplication	under 1 Mb	6	6	2	4
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	telomere repeats	1 Mb to 10 Mb	4	3	1	2
+HG02818	short and long reads together, in the run with long reads	BASE_ERROR	telomere repeats	10 Mb or more	22	11	17	4
+HG02818	short and long reads together, in the run with long reads	FALSE_JOIN	telomere repeats	10 Mb or more	1	1	1	0
+HG02818	short reads, and the release's own long reads show it as well	BASE_ERROR	none of these	10 Mb or more	8	8	0	7
+HG02818	short reads, and the release's own long reads show it as well	BASE_ERROR	segmental duplication	10 Mb or more	1	1	0	0
+HG02818	short reads, and the release's own long reads show it as well	COLLAPSE	none of these	10 Mb or more	1	1	0	1
+HG02818	short reads, and the release's own long reads show it as well	COLLAPSE	segmental duplication	10 Mb or more	4	4	0	2
+HG02818	short reads, and the release's own long reads show it as well	EXPANSION	between the satellites of a centromere	10 Mb or more	1	1	0	1
+HG02818	short reads, and the release's own long reads show it as well	EXPANSION	none of these	10 Mb or more	2	2	0	1
+HG02818	short reads, and the release's own long reads show it as well	EXPANSION	segmental duplication	10 Mb or more	15	15	0	0
+HG02818	short reads, and the release's own long reads show it as well	EXPANSION	segmental duplication	under 1 Mb	4	4	4	0
+HG02818	short reads, and the release's own long reads show it as well	MISSING_ALLELE	none of these	10 Mb or more	221	208	0	192
+HG02818	short reads, and the release's own long reads show it as well	MISSING_ALLELE	segmental duplication	10 Mb or more	3	3	0	1
+HG02818	short reads, and the release's own long reads show it as well	MISSING_HAPLOTYPE	none of these	10 Mb or more	34	30	0	0
+HG02818	short reads, and the release's own long reads show it as well	MISSING_HAPLOTYPE	segmental duplication	10 Mb or more	3	3	0	0
+HG02818	short reads, and the release's own long reads show it as well	MISSING_JUNCTION	none of these	10 Mb or more	1	1	0	0

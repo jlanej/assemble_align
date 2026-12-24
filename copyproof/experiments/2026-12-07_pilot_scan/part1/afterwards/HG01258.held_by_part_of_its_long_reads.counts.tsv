@@ -1,0 +1,40 @@
+sample	what_it_is_taken_for	of_the_long_reads	around_it	positions	places	median_share_with_the_releases	most_reads_placed_with_mapping_quality_20_or_more	the_other_assemblies_hold_them	the_other_assemblies_do_not_hold_them	in_ordinary_sequence_by_hprcs_annotation	at_no_call_of_hprc
+HG01258	a base that part of the cells behind the long reads carry	every	every	19	19	0.32	8	11	8	17	18
+HG01258	a length that part of the long reads hold	every	every	216	160	0.6	99	67	141	191	197
+HG01258	a version that a few long reads hold against nearly all the others	every	every	24	24	0.164	12	3	21	21	21
+HG01258	in a parent's reads too	every	every	350	276	0.661	221	243	46	314	320
+HG01258	too few long reads there to say	every	every	62	45	0.5	30	29	28	50	34
+HG01258	a base that part of the cells behind the long reads carry	a quarter or fewer hold the release's	every	2	2	0.25	1	1	1	2	2
+HG01258	a base that part of the cells behind the long reads carry	more than a quarter hold the release's	every	17	17	0.321	7	10	7	15	16
+HG01258	a length that part of the long reads hold	a quarter or fewer hold the release's	every	8	8	0.207	3	0	8	8	8
+HG01258	a length that part of the long reads hold	more than a quarter hold the release's	every	208	152	0.609	96	67	133	183	189
+HG01258	a version that a few long reads hold against nearly all the others	a quarter or fewer hold the release's	every	24	24	0.164	12	3	21	21	21
+HG01258	in a parent's reads too	a quarter or fewer hold the release's	every	7	7	0.188	0	2	5	6	7
+HG01258	in a parent's reads too	more than a quarter hold the release's	every	343	269	0.667	221	241	41	308	313
+HG01258	too few long reads there to say	a quarter or fewer hold the release's	every	12	10	0.167	3	5	6	10	2
+HG01258	too few long reads there to say	more than a quarter hold the release's	every	50	38	0.571	27	24	22	40	32
+HG01258	a base that part of the cells behind the long reads carry	a quarter or fewer hold the release's	none of these	2	2	0.25	1	1	1	2	2
+HG01258	a base that part of the cells behind the long reads carry	more than a quarter hold the release's	a run of 8 or more of one base	1	1	0.538	0	1	0	1	1
+HG01258	a base that part of the cells behind the long reads carry	more than a quarter hold the release's	none of these	16	16	0.321	7	9	7	14	15
+HG01258	a length that part of the long reads hold	a quarter or fewer hold the release's	a run of 8 or more of one base	8	8	0.207	3	0	8	8	8
+HG01258	a length that part of the long reads hold	more than a quarter hold the release's	a run of 8 or more of one base	177	137	0.615	82	65	104	172	174
+HG01258	a length that part of the long reads hold	more than a quarter hold the release's	a short repeat of 12 bases or more	24	13	0.574	8	2	22	10	14
+HG01258	a length that part of the long reads hold	more than a quarter hold the release's	none of these	1	1	0.375	0	0	1	1	1
+HG01258	a length that part of the long reads hold	more than a quarter hold the release's	telomere repeats	6	1	0.455	6	0	6	0	0
+HG01258	a version that a few long reads hold against nearly all the others	a quarter or fewer hold the release's	a run of 8 or more of one base	6	6	0.164	4	1	5	5	6
+HG01258	a version that a few long reads hold against nearly all the others	a quarter or fewer hold the release's	a short repeat of 12 bases or more	4	4	0.148	0	1	3	4	4
+HG01258	a version that a few long reads hold against nearly all the others	a quarter or fewer hold the release's	none of these	13	13	0.143	7	1	12	12	11
+HG01258	a version that a few long reads hold against nearly all the others	a quarter or fewer hold the release's	telomere repeats	1	1	0.182	1	0	1	0	0
+HG01258	in a parent's reads too	a quarter or fewer hold the release's	a run of 8 or more of one base	6	6	0.182	0	1	5	6	6
+HG01258	in a parent's reads too	a quarter or fewer hold the release's	a short repeat of 12 bases or more	1	1	0.231	0	1	0	0	1
+HG01258	in a parent's reads too	more than a quarter hold the release's	a run of 8 or more of one base	301	253	0.667	191	210	31	276	299
+HG01258	in a parent's reads too	more than a quarter hold the release's	a short repeat of 12 bases or more	7	7	0.692	5	6	0	6	6
+HG01258	in a parent's reads too	more than a quarter hold the release's	none of these	6	5	0.667	5	6	0	6	6
+HG01258	in a parent's reads too	more than a quarter hold the release's	telomere repeats	29	4	0.606	20	19	10	20	2
+HG01258	too few long reads there to say	a quarter or fewer hold the release's	a short repeat of 12 bases or more	4	4	0.167	0	0	4	3	0
+HG01258	too few long reads there to say	a quarter or fewer hold the release's	none of these	5	4	0.111	0	3	2	4	0
+HG01258	too few long reads there to say	a quarter or fewer hold the release's	telomere repeats	3	2	0.2	3	2	0	3	2
+HG01258	too few long reads there to say	more than a quarter hold the release's	a run of 8 or more of one base	30	23	0.571	16	16	13	24	25
+HG01258	too few long reads there to say	more than a quarter hold the release's	a short repeat of 12 bases or more	6	4	0.613	2	0	6	5	1
+HG01258	too few long reads there to say	more than a quarter hold the release's	none of these	8	8	0.5	4	5	3	5	3
+HG01258	too few long reads there to say	more than a quarter hold the release's	telomere repeats	6	3	0.478	5	3	0	6	3

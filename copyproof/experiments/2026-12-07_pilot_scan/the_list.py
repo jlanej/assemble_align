@@ -2,7 +2,7 @@
 """Per release: the places that the reads it was built from do not support.
 
   the_list.py SAMPLE SAMPLE_DIR OUT_DIR [--qc QC_DIR] [--annot ANNOTATION_DIR] [--witness TABLE] [--long-run FOLDER]
-              [--downloads downloads_as_run.tsv]
+              [--evidence TABLE] [--downloads downloads_as_run.tsv]
 
 Added on 2026-12-21, after the pre-registration (PREREGISTRATION.md, section 7), and changed the
 same day on a review of the method that the maintainer asked for. It makes no call: it lists
@@ -110,10 +110,28 @@ assemblies), the table has their k-mers too, and `the_other_assemblies_there` sa
 hold the release's k-mers at the place: assemblies from other reads, which is the strongest of the
 three witnesses where there is one.
 
+The long reads at a wrong base. `what_was_found` is the package's own sentence. For a wrong base of
+the run with long reads it says that the release's k-mers are "in no short read and in no long
+read". The second half is the package's rule and not a count of reads: its engine keeps a k-mer
+that it met in one long read as absent, so the sentence stands where one long read holds the
+release's sequence, and a place counts as not held where up to a fifth of its k-mers are in two
+long reads or more. A review of the method found this on 2026-12-22, after the results of the five
+samples of part 1: the sentence is on every such row, and at about four in ten of them a long read
+holds the release's sequence. With --evidence, the table that `evidence_sheet.py` writes from the
+long reads at each listed place, `the_long_reads_here` says for a wrong base what the sheet
+counted: the long reads over the place, those that hold something else than the release's sequence
+and those that hold the release's sequence. The sheets are drawn from the list, so the list is made
+first without this and once more with it (`after_a_sample.py`, step `counted`); nothing else of
+the list changes by it. The package's sentence is left as the package wrote it.
+
 It needs only what a cleaned sample keeps: the two issue lists, the tables of the long-read check
 and the cards. With --qc, the folder of HPRC's own Flagger and NucFlag calls of the release, each
 place gets the calls that overlap it (any label but NNN, as in the held-out record). That folder is
-given only when the sample's scored run is done (section 5).
+given only when the sample's scored run is done (section 5). In the pilot it holds the two files
+that HPRC's index of release 2 names for a sample: the conservative track of Flagger v1.2.0 and
+NucFlag v0.3.3, both run on the HiFi reads. HPRC's bucket holds five more runs of the two tools;
+`hprcs_call_sets.py` sets the listed places beside all seven, and by a wider rule than overlap
+with the row, which misses a call of one base where a row lies beside its base.
 
 Writes OUT_DIR/SAMPLE.not_supported_by_its_reads.tsv, .bed, SAMPLE.counts.tsv and SAMPLE.where.tsv.
 """
@@ -170,6 +188,7 @@ GROUP = 10_000  # places nearer to each other than this are one group
 SIZES = ((10_000_000, "10 Mb or more"), (1_000_000, "1 Mb to 10 Mb"), (0, "under 1 Mb"))
 NOT_LOOKED = "not looked at"
 TELOMERE_REPEATS, A_THIRD = "telomere repeats", 1 / 3  # a stretch of which this share or more is the telomere's repeat
+COMPARED_AT_POSITIONS = "the positions that differ"  # evidence_sheet.py: where the reads of a sheet were compared with the release
 COLUMNS = ["sample", "haplotype", "contig", "start", "end", "bases", "bases_of_its_sequence", "size_of_its_sequence", "the_whole_of_its_sequence",
            "bases_to_the_end_of_its_sequence", "where", "group", "in_plain_words", "class", "role", "event", "allele", "other_copies_named",
            "other_rows_of_the_event", "a_change_in_part_of_the_cells", "listed", "found_by", "what_was_found", "short_read_numbers",
@@ -289,7 +308,14 @@ def near_a_run_of_n(gaps: dict[str, list[tuple[int, int]]], contig: str, start: 
     return any(s - NEAR < end and e + NEAR > start for s, e in gaps.get(contig, []))
 
 
-def the_list(sample: str, w: Path, annot: Path | None = None, long_run: str = "long", witness: Path | None = None) -> pd.DataFrame:
+def at_a_wrong_base(over: int, releases: int, other: int, where: str) -> str:
+    """What the long reads hold at a wrong base, as the sheet of the place counted them."""
+    words = f"of {over} long reads over the place, {other} {'holds' if other == 1 else 'hold'} something else and {releases} the release's sequence"
+    return words if where == COMPARED_AT_POSITIONS else words + "; at no position do a quarter or more of them differ from the release"
+
+
+def the_list(sample: str, w: Path, annot: Path | None = None, long_run: str = "long", witness: Path | None = None,
+             evidence: Path | None = None) -> pd.DataFrame:
     """Every listed place of a sample, and beside them the alleles that part of the cells carry and the rows left out."""
     short = pd.read_csv(w / "short" / "issues.tsv", sep="\t", dtype={"contig": str, "label": str}).fillna({"label": "", "evidence": ""})
     long_ = pd.read_csv(w / long_run / "issues.tsv", sep="\t", dtype={"contig": str, "label": str}).fillna({"label": "", "evidence": ""})
@@ -432,6 +458,14 @@ def the_list(sample: str, w: Path, annot: Path | None = None, long_run: str = "l
                 words = ("hold them" if all(v >= 0.8 * n for v in others.values()) else
                          "do not hold them" if all(v <= 0.2 * n for v in others.values()) else "hold some, or one does and one does not")
                 t.at[i, "the_other_assemblies_there"] = f"the other assemblies {words}: of {n} k-mers, " + ", ".join(f"{k} holds {v}" for k, v in others.items())
+    # a wrong base: the long reads that the sheet of the place counted (the package's sentence is a rule, not a count)
+    if evidence is not None:
+        counted = {(r["run"], r["id"]): r for r in csv.DictReader(open(evidence), delimiter="\t") if r["class"] == "BASE_ERROR"}
+        for i in t.index[t["class"] == "BASE_ERROR"]:
+            r = counted.get((t.at[i, "run"], t.at[i, "id"]))
+            if r is not None and r["long_reads_over_the_place"] != "":
+                t.at[i, "the_long_reads_here"] = at_a_wrong_base(int(r["long_reads_over_the_place"]), int(r["reading_the_releases_sequence"]),
+                                                                 int(r["reading_something_else"]), r["compared_where"])
     # places under 10 kb apart are one group, over the places that are listed
     t["group"] = ""
     is_listed = (t["listed"] == "yes") & (t["a_change_in_part_of_the_cells"] == "no")
@@ -531,11 +565,13 @@ def main() -> None:
     ap.add_argument("--annot", help="folder with HPRC's annotation of the release: satellites (cenSat) and segmental duplications")
     ap.add_argument("--witness", help="the table of parents_as_a_witness.py: what the parents' reads hold at a wrong base")
     ap.add_argument("--long-run", default="long", help="the folder of the run with long reads: long, or long_every_place")
+    ap.add_argument("--evidence", help="the table of evidence_sheet.py: the long reads that each sheet counted, said at a wrong base")
     ap.add_argument("--downloads", default=str(HERE / "downloads_as_run.tsv"))
     a = ap.parse_args()
     w, out = Path(a.sample_dir), Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    t = the_list(a.sample, w, Path(a.annot) if a.annot else None, a.long_run, Path(a.witness) if a.witness else None)
+    t = the_list(a.sample, w, Path(a.annot) if a.annot else None, a.long_run, Path(a.witness) if a.witness else None,
+                 Path(a.evidence) if a.evidence else None)
     for tool in ("flagger", "nucflag"):
         if a.qc:
             calls = calls_there(Path(a.qc), tool)

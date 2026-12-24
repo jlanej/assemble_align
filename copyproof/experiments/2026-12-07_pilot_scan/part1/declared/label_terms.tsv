@@ -1,0 +1,18 @@
+sample	in_a_parents_reads	labelled	not_labelled_because	events	no long read holds the allele	a minority do	about half do	nearly all do	too few reads to say
+HG00733	no	no	a k-mer in a parent's reads	4	2	1	0	0	1
+HG00733	no	no	inside a missing haplotype	5	2	2	0	0	1
+HG00733	no	no	read count at one copy or more	1	0	0	0	0	1
+HG00733	no	yes		61	48	13	0	0	0
+HG00733	yes	no	a k-mer in a parent's reads	733	57	50	183	403	40
+HG02818	no	no	a k-mer in a parent's reads	2	0	0	0	0	2
+HG02818	no	no	inside a missing haplotype	11	1	0	7	0	3
+HG02818	no	no	read count at one copy or more	23	0	1	22	0	0
+HG02818	no	yes		216	0	29	178	8	1
+HG02818	yes	no	a k-mer in a parent's reads	1692	20	12	1031	144	485
+NA19036	no parents' reads	no		342	29	7	92	130	84
+HG01258	no	no	inside a missing haplotype	2	0	0	2	0	0
+HG01258	no	no	read count at one copy or more	14	0	0	13	1	0
+HG01258	no	yes		140	0	9	116	14	1
+HG01258	yes	no	a k-mer in a parent's reads	528	48	25	252	125	78
+HG02615	no	yes		6	0	6	0	0	0
+HG02615	yes	no	a k-mer in a parent's reads	109	7	2	34	48	18

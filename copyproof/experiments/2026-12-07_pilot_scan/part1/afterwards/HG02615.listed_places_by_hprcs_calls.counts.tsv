@@ -1,0 +1,28 @@
+sample	class	in_plain_words	of_them	rule	places	places_at_a_call_of_the_two_runs_compared	places_at_a_call_of_other_runs_only	places_at_no_call	places_at_a_label_counted_as_an_error	places_at_a_possibly_het_label_alone	places_at_a_call_of_at_most_1_kb	findings	findings_at_a_call_of_the_two_runs_compared	findings_at_a_call_of_other_runs_only	findings_at_no_call	findings_at_a_label_counted_as_an_error	findings_at_a_possibly_het_label_alone	findings_at_a_call_of_at_most_1_kb
+HG02615	BASE_ERROR	bases in the release that its reads do not hold	every listed one	as listed	237	81	59	97	124	16	107	237	81	59	97	124	16	107
+HG02615	BASE_ERROR	bases in the release that its reads do not hold	every listed one	within 1 base	237	81	59	97	124	16	107	237	81	59	97	124	16	107
+HG02615	BASE_ERROR	bases in the release that its reads do not hold	every listed one	within 30 bases	237	81	59	97	124	16	108	237	81	59	97	124	16	108
+HG02615	COLLAPSE	a copy fewer in the release than its reads hold	every listed one	as listed	1	0	1	0	1	0	1	1	0	1	0	1	0	1
+HG02615	COLLAPSE	a copy fewer in the release than its reads hold	every listed one	within 1 base	1	0	1	0	1	0	1	1	0	1	0	1	0	1
+HG02615	COLLAPSE	a copy fewer in the release than its reads hold	every listed one	within 30 bases	1	0	1	0	1	0	1	1	0	1	0	1	0	1
+HG02615	EXPANSION	a copy more in the release than its reads hold	every listed one	as listed	10	8	1	1	9	0	8	9	8	1	0	9	0	8
+HG02615	EXPANSION	a copy more in the release than its reads hold	every listed one	within 1 base	10	8	1	1	9	0	8	9	8	1	0	9	0	8
+HG02615	EXPANSION	a copy more in the release than its reads hold	every listed one	within 30 bases	10	8	1	1	9	0	8	9	8	1	0	9	0	8
+HG02615	FALSE_JOIN	a join in the release that its reads do not make	every listed one	as listed	3	1	2	0	3	0	3	3	1	2	0	3	0	3
+HG02615	FALSE_JOIN	a join in the release that its reads do not make	every listed one	within 1 base	3	1	2	0	3	0	3	3	1	2	0	3	0	3
+HG02615	FALSE_JOIN	a join in the release that its reads do not make	every listed one	within 30 bases	3	1	2	0	3	0	3	3	1	2	0	3	0	3
+HG02615	MISSING_ALLELE	an allele in the reads that the release lacks	every listed one	as listed	120	5	26	89	13	18	24	68	4	16	48	9	11	15
+HG02615	MISSING_ALLELE	an allele in the reads that the release lacks	every listed one	within 1 base	120	5	33	82	15	23	32	68	4	21	43	11	14	21
+HG02615	MISSING_ALLELE	an allele in the reads that the release lacks	every listed one	within 30 bases	120	5	33	82	15	23	32	68	4	21	43	11	14	21
+HG02615	MISSING_HAPLOTYPE	a stretch of one haplotype in the reads that the release lacks	every listed one	as listed	4	4	0	0	4	0	3	4	4	0	0	4	0	3
+HG02615	MISSING_HAPLOTYPE	a stretch of one haplotype in the reads that the release lacks	every listed one	within 1 base	4	4	0	0	4	0	3	4	4	0	0	4	0	3
+HG02615	MISSING_HAPLOTYPE	a stretch of one haplotype in the reads that the release lacks	every listed one	within 30 bases	4	4	0	0	4	0	3	4	4	0	0	4	0	3
+HG02615	UNSUPPORTED	sequence in the release that its reads do not hold	every listed one	as listed	1	1	0	0	1	0	1	1	1	0	0	1	0	1
+HG02615	UNSUPPORTED	sequence in the release that its reads do not hold	every listed one	within 1 base	1	1	0	0	1	0	1	1	1	0	0	1	0	1
+HG02615	UNSUPPORTED	sequence in the release that its reads do not hold	every listed one	within 30 bases	1	1	0	0	1	0	1	1	1	0	0	1	0	1
+HG02615	BASE_ERROR	bases in the release that its reads do not hold	those that pass every step of support	as listed	65	18	11	36	26	3	27	65	18	11	36	26	3	27
+HG02615	BASE_ERROR	bases in the release that its reads do not hold	those that pass every step of support	within 1 base	65	18	11	36	26	3	27	65	18	11	36	26	3	27
+HG02615	BASE_ERROR	bases in the release that its reads do not hold	those that pass every step of support	within 30 bases	65	18	11	36	26	3	27	65	18	11	36	26	3	27
+HG02615	every class	every listed place	every listed one	as listed	376	100	89	187	155	34	147	323	99	79	145	151	27	138
+HG02615	every class	every listed place	every listed one	within 1 base	376	100	96	180	157	39	155	323	99	84	140	153	30	144
+HG02615	every class	every listed place	every listed one	within 30 bases	376	100	96	180	157	39	156	323	99	84	140	153	30	145

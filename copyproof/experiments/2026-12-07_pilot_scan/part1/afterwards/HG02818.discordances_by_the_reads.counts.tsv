@@ -1,0 +1,19 @@
+sample	direction	in_words	found_by_the_package	where	discordances	bases	the_reads_hold_beyond_the_other_assemblies_number	the_reads_hold_the_other_assemblies_number	the_reads_hold_between	the_reads_hold_the_releases_number	the_reads_hold_beyond_the_releases_number	reads_nearer_to_the_release	half_or_more_covered_by_the_packages_own_segments	channel_holds_CN	channel_holds_CN_OR_DEPTH	channel_holds_DEPTH	channel_holds_IRREGULAR	channel_holds_ABSENT	channel_holds_no_segment
+HG02818	loss	the other assemblies hold fewer copies: a surplus copy in the release	every	every	114	5513621	3	89	21	1	0	4	103	82	7	12	6	0	7
+HG02818	loss	the other assemblies hold fewer copies: a surplus copy in the release	every	in an immunoglobulin locus	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+HG02818	loss	the other assemblies hold fewer copies: a surplus copy in the release	every	in none	114	5513621	3	89	21	1	0	4	103	82	7	12	6	0	7
+HG02818	loss	the other assemblies hold fewer copies: a surplus copy in the release	found	every	87	4996673	1	76	10	0	0	0	87	81	6	0	0	0	0
+HG02818	loss	the other assemblies hold fewer copies: a surplus copy in the release	found	in an immunoglobulin locus	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+HG02818	loss	the other assemblies hold fewer copies: a surplus copy in the release	found	in none	87	4996673	1	76	10	0	0	0	87	81	6	0	0	0	0
+HG02818	loss	the other assemblies hold fewer copies: a surplus copy in the release	missed	every	27	516948	2	13	11	1	0	4	16	1	1	12	6	0	7
+HG02818	loss	the other assemblies hold fewer copies: a surplus copy in the release	missed	in an immunoglobulin locus	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+HG02818	loss	the other assemblies hold fewer copies: a surplus copy in the release	missed	in none	27	516948	2	13	11	1	0	4	16	1	1	12	6	0	7
+HG02818	gain	the other assemblies hold more copies: a copy that the release lacks	every	every	33	1309000	0	18	0	15	0	15	17	9	0	10	0	0	14
+HG02818	gain	the other assemblies hold more copies: a copy that the release lacks	every	in an immunoglobulin locus	2	34000	0	0	0	2	0	2	0	0	0	1	0	0	1
+HG02818	gain	the other assemblies hold more copies: a copy that the release lacks	every	in none	31	1275000	0	18	0	13	0	13	17	9	0	9	0	0	13
+HG02818	gain	the other assemblies hold more copies: a copy that the release lacks	found	every	9	847000	0	9	0	0	0	0	9	9	0	0	0	0	0
+HG02818	gain	the other assemblies hold more copies: a copy that the release lacks	found	in an immunoglobulin locus	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+HG02818	gain	the other assemblies hold more copies: a copy that the release lacks	found	in none	9	847000	0	9	0	0	0	0	9	9	0	0	0	0	0
+HG02818	gain	the other assemblies hold more copies: a copy that the release lacks	missed	every	24	462000	0	9	0	15	0	15	8	0	0	10	0	0	14
+HG02818	gain	the other assemblies hold more copies: a copy that the release lacks	missed	in an immunoglobulin locus	2	34000	0	0	0	2	0	2	0	0	0	1	0	0	1
+HG02818	gain	the other assemblies hold more copies: a copy that the release lacks	missed	in none	22	428000	0	9	0	13	0	13	8	0	0	9	0	0	13

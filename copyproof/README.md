@@ -287,8 +287,11 @@ minutes (NOTEBOOK entry o).
 
 Work stopped on 2026-11-16 for a review ([UPDATE_2026-11-16.md](UPDATE_2026-11-16.md)). Its first
 two steps were taken on 2026-12-04: 0.1.0 is frozen, and 0.1.1 labels missing alleles that part
-of the cells carry. What the two settled is listed last. Nothing else on this list has been
-started, and each item names the record that says more.
+of the cells carry. What the two settled is listed last. Its third step, a pilot scan of
+release-2 samples, was fixed beforehand on 2026-12-08, and part 1 of it, five samples, ran on
+2026-12-21 and 2026-12-22
+([experiments/2026-12-07_pilot_scan](experiments/2026-12-07_pilot_scan/README.md)). Nothing else on
+this list has been started, and each item names the record that says more.
 
 **To correct**
 
@@ -306,6 +309,23 @@ started, and each item names the record that says more.
 
 **To decide**
 
+- Whether part 2 of the pilot scan runs: its seventeen drawn samples, from which alone the
+  rates per haplotype can be estimated. With it: who makes the blind review of the long-read
+  check, which part 1's record owes, and what is removed from the data drive first.
+- What to make of the two declared comparisons that did not hold in part 1. Of the surplus
+  copies of 5 kb and more that two other assemblies lack, copyproof found 172 of 248 on the three
+  named samples where 117 of 127 was predicted; at most of the missed ones it holds a segment of
+  its own that it keeps as an anomaly of depth. And the release's own long reads hold 351 of 421
+  labelled alleles beside the release's sequence where 694 of 698 was predicted.
+- How a list names an allele that a release lacks. Part 1's lists hold a row a place, 1,522 rows
+  for 959 alleles, and a review of the method found faults in them that the record counts: rows
+  at which most long reads hold the release's sequence, alleles with the pattern of a change in
+  part of the cells (most of them on the one sample without parents), and rows that lie one base
+  beside their base. The rows are to be made anew, an allele a row.
+- What to do with what part 1's lists hold beside HPRC's own calls. Of the 853 listed wrong bases
+  at which a release is one base too long or too short, 557 lie at no call of any of seven runs
+  of Flagger and NucFlag from HPRC's bucket, and 211 of the 285 best supported. The lists are
+  examples and not a count, and no one has reviewed a place by eye.
 - After the pilot scan: whether the label `part_of_cells` should take a release's own long reads
   into its rule, and whether its second term, a read count below one copy, should stay. The label
   rests on the parents' reads and the read count (below). In the samples it was made on, the long
@@ -324,10 +344,11 @@ started, and each item names the record that says more.
 
 **Not run**
 
-- The guide's rung 5 on its other three people (HG00733, HG02818, NA19036), and any second
-  person with a truth genome. Without one, whether a call on a new person is true stays
-  unmeasured (NOTEBOOK entry s).
-- The guide's rung 6, the scan of whole releases.
+- A second person with a truth genome. Without one, whether a call on a new person is true
+  stays unmeasured (NOTEBOOK entry s). The guide's rung 5 on its other three people (HG00733,
+  HG02818, NA19036) ran in part 1 of the pilot scan, against other assemblies and not a truth.
+- The guide's rung 6, the scan of whole releases. Part 1 of the pilot scan is five releases, none
+  of them drawn at random.
 - A test of the label `part_of_cells` on a person it was not made on. HG002, HG01943 and NA19240
   were all looked at before the rule was written. The pilot scan of the update's step 3 is its
   first test, so the rule has to be public before the pilot's first run (NOTEBOOK entry x).

@@ -1,0 +1,6 @@
+sample	labelled_events	of_them_sorted_by_the_long_reads	held_beside_the_release	share	interval_95_low	interval_95_high	no long read holds the allele	a minority do	about half do	nearly all do	too few reads to say
+HG00733	61	61	13	0.2131	0.1186	0.3368	48	13	0	0	0
+HG02818	216	215	207	0.9628	0.928	0.9838	0	29	178	8	1
+HG01258	140	139	125	0.8993	0.8368	0.9438	0	9	116	14	1
+HG02615	6	6	6	1.0	0.5407	1.0	0	6	0	0	0
+every sample with parents' reads	423	421	351	0.8337	0.7947	0.868	48	57	294	22	2

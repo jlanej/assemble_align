@@ -549,6 +549,12 @@ when the first of them is written.
 | `discordances_by_the_reads.py` | since 2026-12-22, after the three named samples' results: every assessable discordance of 5 kb and more with what the sample's own short reads hold there, whether the package's own segments cover it, and whether it lies in an immunoglobulin locus |
 | `long_run_every_place.py` | since 2026-12-21: a second pass that asks the long reads at every qualifying place, beside the declared run |
 | `mitochondrial.py` | since 2026-12-21: whether a release's sequence of 16 to 17 kb, on which the list names no place, is the mitochondrial genome |
+| `record_tables.py` | since 2026-12-22: copies into the record, byte for byte, the tables that the scripts added since 2026-12-21 write into a sample's folder; it computes nothing |
+| `hprcs_call_sets.py` | since 2026-12-22, after the results of all five samples and a review of the method: fetches the runs of HPRC's Flagger and NucFlag that the list did not compare, and sets every listed place beside all seven runs, by three rules for a call at a place, by the kind of change, by run, and with the places moved as a control |
+| `missing_alleles_by_their_places.py` | since 2026-12-22, after that review: the listed missing alleles an allele a row with the long reads at each place it is named at, and the counts of the faults of their rows |
+| `README.md` | since 2026-12-22: the record of part 1 |
+| `part1/declared/` | the declared tables of part 1, as `tables.py pilot` wrote them on 2026-12-22 from the five samples as run |
+| `part1/afterwards/` | the tables of what was added since 2026-12-21, a sample a set, as `record_tables.py` copied them; `FILES.tsv` names the script behind each |
 | `../../tests/test_pilot_as_run.py` | tests of what was added on 2026-12-21 and 2026-12-22 |
 | `../../scripts/run_pilot.py`, `../../tests/test_pilot.py` | the driver; tests of the draw, the driver's order of work and the rules that need no data |
 
@@ -676,6 +682,23 @@ Added after the first sample's results (pre-registration, section 7, the entry o
 - `stalled_remote_reads.py LOG --root PID` runs beside all of it since 2026-12-21, 20:33 CST.
 - A named sample without parents (NA19036) gets its two other assemblies as a witness from the
   scan that the driver makes for its scoring (`labels/scan`); `after_a_sample.py` passes it.
+
+Added after the results of all five samples and a review of the method (pre-registration,
+section 7, the last entry of 2026-12-22); looked at afterwards:
+
+- `after_a_sample.py` has a last step, `counted`: the list is made once more with `the_list.py
+  --evidence`, the table of its sheets, and each wrong base then says what the long reads of its
+  sheet hold. A second, where the second pass made a list of its own.
+- `hprcs_call_sets.py fetch DATA SAMPLE ...` lists HPRC's bucket and brings a sample's files of the
+  six tracks that the list did not compare and the files of NucFlag v0.3.3 that were issued again,
+  each into a folder of its own under `DATA/hprc_r2/SAMPLE/qc_other_runs/`: 10 files and 2.5 to 4.4
+  MB a sample, in seconds. Only for a sample whose scored run is done (section 5). `hprcs_call_sets.py
+  count SAMPLE LIST CORRECTIONS DATA/hprc_r2/SAMPLE/qc DATA/hprc_r2/SAMPLE/qc_other_runs
+  DATA/work/pilot/SAMPLE/call_sets --support TABLE` reads tables only and takes a second.
+- `missing_alleles_by_their_places.py SAMPLE LIST CORRECTIONS OUT` reads the list and the table of
+  corrections and writes beside the list; a second.
+
+Neither of the two scripts is a step of `after_a_sample.py`: the fetch waits for the scored runs.
 
 Added after the three named samples' results (pre-registration, section 7, the entry of
 2026-12-22); looked at afterwards as well, and neither is a step of `after_a_sample.py`:
@@ -829,6 +852,35 @@ Found on the way and left as they are:
   by the cells' own rearrangements. Whether a deficit of that kind is to be called, and a column
   that names those loci (and the T-cell receptor loci for a sample that is no B-cell line), are for
   the package and the list, after the pilot.
+- **The rows for missing alleles are to be made anew.** A review of the method on 2026-12-22 showed
+  what the faults named above (an issue at every place of a finding; an allele's interval that
+  misses its base by one) do to the lists of part 1, and found a third
+  (`missing_alleles_by_their_places.py`; the record of part 1, "Known faults of the lists"). The
+  1,522 listed rows are 959 alleles; at 648 rows more long reads hold the release's sequence than
+  the allele; at 222 of 584 exchanged bases the row lies on the base beside the base; and 240
+  alleles are held by long reads at one place only, where the long reads are split between the
+  allele and the release's sequence, 114 of them on NA19036, which has no parents and so no label
+  for a change in part of the cells (at 77 of the 114 nearly all long reads at the place hold the
+  allele, where an error of the release with a few stray reads fits as well; at 37 about half
+  do). What is to be made: an allele a row, with every place it is
+  named at and the long reads there; its position from the table of corrections; the alleles with
+  that pattern in a table of their own and out of the corrections; the alleles that are listed
+  only where a minority of the long reads hold them beside the list. The first lists stay beside
+  the new ones. Not done in part 1's record.
+- **The package's sentence at a wrong base of the run with long reads says "in no long read" of a
+  rule that lets one long read hold the release's k-mers** (`copyproof.joins.audit_points`; the
+  engine keeps a k-mer met once as absent). It stands on 1,754 of the 1,822 listed wrong bases of
+  part 1, and at 783 a long read holds the release's sequence by the sheets. The list now says
+  the sheets' count beside it; the sentence itself is the package's, for a later version.
+- **Where the row of a missing allele comes from** (`copyproof.missing`, `classify_reads` with
+  `_left_cut` and `_right_cut`): the gap between the two flanks of a read, from the read's first
+  and last missing k-mer, and then the median over the reads of a cluster. With every k-mer over
+  an exchanged base among the missing ones the row is the base. Where the k-mer at one end is not
+  among them, the row lies one base after the base. Why it lies one base before the base at
+  other rows was not found. For a later version of the package.
+- **The lists hold the calls of two of HPRC's seven runs, by overlap with the row.** The count
+  against all seven is beside the lists (`hprcs_call_sets.py`). Whether the list's own two columns
+  should hold all runs, and by which rule, is for the remaking of the lists.
 
 ## Not in scope
 

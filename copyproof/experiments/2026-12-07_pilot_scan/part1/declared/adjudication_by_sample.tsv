@@ -1,0 +1,165 @@
+sample	class	role	label	answer	issues
+HG00733	BASE_ERROR	locus		cannot say	13
+HG00733	BASE_ERROR	locus		the long reads do not show it	11
+HG00733	BASE_ERROR	locus		the long reads show it	29
+HG00733	COLLAPSE	locus		cannot say	4
+HG00733	COLLAPSE	locus		the long reads show it	2
+HG00733	COLLAPSE	partner		cannot say	1
+HG00733	COLLAPSE	partner		the long reads do not show it	2
+HG00733	COLLAPSE	partner		the long reads show it	2
+HG00733	COLLAPSE	unresolved		cannot say	3
+HG00733	EXPANSION	locus		cannot say	2
+HG00733	EXPANSION	locus		the long reads show it	8
+HG00733	EXPANSION	partner		cannot say	2
+HG00733	EXPANSION	partner		the long reads do not show it	3
+HG00733	EXPANSION	partner		the long reads show it	18
+HG00733	EXPANSION	unresolved		cannot say	5
+HG00733	EXPANSION	unresolved		the long reads do not show it	1
+HG00733	EXPANSION	unresolved		the long reads show it	6
+HG00733	MISSING_ALLELE	locus		cannot say	8
+HG00733	MISSING_ALLELE	locus		the long reads do not show it	24
+HG00733	MISSING_ALLELE	locus		the long reads show it	346
+HG00733	MISSING_ALLELE	locus	part_of_cells	the long reads do not show it	45
+HG00733	MISSING_ALLELE	locus	part_of_cells	the long reads show it	13
+HG00733	MISSING_ALLELE	twin		cannot say	8
+HG00733	MISSING_ALLELE	twin		the long reads do not show it	23
+HG00733	MISSING_ALLELE	twin		the long reads show it	345
+HG00733	MISSING_ALLELE	twin	part_of_cells	the long reads do not show it	51
+HG00733	MISSING_ALLELE	twin	part_of_cells	the long reads show it	15
+HG00733	MISSING_HAPLOTYPE	locus		cannot say	9
+HG00733	MISSING_HAPLOTYPE	locus		the long reads do not show it	9
+HG00733	MISSING_HAPLOTYPE	locus		the long reads show it	10
+HG00733	MISSING_HAPLOTYPE	twin		cannot say	5
+HG00733	MISSING_HAPLOTYPE	twin		the long reads do not show it	16
+HG00733	MISSING_HAPLOTYPE	twin		the long reads show it	4
+HG00733	MISSING_JUNCTION	locus		the long reads do not show it	1
+HG00733	PHASE_SWITCH	locus		not checked	9
+HG02818	BASE_ERROR	locus		cannot say	137
+HG02818	BASE_ERROR	locus		the long reads do not show it	2
+HG02818	BASE_ERROR	locus		the long reads show it	9
+HG02818	COLLAPSE	locus		cannot say	3
+HG02818	COLLAPSE	locus		the long reads do not show it	2
+HG02818	COLLAPSE	locus		the long reads show it	4
+HG02818	COLLAPSE	partner		the long reads show it	3
+HG02818	COLLAPSE	unresolved		the long reads show it	3
+HG02818	EXPANSION	locus		cannot say	2
+HG02818	EXPANSION	locus		the long reads show it	8
+HG02818	EXPANSION	partner		cannot say	11
+HG02818	EXPANSION	partner		the long reads show it	30
+HG02818	EXPANSION	unresolved		cannot say	14
+HG02818	EXPANSION	unresolved		the long reads show it	6
+HG02818	MISSING_ALLELE	locus		cannot say	74
+HG02818	MISSING_ALLELE	locus		the long reads do not show it	13
+HG02818	MISSING_ALLELE	locus		the long reads show it	147
+HG02818	MISSING_ALLELE	locus	part_of_cells	cannot say	1
+HG02818	MISSING_ALLELE	locus	part_of_cells	the long reads show it	213
+HG02818	MISSING_ALLELE	twin		cannot say	61
+HG02818	MISSING_ALLELE	twin		the long reads do not show it	12
+HG02818	MISSING_ALLELE	twin		the long reads show it	147
+HG02818	MISSING_ALLELE	twin	part_of_cells	the long reads show it	212
+HG02818	MISSING_HAPLOTYPE	locus		cannot say	38
+HG02818	MISSING_HAPLOTYPE	locus		the long reads do not show it	3
+HG02818	MISSING_HAPLOTYPE	locus		the long reads show it	27
+HG02818	MISSING_HAPLOTYPE	twin		cannot say	37
+HG02818	MISSING_HAPLOTYPE	twin		the long reads do not show it	15
+HG02818	MISSING_HAPLOTYPE	twin		the long reads show it	11
+HG02818	MISSING_JUNCTION	locus		cannot say	1
+HG02818	MISSING_JUNCTION	locus		the long reads show it	1
+HG02818	MISSING_JUNCTION	twin		the long reads do not show it	1
+HG02818	PHASE_SWITCH	locus		not checked	23
+HG02818	UNSUPPORTED	locus		cannot say	1
+NA19036	BASE_ERROR	locus		cannot say	22
+NA19036	BASE_ERROR	locus		the long reads show it	15
+NA19036	COLLAPSE	locus		cannot say	2
+NA19036	COLLAPSE	locus		the long reads do not show it	1
+NA19036	COLLAPSE	locus		the long reads show it	2
+NA19036	COLLAPSE	partner		cannot say	2
+NA19036	COLLAPSE	partner		the long reads show it	1
+NA19036	EXPANSION	locus		cannot say	3
+NA19036	EXPANSION	locus		the long reads show it	7
+NA19036	EXPANSION	partner		cannot say	1
+NA19036	EXPANSION	partner		the long reads show it	10
+NA19036	EXPANSION	unresolved		cannot say	4
+NA19036	EXPANSION	unresolved		the long reads show it	2
+NA19036	MISSING_ALLELE	locus		cannot say	18
+NA19036	MISSING_ALLELE	locus		the long reads do not show it	21
+NA19036	MISSING_ALLELE	locus		the long reads show it	179
+NA19036	MISSING_ALLELE	twin		cannot say	17
+NA19036	MISSING_ALLELE	twin		the long reads do not show it	19
+NA19036	MISSING_ALLELE	twin		the long reads show it	175
+NA19036	MISSING_HAPLOTYPE	locus		cannot say	5
+NA19036	MISSING_HAPLOTYPE	locus		the long reads do not show it	6
+NA19036	MISSING_HAPLOTYPE	locus		the long reads show it	3
+NA19036	MISSING_HAPLOTYPE	twin		cannot say	9
+NA19036	MISSING_HAPLOTYPE	twin		the long reads do not show it	6
+NA19036	MISSING_HAPLOTYPE	twin		the long reads show it	1
+NA19036	UNSUPPORTED	locus		cannot say	11
+NA19036	UNSUPPORTED	locus		the long reads show it	4
+HG01258	BASE_ERROR	locus		cannot say	22
+HG01258	BASE_ERROR	locus		the long reads do not show it	2
+HG01258	BASE_ERROR	locus		the long reads show it	7
+HG01258	COLLAPSE	locus		cannot say	1
+HG01258	COLLAPSE	locus		the long reads do not show it	1
+HG01258	COLLAPSE	locus		the long reads show it	3
+HG01258	COLLAPSE	partner		cannot say	4
+HG01258	COLLAPSE	partner		the long reads do not show it	2
+HG01258	COLLAPSE	unresolved		cannot say	1
+HG01258	EXPANSION	locus		cannot say	3
+HG01258	EXPANSION	locus		the long reads show it	12
+HG01258	EXPANSION	partner		cannot say	6
+HG01258	EXPANSION	partner		the long reads do not show it	4
+HG01258	EXPANSION	partner		the long reads show it	20
+HG01258	EXPANSION	unresolved		cannot say	12
+HG01258	EXPANSION	unresolved		the long reads do not show it	2
+HG01258	EXPANSION	unresolved		the long reads show it	2
+HG01258	MISSING_ALLELE	locus		cannot say	23
+HG01258	MISSING_ALLELE	locus		the long reads do not show it	22
+HG01258	MISSING_ALLELE	locus		the long reads show it	212
+HG01258	MISSING_ALLELE	locus	part_of_cells	cannot say	1
+HG01258	MISSING_ALLELE	locus	part_of_cells	the long reads show it	138
+HG01258	MISSING_ALLELE	twin		cannot say	16
+HG01258	MISSING_ALLELE	twin		the long reads do not show it	16
+HG01258	MISSING_ALLELE	twin		the long reads show it	207
+HG01258	MISSING_ALLELE	twin	part_of_cells	cannot say	1
+HG01258	MISSING_ALLELE	twin	part_of_cells	the long reads show it	136
+HG01258	MISSING_HAPLOTYPE	locus		cannot say	10
+HG01258	MISSING_HAPLOTYPE	locus		the long reads do not show it	12
+HG01258	MISSING_HAPLOTYPE	locus		the long reads show it	22
+HG01258	MISSING_HAPLOTYPE	twin		cannot say	8
+HG01258	MISSING_HAPLOTYPE	twin		the long reads do not show it	14
+HG01258	MISSING_HAPLOTYPE	twin		the long reads show it	15
+HG01258	MISSING_JUNCTION	locus		cannot say	1
+HG01258	MISSING_JUNCTION	locus		the long reads do not show it	5
+HG01258	MISSING_JUNCTION	locus		the long reads show it	8
+HG01258	MISSING_JUNCTION	twin		the long reads show it	1
+HG01258	PHASE_SWITCH	locus		not checked	3
+HG01258	UNSUPPORTED	locus		the long reads show it	1
+HG02615	BASE_ERROR	locus		cannot say	4
+HG02615	BASE_ERROR	locus		the long reads show it	8
+HG02615	COLLAPSE	locus		cannot say	2
+HG02615	COLLAPSE	locus		the long reads do not show it	1
+HG02615	COLLAPSE	locus		the long reads show it	2
+HG02615	COLLAPSE	partner		cannot say	2
+HG02615	COLLAPSE	partner		the long reads show it	1
+HG02615	EXPANSION	locus		cannot say	3
+HG02615	EXPANSION	locus		the long reads show it	6
+HG02615	EXPANSION	partner		cannot say	9
+HG02615	EXPANSION	partner		the long reads show it	8
+HG02615	EXPANSION	unresolved		cannot say	7
+HG02615	EXPANSION	unresolved		the long reads show it	2
+HG02615	MISSING_ALLELE	locus		cannot say	7
+HG02615	MISSING_ALLELE	locus		the long reads do not show it	5
+HG02615	MISSING_ALLELE	locus		the long reads show it	68
+HG02615	MISSING_ALLELE	locus	part_of_cells	the long reads show it	6
+HG02615	MISSING_ALLELE	twin		cannot say	6
+HG02615	MISSING_ALLELE	twin		the long reads do not show it	5
+HG02615	MISSING_ALLELE	twin		the long reads show it	67
+HG02615	MISSING_ALLELE	twin	part_of_cells	the long reads show it	6
+HG02615	MISSING_HAPLOTYPE	locus		cannot say	2
+HG02615	MISSING_HAPLOTYPE	locus		the long reads do not show it	3
+HG02615	MISSING_HAPLOTYPE	locus		the long reads show it	3
+HG02615	MISSING_HAPLOTYPE	twin		cannot say	2
+HG02615	MISSING_HAPLOTYPE	twin		the long reads do not show it	2
+HG02615	MISSING_HAPLOTYPE	twin		the long reads show it	1
+HG02615	PHASE_SWITCH	locus		not checked	6
+HG02615	UNSUPPORTED	locus		the long reads show it	1

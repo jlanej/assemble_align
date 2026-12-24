@@ -1106,3 +1106,102 @@ witnesses then says that it has no such witness. The two scans are of the same r
 same reads of the sample, and the step stops if a place has another number of unread k-mers in the
 second. For HG01258 the scan was kept by writing the second judge's own marker of its last step
 before that step ran (14:02), the script being under way without `--keep-track`.
+
+**Words of one table** (`nanopore_as_a_second_witness.py`; 16:28 CST, after HG01258's table had been
+read). The script said "both other assemblies" where the table of witnesses holds every other
+assembly asked: two of a named sample, one of HG01258. It now says "the other assemblies". No
+count changes; the tables of the four samples were made again with the new words.
+
+**A script that copies tables** (`record_tables.py`; 16:57 CST). The declared script copies the
+declared tables into the record. The tables of what this section added lie in each sample's
+folder on the drive; this script copies them beside the record as they are and lists them with
+their checksums. It computes nothing and stops if a table holds a local path.
+
+**A count corrected** (17:55 CST, when the record of part 1 was written). The paragraph on the
+immunoglobulin loci above says that 17 of the 2,704 listed places of the three named samples lie
+in a locus. The 2,704 are the rows that the three lists mark as listed, and they include the 250
+alleles that stand beside the lists as carried by part of the cells (14 of HG00733 and 236 of
+HG02818). The three lists hold 2,454 places, and all 17 are among them.
+
+### 2026-12-22: after the results of all five samples, and a review of the method
+
+Written from 21:13 to 21:50 CST on 2026-12-22. By then every sample of part 1 had finished its
+declared stages (the last at 17:22), every table of part 1 had been read, and the record of part 1
+had been written and not committed. Nothing below is a declared number, changes a call, or takes
+a place on or off a list.
+
+**What led to it.** The maintainer had a review of the method made in another session on
+2026-12-22. At about 18:45 CST the session that started the pilot passed on five of its findings,
+all on the lists and on the words of the record: the rows for missing alleles, a pattern of a
+change in part of the cells on NA19036, the package's sentence at a wrong base, that a list is no
+count, and that "at no call of HPRC" was said of two files. At about 20:30 it passed on its
+recount of the review's comparison of the three named samples' lists with four further files of
+HPRC's calls. The pilot's session read neither the review's report nor its notes, which speak of
+drawn samples (section 5). It checked the numbers passed on from the tables of part 1 and from the
+review's copies of the call files, which lie on the data drive. The maintainer's word for the
+changes below was given at about 21:10 CST.
+
+**The listed places beside every run of HPRC's calls** (`hprcs_call_sets.py`; the files fetched
+from 21:22:38 to 21:23:04, the tables last made at 21:36). The list holds the calls of the two
+files that HPRC's index of release 2 names for a sample: the conservative track of Flagger v1.2.0
+and NucFlag v0.3.3, on the HiFi reads. HPRC's bucket holds seven runs of Flagger v1.2.0 and v1.2.1
+and of NucFlag v0.3.3 and v1.0.0-a2 for each of the five samples, and for four of them runs of
+Flagger v1.1.0, an earlier version, which are left out. The script's `fetch` lists the bucket and
+takes, for a sample whose scored run
+is done, the files of the six tracks that the list did not compare (every call of Flagger v1.2.0
+on the HiFi and on the nanopore reads, Flagger v1.2.1 on both, NucFlag v1.0.0-a2 on both) and the
+files of NucFlag v0.3.3 that were issued a second time: 50 files of the five samples, 17,485,027
+bytes, each with the size and the MD5 that the bucket lists. The 15 of them that the review had
+fetched are the same by MD5. Its `count` sets every listed place beside all eight tracks, by three
+rules for a call at a place (the list's own, overlap with the row; a call up to one base away; a
+call up to 30 bases away), and writes the tables that the script's head names.
+
+What was known when its rules were fixed: the three rules, and that the two labels of a possibly
+heterozygous site are kept apart from the other labels, were fixed on the three named samples'
+numbers as they were passed on, before the two chosen samples were counted. The sorting by the
+kind of change and the table of moved places were written with them. The bound of 1,000 bases for
+a call that names a place and not a region, and the table of the runs' own calls, were added after
+the first tables of all five samples had been read.
+
+For the three named samples the script gives the numbers that were passed on, which were of six
+of the eight tracks. Wrong bases at a call of the two runs that the list compared, of other runs
+only and of no run: 632, 275 and 369 by the list's own rule. Alleles, each counted once: 52, 242
+and 381 by the list's own rule; 56, 368 and 251 with a call up to one base away; 57, 376 and 242
+with a call up to 30 bases away. The two tracks more (every call of Flagger v1.2.0 on the HiFi
+reads, NucFlag v1.0.0-a2 on the nanopore reads) change none of these numbers.
+
+**A wrong base says what the long reads of its sheet hold** (`the_list.py --evidence`;
+`after_a_sample.py`, step `counted`; made for the five samples from 21:29:07 to 21:29:15). The
+package's sentence at a wrong base of the run with long reads, "in no short read and in no long
+read", is its rule and no count: its engine keeps a k-mer that it met in one long read as absent.
+The list's column `the_long_reads_here`, which was empty at a wrong base, now holds what the sheet
+of the place counted: the long reads over the place, those that hold something else and those
+that hold the release's sequence. The sheets are drawn from the list, so the list is made first
+without this and, as the last step for a sample, once more with it. The seven lists of the five
+samples (two samples have one of the declared run's places and one of the second pass) were made
+again and compared with those before: every column but this one is the same in every row, this
+column is the same in every row that is no wrong base, and the `.bed` file and the two tables of
+counts are the same byte for byte. `evidence_sheet.py` prints the line of the declared check for
+an allele's k-mers at a missing allele only, where it had printed any text of that column.
+
+**The faults of the rows for missing alleles are counted** (`missing_alleles_by_their_places.py`;
+21:31, its tables last made at 21:45). An allele a row, with every place it is named at and the
+long reads there, from the list's own column, and the counts: the rows and the alleles they stand
+for; the rows at which more long reads hold the release's sequence than the allele; the alleles
+that long reads hold at one place only where two or more hold the allele and two or more the
+release's sequence, with how the long reads at that place are split; and, for every exchanged
+base that the sheets wrote for a listed place of a missing allele, where it lies by the row. The
+bound of two reads is that of the count passed on. That count took the pattern for a change in
+part of the cells. The split was added here when the first tables had been read: where nearly all
+long reads at the place hold the allele, an error of the release with a few reads of the other
+haplotype fits as well, and the record says so. For NA19036 the script gives
+114 of 180 alleles with that pattern and 77 of the 126 rows at which nearly all long reads hold
+the allele, and for the three named samples 295 exchanged bases inside their row, 95 on the base
+before its start, 68 on the base at its end and 8 further away: the numbers that were passed on.
+
+**The tables are copied** by `record_tables.py`, which names the new ones and the log of the
+fetch.
+
+**What is not done.** The rows for missing alleles are as they were. Making them anew, an allele a
+row with its position from the correction and the alleles with the pattern set apart, is a
+follow-up (`PLAN.md`).

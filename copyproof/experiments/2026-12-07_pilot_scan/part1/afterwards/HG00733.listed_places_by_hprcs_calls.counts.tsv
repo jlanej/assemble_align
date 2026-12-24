@@ -1,0 +1,25 @@
+sample	class	in_plain_words	of_them	rule	places	places_at_a_call_of_the_two_runs_compared	places_at_a_call_of_other_runs_only	places_at_no_call	places_at_a_label_counted_as_an_error	places_at_a_possibly_het_label_alone	places_at_a_call_of_at_most_1_kb	findings	findings_at_a_call_of_the_two_runs_compared	findings_at_a_call_of_other_runs_only	findings_at_no_call	findings_at_a_label_counted_as_an_error	findings_at_a_possibly_het_label_alone	findings_at_a_call_of_at_most_1_kb
+HG00733	BASE_ERROR	bases in the release that its reads do not hold	every listed one	as listed	473	205	119	149	307	17	234	473	205	119	149	307	17	234
+HG00733	BASE_ERROR	bases in the release that its reads do not hold	every listed one	within 1 base	473	205	119	149	307	17	234	473	205	119	149	307	17	234
+HG00733	BASE_ERROR	bases in the release that its reads do not hold	every listed one	within 30 bases	473	206	118	149	307	17	236	473	206	118	149	307	17	236
+HG00733	COLLAPSE	a copy fewer in the release than its reads hold	every listed one	as listed	2	1	0	1	1	0	1	2	1	0	1	1	0	1
+HG00733	COLLAPSE	a copy fewer in the release than its reads hold	every listed one	within 1 base	2	1	0	1	1	0	1	2	1	0	1	1	0	1
+HG00733	COLLAPSE	a copy fewer in the release than its reads hold	every listed one	within 30 bases	2	1	0	1	1	0	1	2	1	0	1	1	0	1
+HG00733	EXPANSION	a copy more in the release than its reads hold	every listed one	as listed	16	12	2	2	14	0	11	14	11	1	2	12	0	10
+HG00733	EXPANSION	a copy more in the release than its reads hold	every listed one	within 1 base	16	12	2	2	14	0	11	14	11	1	2	12	0	10
+HG00733	EXPANSION	a copy more in the release than its reads hold	every listed one	within 30 bases	16	12	2	2	14	0	11	14	11	1	2	12	0	10
+HG00733	FALSE_JOIN	a join in the release that its reads do not make	every listed one	as listed	10	9	1	0	10	0	9	10	9	1	0	10	0	9
+HG00733	FALSE_JOIN	a join in the release that its reads do not make	every listed one	within 1 base	10	9	1	0	10	0	9	10	9	1	0	10	0	9
+HG00733	FALSE_JOIN	a join in the release that its reads do not make	every listed one	within 30 bases	10	9	1	0	10	0	9	10	9	1	0	10	0	9
+HG00733	MISSING_ALLELE	an allele in the reads that the release lacks	every listed one	as listed	591	18	181	392	49	150	142	346	16	122	208	44	94	101
+HG00733	MISSING_ALLELE	an allele in the reads that the release lacks	every listed one	within 1 base	591	21	257	313	71	207	221	346	18	181	147	64	135	163
+HG00733	MISSING_ALLELE	an allele in the reads that the release lacks	every listed one	within 30 bases	591	23	259	309	75	207	225	346	19	184	143	68	135	167
+HG00733	MISSING_HAPLOTYPE	a stretch of one haplotype in the reads that the release lacks	every listed one	as listed	14	13	1	0	13	1	12	13	12	1	0	12	1	11
+HG00733	MISSING_HAPLOTYPE	a stretch of one haplotype in the reads that the release lacks	every listed one	within 1 base	14	13	1	0	13	1	12	13	12	1	0	12	1	11
+HG00733	MISSING_HAPLOTYPE	a stretch of one haplotype in the reads that the release lacks	every listed one	within 30 bases	14	13	1	0	13	1	12	13	12	1	0	12	1	11
+HG00733	BASE_ERROR	bases in the release that its reads do not hold	those that pass every step of support	as listed	134	37	46	51	76	7	52	134	37	46	51	76	7	52
+HG00733	BASE_ERROR	bases in the release that its reads do not hold	those that pass every step of support	within 1 base	134	37	46	51	76	7	52	134	37	46	51	76	7	52
+HG00733	BASE_ERROR	bases in the release that its reads do not hold	those that pass every step of support	within 30 bases	134	38	45	51	76	7	52	134	38	45	51	76	7	52
+HG00733	every class	every listed place	every listed one	as listed	1106	258	304	544	394	168	409	858	254	244	360	386	112	366
+HG00733	every class	every listed place	every listed one	within 1 base	1106	261	380	465	416	225	488	858	256	303	299	406	153	428
+HG00733	every class	every listed place	every listed one	within 30 bases	1106	264	381	461	420	225	494	858	258	305	295	410	153	434

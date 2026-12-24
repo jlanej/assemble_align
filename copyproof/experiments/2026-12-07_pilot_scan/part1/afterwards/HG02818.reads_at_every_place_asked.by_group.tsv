@@ -1,0 +1,31 @@
+sample	the_run_with_long_reads_said	the_parents_reads	a_run_of_8_or_more_of_one_base	places	with_reads_counted	no_position_at_which_a_quarter_differ	three_quarters_or_more_hold_the_releases_sequence	between_a_quarter_and_three_quarters_do	a_quarter_or_fewer_do	share_median	share_lower_quartile	share_upper_quartile	the_other_assemblies_hold_them	the_other_assemblies_do_not_hold_them
+HG02818	carried	every	every	1089	1089	447	241	721	127	0.538	0.412	0.714	681	200
+HG02818	not_carried	every	every	717	716	1	0	3	713	0.043	0.0	0.143	35	559
+HG02818	unclear	every	every	2763	2278	1716	554	1146	578	0.333	0.25	0.5	68	2232
+HG02818	carried	do not hold them	every	367	367	51	19	258	90	0.444	0.265	0.545	112	158
+HG02818	carried	hold some	every	158	158	35	8	129	21	0.433	0.333	0.542	89	13
+HG02818	carried	hold them	every	564	564	361	214	334	16	0.667	0.524	0.829	480	29
+HG02818	not_carried	do not hold them	every	679	678	1	0	3	675	0.041	0.0	0.143	33	536
+HG02818	not_carried	hold some	every	31	31	0	0	0	31	0.083	0.0	0.143	2	16
+HG02818	not_carried	hold them	every	7	7	0	0	0	7	0.083	0.042	0.091	0	7
+HG02818	unclear	do not hold them	every	2644	2178	1649	533	1096	549	0.333	0.25	0.5	58	2164
+HG02818	unclear	hold some	every	89	75	50	14	39	22	0.333	0.25	0.5	5	51
+HG02818	unclear	hold them	every	30	25	17	7	11	7	0.333	0.2	1.0	5	17
+HG02818	carried	do not hold them	no	133	133	26	12	59	62	0.333	0.105	0.5	32	61
+HG02818	carried	do not hold them	yes	234	234	25	7	199	28	0.471	0.337	0.549	80	97
+HG02818	carried	hold some	no	18	18	10	4	9	5	0.595	0.271	0.663	14	1
+HG02818	carried	hold some	yes	140	140	25	4	120	16	0.429	0.333	0.533	75	12
+HG02818	carried	hold them	no	226	226	205	161	63	2	0.824	0.728	0.909	218	3
+HG02818	carried	hold them	yes	338	338	156	53	271	14	0.565	0.471	0.681	262	26
+HG02818	not_carried	do not hold them	no	647	647	0	0	2	645	0.043	0.0	0.143	29	519
+HG02818	not_carried	do not hold them	yes	32	31	1	0	1	30	0.0	0.0	0.053	4	17
+HG02818	not_carried	hold some	no	28	28	0	0	0	28	0.083	0.0	0.143	1	15
+HG02818	not_carried	hold some	yes	3	3	0	0	0	3	0.059	0.029	0.113	1	1
+HG02818	not_carried	hold them	no	5	5	0	0	0	5	0.083	0.0	0.083	0	5
+HG02818	not_carried	hold them	yes	2	2	0	0	0	2	0.091	0.091	0.091	0	2
+HG02818	unclear	do not hold them	no	2520	2079	1561	509	1042	528	0.333	0.25	0.5	56	2075
+HG02818	unclear	do not hold them	yes	124	99	88	24	54	21	0.5	0.333	0.5	2	89
+HG02818	unclear	hold some	no	86	73	47	13	39	21	0.333	0.25	0.5	5	50
+HG02818	unclear	hold some	yes	3	2	3	1	0	1	0.5	0.25	0.75	0	1
+HG02818	unclear	hold them	no	27	22	16	7	9	6	0.333	0.233	1.0	4	16
+HG02818	unclear	hold them	yes	3	3	1	0	2	1	0.333	0.167	0.416	1	1

@@ -1,0 +1,10 @@
+sample	hifi_reads	nanopore_reads	places	median_hifi_reads_over	median_nanopore_reads_over	all_the_other_sets_hold_them	no_other_set_holds_them
+HG02818	carried	carried	939	19.0	30.0	640	140
+HG02818	carried	not_carried	104	10.0	27.5	25	52
+HG02818	carried	unclear	46	16.0	27.5	16	8
+HG02818	not_carried	carried	41	10.0	35.0	5	21
+HG02818	not_carried	not_carried	656	10.0	36.0	27	529
+HG02818	not_carried	unclear	20	7.0	32.5	3	9
+HG02818	unclear	carried	129	2.0	32.0	13	72
+HG02818	unclear	not_carried	2258	2.0	33.0	29	1934
+HG02818	unclear	unclear	376	1.0	2.0	26	226

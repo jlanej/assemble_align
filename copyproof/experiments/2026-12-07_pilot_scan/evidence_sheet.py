@@ -612,7 +612,7 @@ def one_sheet(sample: str, it: dict, contig: str, part_start: int, part_end: int
                       f"there, {s['reading_something_else']} hold something else. ")
         head.append(f"long reads, HPRC's alignment of the release's HiFi reads ({alignment}): " + counts
                     + ("The check's answer" if it["run"] == "short" else "The run with long reads") + f": {it['what_the_long_reads_hold']}")
-        if it.get("the_long_reads_here"):  # a missing allele: what the declared check counts at this place, by the allele's k-mers
+        if it["class"] == "MISSING_ALLELE" and it.get("the_long_reads_here"):  # what the declared check counts at this place, by the allele's k-mers
             head.append(f"the check at this place, by the allele's k-mers: {it['the_long_reads_here']}")
     name = f"{sample}.{it['run']}.{it['id']}{suffix}.reads.png"
     if drawn:

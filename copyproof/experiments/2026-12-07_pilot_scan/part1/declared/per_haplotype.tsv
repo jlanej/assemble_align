@@ -1,0 +1,66 @@
+sample	chosen	run	class	haplotypes	issues	per_haplotype	on_each_haplotype
+HG00733	named	short	MISSING_ALLELE	2	878	439.0	mat=439;pat=439
+HG00733	named	short	MISSING_HAPLOTYPE	2	53	26.5	mat=27;pat=26
+HG00733	named	short	EXPANSION	2	45	22.5	mat=23;pat=22
+HG00733	named	short	BASE_ERROR	2	53	26.5	mat=26;pat=27
+HG00733	named	short	COLLAPSE	2	14	7.0	mat=10;pat=4
+HG00733	named	short	PHASE_SWITCH	2	9	4.5	mat=7;pat=2
+HG00733	named	short	UNSUPPORTED	2	0	0.0	mat=0;pat=0
+HG00733	named	short	MISPLACED_PIECE	2	0	0.0	mat=0;pat=0
+HG00733	named	short	MISSING_JUNCTION	2	1	0.5	mat=0;pat=1
+HG00733	named	short	MISSING_ALLELE without the labelled	2	754	377.0	mat=377;pat=377
+HG00733	named	short	MISSING_ALLELE labelled part_of_cells	2	124	62.0	mat=62;pat=62
+HG00733	named	long	UNSUPPORTED_JOIN	2	6	3.0	mat=4;pat=2
+HG00733	named	long	FALSE_JOIN	2	9	4.5	mat=8;pat=1
+HG02818	named	short	MISSING_ALLELE	2	880	440.0	mat=438;pat=442
+HG02818	named	short	MISSING_HAPLOTYPE	2	131	65.5	mat=64;pat=67
+HG02818	named	short	EXPANSION	2	71	35.5	mat=36;pat=35
+HG02818	named	short	BASE_ERROR	2	148	74.0	mat=84;pat=64
+HG02818	named	short	COLLAPSE	2	15	7.5	mat=7;pat=8
+HG02818	named	short	PHASE_SWITCH	2	23	11.5	mat=12;pat=11
+HG02818	named	short	UNSUPPORTED	2	1	0.5	mat=0;pat=1
+HG02818	named	short	MISPLACED_PIECE	2	0	0.0	mat=0;pat=0
+HG02818	named	short	MISSING_JUNCTION	2	3	1.5	mat=1;pat=2
+HG02818	named	short	MISSING_ALLELE without the labelled	2	454	227.0	mat=226;pat=228
+HG02818	named	short	MISSING_ALLELE labelled part_of_cells	2	426	213.0	mat=212;pat=214
+HG02818	named	long	UNSUPPORTED_JOIN	2	13	6.5	mat=8;pat=5
+HG02818	named	long	FALSE_JOIN	2	1	0.5	mat=1;pat=0
+NA19036	named	short	MISSING_ALLELE	2	429	214.5	hap1=212;hap2=217
+NA19036	named	short	MISSING_HAPLOTYPE	2	30	15.0	hap1=15;hap2=15
+NA19036	named	short	EXPANSION	2	27	13.5	hap1=12;hap2=15
+NA19036	named	short	BASE_ERROR	2	37	18.5	hap1=17;hap2=20
+NA19036	named	short	COLLAPSE	2	8	4.0	hap1=3;hap2=5
+NA19036	named	short	PHASE_SWITCH	2	0	0.0	hap1=0;hap2=0
+NA19036	named	short	UNSUPPORTED	2	15	7.5	hap1=5;hap2=10
+NA19036	named	short	MISPLACED_PIECE	2	0	0.0	hap1=0;hap2=0
+NA19036	named	short	MISSING_JUNCTION	2	0	0.0	hap1=0;hap2=0
+NA19036	named	short	MISSING_ALLELE without the labelled	2	429	214.5	hap1=212;hap2=217
+NA19036	named	short	MISSING_ALLELE labelled part_of_cells	2	0	0.0	hap1=0;hap2=0
+NA19036	named	long	UNSUPPORTED_JOIN	2	4	2.0	hap1=0;hap2=4
+NA19036	named	long	FALSE_JOIN	2	1	0.5	hap1=1;hap2=0
+HG01258	chosen	short	MISSING_ALLELE	2	772	386.0	mat=392;pat=380
+HG01258	chosen	short	MISSING_HAPLOTYPE	2	81	40.5	mat=43;pat=38
+HG01258	chosen	short	EXPANSION	2	61	30.5	mat=30;pat=31
+HG01258	chosen	short	BASE_ERROR	2	31	15.5	mat=19;pat=12
+HG01258	chosen	short	COLLAPSE	2	12	6.0	mat=7;pat=5
+HG01258	chosen	short	PHASE_SWITCH	2	3	1.5	mat=2;pat=1
+HG01258	chosen	short	UNSUPPORTED	2	1	0.5	mat=1;pat=0
+HG01258	chosen	short	MISPLACED_PIECE	2	0	0.0	mat=0;pat=0
+HG01258	chosen	short	MISSING_JUNCTION	2	15	7.5	mat=0;pat=15
+HG01258	chosen	short	MISSING_ALLELE without the labelled	2	496	248.0	mat=252;pat=244
+HG01258	chosen	short	MISSING_ALLELE labelled part_of_cells	2	276	138.0	mat=140;pat=136
+HG01258	chosen	long	UNSUPPORTED_JOIN	2	3	1.5	mat=0;pat=3
+HG01258	chosen	long	FALSE_JOIN	2	3	1.5	mat=1;pat=2
+HG02615	chosen	short	MISSING_ALLELE	2	170	85.0	mat=86;pat=84
+HG02615	chosen	short	MISSING_HAPLOTYPE	2	13	6.5	mat=7;pat=6
+HG02615	chosen	short	EXPANSION	2	35	17.5	mat=18;pat=17
+HG02615	chosen	short	BASE_ERROR	2	12	6.0	mat=7;pat=5
+HG02615	chosen	short	COLLAPSE	2	8	4.0	mat=3;pat=5
+HG02615	chosen	short	PHASE_SWITCH	2	6	3.0	mat=3;pat=3
+HG02615	chosen	short	UNSUPPORTED	2	1	0.5	mat=1;pat=0
+HG02615	chosen	short	MISPLACED_PIECE	2	0	0.0	mat=0;pat=0
+HG02615	chosen	short	MISSING_JUNCTION	2	0	0.0	mat=0;pat=0
+HG02615	chosen	short	MISSING_ALLELE without the labelled	2	158	79.0	mat=80;pat=78
+HG02615	chosen	short	MISSING_ALLELE labelled part_of_cells	2	12	6.0	mat=6;pat=6
+HG02615	chosen	long	UNSUPPORTED_JOIN	2	5	2.5	mat=3;pat=2
+HG02615	chosen	long	FALSE_JOIN	2	3	1.5	mat=1;pat=2

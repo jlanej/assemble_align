@@ -1,0 +1,30 @@
+sample	found_by	class	where	size_of_its_sequence	places	groups	within_10_kb_of_the_end_of_their_sequence	at_no_call_of_hprc
+NA19036	short and long reads together, in the run with long reads	BASE_ERROR	between the satellites of a centromere	10 Mb or more	1	1	0	1
+NA19036	short and long reads together, in the run with long reads	BASE_ERROR	none of these	10 Mb or more	148	129	0	100
+NA19036	short and long reads together, in the run with long reads	BASE_ERROR	none of these	under 1 Mb	18	10	1	9
+NA19036	short and long reads together, in the run with long reads	BASE_ERROR	rDNA	1 Mb to 10 Mb	2	2	0	0
+NA19036	short and long reads together, in the run with long reads	BASE_ERROR	rDNA	10 Mb or more	14	13	0	0
+NA19036	short and long reads together, in the run with long reads	BASE_ERROR	rDNA	under 1 Mb	32	24	0	8
+NA19036	short and long reads together, in the run with long reads	BASE_ERROR	satellite: GAP,HSat2	10 Mb or more	1	1	0	1
+NA19036	short and long reads together, in the run with long reads	BASE_ERROR	satellite: HSat3	1 Mb to 10 Mb	3	1	0	0
+NA19036	short and long reads together, in the run with long reads	BASE_ERROR	satellite: HSat3	10 Mb or more	14	14	0	3
+NA19036	short and long reads together, in the run with long reads	BASE_ERROR	satellite: active_hor	10 Mb or more	12	2	0	0
+NA19036	short and long reads together, in the run with long reads	BASE_ERROR	satellite: gSat	10 Mb or more	1	1	1	0
+NA19036	short and long reads together, in the run with long reads	BASE_ERROR	segmental duplication	1 Mb to 10 Mb	10	4	9	1
+NA19036	short and long reads together, in the run with long reads	BASE_ERROR	segmental duplication	10 Mb or more	29	17	21	13
+NA19036	short and long reads together, in the run with long reads	BASE_ERROR	segmental duplication	under 1 Mb	4	2	1	1
+NA19036	short and long reads together, in the run with long reads	BASE_ERROR	telomere repeats	10 Mb or more	1	1	1	0
+NA19036	short and long reads together, in the run with long reads	FALSE_JOIN	segmental duplication	10 Mb or more	1	1	1	0
+NA19036	short reads, and the release's own long reads show it as well	BASE_ERROR	none of these	10 Mb or more	15	15	0	14
+NA19036	short reads, and the release's own long reads show it as well	COLLAPSE	satellite: mon	10 Mb or more	1	1	0	0
+NA19036	short reads, and the release's own long reads show it as well	EXPANSION	none of these	10 Mb or more	1	1	0	1
+NA19036	short reads, and the release's own long reads show it as well	EXPANSION	satellite: mon	under 1 Mb	1	1	1	0
+NA19036	short reads, and the release's own long reads show it as well	EXPANSION	segmental duplication	10 Mb or more	7	7	3	3
+NA19036	short reads, and the release's own long reads show it as well	EXPANSION	segmental duplication	under 1 Mb	2	2	2	0
+NA19036	short reads, and the release's own long reads show it as well	MISSING_ALLELE	between the satellites of a centromere	10 Mb or more	2	2	0	2
+NA19036	short reads, and the release's own long reads show it as well	MISSING_ALLELE	none of these	10 Mb or more	227	226	2	219
+NA19036	short reads, and the release's own long reads show it as well	MISSING_ALLELE	satellite: gSat	10 Mb or more	1	1	1	0
+NA19036	short reads, and the release's own long reads show it as well	MISSING_ALLELE	segmental duplication	10 Mb or more	4	4	0	3
+NA19036	short reads, and the release's own long reads show it as well	MISSING_HAPLOTYPE	none of these	10 Mb or more	4	4	0	0
+NA19036	short reads, and the release's own long reads show it as well	UNSUPPORTED	segmental duplication	10 Mb or more	1	1	1	0
+NA19036	short reads, and the release's own long reads show it as well	UNSUPPORTED	segmental duplication	under 1 Mb	3	3	3	0

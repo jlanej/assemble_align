@@ -1,0 +1,10 @@
+sample	what_the_long_reads_said	the_parents_reads	places
+HG02615	carried	do not hold them	338
+HG02615	carried	hold some	103
+HG02615	carried	hold them	317
+HG02615	not_carried	do not hold them	381
+HG02615	not_carried	hold some	15
+HG02615	not_carried	hold them	2
+HG02615	unclear	do not hold them	291
+HG02615	unclear	hold some	21
+HG02615	unclear	hold them	6

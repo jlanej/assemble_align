@@ -1,0 +1,655 @@
+sample	contig	position	to	change	the_release_has	the_reads_have	reads_with_it	reads_with_the_releases	reads_there	how_many	run	id	class	listed	a_change_in_part_of_the_cells	also_named_by
+HG02615	HG02615#1#CM086670.1	3094342	3094343	no base	CT		15	11	26	about half or fewer	short	cp000003	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086670.1	27353711	27353711	more bases before it		CCC	7	0	8	nearly all	long	cp000007	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086670.1	27353714	27353714	more bases before it		C	7	1	8	nearly all	long	cp000007	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086670.1	34939416	34939416	more bases before it		A	43	1	44	nearly all	long	cp000010	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086670.1	60473597	60473597	no base	G		1	6	8	about half or fewer	long	cp000015	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086670.1	60473606	60473610	no base	AGAGA		2	6	8	about half or fewer	long	cp000015	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086670.1	60473615	60473615	no base	A		2	6	8	about half or fewer	long	cp000015	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086670.1	60473616	60473616	another base	A	G	4	4	8	about half or fewer	long	cp000015	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086670.1	60473617	60473617	another base	G	A	4	4	8	about half or fewer	long	cp000015	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086670.1	60473623	60473623	another base	A	G	4	4	8	about half or fewer	long	cp000015	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086670.1	60473626	60473626	another base	G	A	5	2	8	about half or fewer	long	cp000015	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086670.1	65823948	65823948	more bases before it		A	26	6	36	about half or fewer	long	cp000018	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086670.1	116825114	116825114	more bases before it		A	24	7	32	about half or fewer	short	cp000027	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086670.1	121070584	121070584	no base	T		25	1	26	nearly all	long	cp000038	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086670.1	147304604	147304604	more bases before it		G	38	0	38	nearly all	short	cp000030	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086670.1	152734579	152734579	more bases before it		T	19	21	43	about half or fewer	short	cp000031	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086670.1	196928610	196928610	more bases before it		TT	28	4	38	about half or fewer	long	cp000046	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086670.1	226708973	226708973	another base	T	C	29	9	38	nearly all	short	cp000035	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086671.1	15366	15366	no base	T		2	4	7	about half or fewer	long	cp000052	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15375	15375	more bases before it		C	2	5	7	about half or fewer	long	cp000052	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15378	15378	another base	T	A	1	5	7	about half or fewer	long	cp000052	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15408	15408	another base	T	A	1	5	7	about half or fewer	long	cp000052	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15409	15409	another base	A	C	1	5	7	about half or fewer	long	cp000052	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15411	15411	no base	C		3	4	7	about half or fewer	long	cp000052	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15415	15415	no base	T		2	5	7	about half or fewer	long	cp000052	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15417	15417	no base	A		1	5	7	about half or fewer	long	cp000052	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15418	15418	more bases before it		C	4	3	7	about half or fewer	long	cp000052	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15438	15438	another base	T	A	1	5	7	about half or fewer	long	cp000052	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15444	15444	no base	T		2	5	7	about half or fewer	long	cp000052	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15471	15471	more bases before it		CCCAAC	1	5	7	about half or fewer	long	cp000052	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15480	15480	another base	A	T	3	1	7	about half or fewer	long	cp000052	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15481	15481	no base	A		2	5	7	about half or fewer	long	cp000052	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15483	15483	no base	C		5	2	7	about half or fewer	long	cp000052	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15487	15487	another base	T	C	1	5	7	about half or fewer	long	cp000052	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15557	15557	another base	C	T	1	5	7	about half or fewer	long	cp000053	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15558	15558	more bases before it		T	3	4	7	about half or fewer	long	cp000053	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15604	15606	no base	TAC		2	5	7	about half or fewer	long	cp000053	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15607	15607	another base	C	T	4	1	7	about half or fewer	long	cp000053	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15613	15613	another base	A	T	6	0	7	nearly all	long	cp000053	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15622	15622	no base	C		2	5	7	about half or fewer	long	cp000053	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	15632	15632	no base	A		6	0	7	nearly all	long	cp000053	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	3054991	3054991	no base	G		27	18	45	about half or fewer	long	cp000055	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	19824275	19824275	more bases before it		TGGTTTTGATT	4	0	4	nearly all	long	cp000056	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	28752945	28752945	more bases before it		AA	27	22	52	about half or fewer	long	cp000058	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	28752950	28752953	no base	GAAG		21	31	52	about half or fewer	long	cp000058	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	32905447	32905447	more bases before it		ATATTATTATAATATTTATATATTATTATAATATTTATATGTTATAATA	15	0	18	nearly all	short	cp000040	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086671.1	32905480	32905480	another base	G	T	18	0	18	nearly all	short	cp000040	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086671.1	32905495	32905495	another base	G	A	18	0	18	nearly all	short	cp000040	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086671.1	35372289	35372289	more bases before it		A	22	9	31	about half or fewer	long	cp000062	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	85811052	85811052	more bases before it		A	27	3	30	nearly all	short	cp000044	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086671.1	94583647	94583647	more bases before it		GAAAAGAAAGGCTACTTGAGAATGACCAAGTTATTATATTAAGACTTTTTCCAGATGCAAGTAAAAATTACGTTACATTGTTTTGTGTTGTAGCATTAACAAT	23	0	32	about half or fewer	long	cp000067	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	102284611	102284611	more bases before it		T	22	5	33	about half or fewer	long	cp000068	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	106138481	106138481	no base	C		27	12	40	about half or fewer	long	cp000069	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	106138482	106138482	more bases before it		A	10	29	40	about half or fewer	long	cp000069	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	120229094	120229094	another base	C	A	17	11	37	about half or fewer	long	cp000071	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	120229095	120229095	more bases before it		AA	10	26	37	about half or fewer	long	cp000071	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	124583165	124583165	more bases before it		A	33	10	43	nearly all	short	cp000046	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086671.1	152666106	152666106	more bases before it		T	18	12	31	about half or fewer	short	cp000047	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086671.1	154800400	154800400	more bases before it		GG	9	30	40	about half or fewer	long	cp000076	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	154800401	154800401	another base	T	G	24	11	40	about half or fewer	long	cp000076	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	160773907	160773907	more bases before it		T	7	18	26	about half or fewer	long	cp000077	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	160773909	160773909	no base	G		14	12	26	about half or fewer	long	cp000077	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	167612714	167612770	no base	TATTGTATATGTATACAGCATACACTTGTATATATGTATATATATGTGTATTTTGAA		2	4	6	about half or fewer	long	cp000078	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	167612771	167612771	another base	A	G	4	0	6	about half or fewer	long	cp000078	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	167612772	167612836	no base	TACTTTTGTAGCCTCCAAGTGTGTCTGTATATTGTATATGTATACAGTATACACTTGTATATATG		2	4	6	about half or fewer	long	cp000078	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	167612788	167612836	no base	AAGTGTGTCTGTATATTGTATATGTATACAGTATACACTTGTATATATG		2	4	6	about half or fewer	long	cp000079	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	167612837	167612838	no base	TA		6	0	6	nearly all	long	cp000078	BASE_ERROR	yes	no	long:cp000079
+HG02615	HG02615#1#CM086671.1	167612895	167612896	no base	TA		6	0	6	nearly all	long	cp000079	BASE_ERROR	yes	no	long:cp000080
+HG02615	HG02615#1#CM086671.1	167612975	167612975	another base	C	T	2	4	7	about half or fewer	long	cp000080	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	167612982	167612983	no base	TC		6	1	7	nearly all	long	cp000080	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	167612985	167612985	another base	T	G	5	0	7	about half or fewer	long	cp000080	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	167613815	167613815	no base	T		7	0	7	nearly all	long	cp000082	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	169194231	169194231	no base	G		27	5	32	nearly all	long	cp000083	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086671.1	176223727	176223727	more bases before it		T	11	20	31	about half or fewer	short	cp000049	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086671.1	178374100	178374100	more bases before it		C	20	19	39	about half or fewer	short	cp000050	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086671.1	188358697	188358697	another base	A	G	9	24	33	about half or fewer	short	cp000051	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086672.1	30675171	30675171	more bases before it		A	48	0	50	nearly all	long	cp000089	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086672.1	47268833	47268833	more bases before it		AGATCTCATAGTTTTCTGCCTGCTTATACCTGGTTGTTTATGATTGAGTGACTATC	21	0	26	nearly all	long	cp000090	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086672.1	76444601	76444602	no base	TG		19	6	25	nearly all	long	cp000091	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086672.1	91903110	91903110	more bases before it		G	21	22	43	about half or fewer	short	cp000055	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086672.1	127895742	127895742	more bases before it		C	20	10	30	about half or fewer	short	cp000059	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086672.1	133576099	133576099	more bases before it		T	8	20	28	about half or fewer	long	cp000099	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086672.1	133576101	133576103	no base	GTG		13	15	28	about half or fewer	long	cp000099	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086673.1	8618141	8618141	more bases before it		G	42	0	43	nearly all	long	cp000105	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086673.1	25915239	25915239	no base	A		26	2	28	nearly all	short	cp000066	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086673.1	41308004	41308004	more bases before it		ACAG	34	0	34	nearly all	short	cp000068	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086673.1	91849142	91849142	no base	G		19	16	36	about half or fewer	long	cp000117	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086673.1	91849143	91849143	more bases before it		T	14	21	36	about half or fewer	long	cp000117	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12387	12387	another base	C	T	4	4	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12393	12393	another base	C	T	3	5	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12399	12399	another base	C	T	3	4	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12405	12405	another base	C	T	4	4	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12411	12411	another base	C	T	4	4	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12412	12412	another base	A	C	1	6	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12417	12417	another base	C	T	4	4	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12423	12423	another base	C	T	3	5	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12429	12429	another base	C	T	3	4	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12435	12435	another base	C	A	3	4	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12435	12435	more bases before it		T	3	5	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12437	12439	no base	CCC		2	6	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12440	12440	more bases before it		TA	3	4	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12444	12444	another base	C	T	3	5	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12450	12450	another base	C	T	4	4	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12456	12456	another base	C	T	4	4	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12462	12462	another base	C	T	4	4	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12468	12468	another base	C	T	4	4	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12474	12474	another base	T	C	3	4	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12475	12475	another base	A	C	2	6	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12480	12480	another base	T	C	2	5	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12486	12486	another base	T	C	2	5	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12492	12492	another base	T	C	2	6	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12498	12498	another base	T	C	1	6	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12504	12504	another base	T	C	2	6	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	12522	12522	no base	T		1	6	8	about half or fewer	long	cp000123	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	61497517	61497517	another base	A	C	25	9	38	about half or fewer	long	cp000134	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	63226933	63226933	another base	G	C	33	5	38	nearly all	short	cp000084	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	111900207	111900207	no base	T		23	11	34	about half or fewer	long	cp000140	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	111900208	111900208	more bases before it		G	10	23	34	about half or fewer	long	cp000140	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	127619261	127619261	more bases before it		GG	11	31	43	about half or fewer	long	cp000143	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086674.1	127619263	127619263	another base	T	G	26	13	43	about half or fewer	long	cp000143	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086675.1	75814768	75814768	no base	A		26	3	29	nearly all	long	cp000151	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086675.1	104234244	104234244	no base	G		16	14	30	about half or fewer	long	cp000153	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086675.1	104234245	104234245	more bases before it		A	14	16	30	about half or fewer	long	cp000153	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086675.1	123682992	123682992	more bases before it		G	39	4	44	nearly all	long	cp000155	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086676.1	28469958	28469958	more bases before it		G	31	1	32	nearly all	short	cp000098	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086676.1	44419414	44419415	no base	AA		26	13	39	about half or fewer	long	cp000161	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086676.1	44891793	44891793	no base	A		25	7	32	nearly all	long	cp000162	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086676.1	57827486	57827486	more bases before it		TT	25	19	44	about half or fewer	long	cp000165	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086676.1	57827487	57827487	no base	A		19	25	44	about half or fewer	long	cp000165	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086676.1	57827489	57827489	no base	C		19	25	44	about half or fewer	long	cp000165	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086676.1	74727461	74727461	more bases before it		A	23	6	35	about half or fewer	long	cp000167	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086676.1	90202879	90202879	more bases before it		C	20	9	36	about half or fewer	long	cp000170	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086676.1	121813678	121813678	more bases before it		C	35	5	41	nearly all	short	cp000102	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086676.1	122451378	122451378	more bases before it		G	27	0	28	nearly all	short	cp000104	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086676.1	122501727	122501727	more bases before it		A	27	1	31	nearly all	long	cp000175	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086677.1	16854629	16854629	more bases before it		T	33	1	35	nearly all	long	cp000177	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086677.1	54342168	54342168	more bases before it		G	14	28	44	about half or fewer	short	cp000106	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086677.1	56801257	56801257	more bases before it		C	19	20	39	about half or fewer	short	cp000107	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#CM086678.1	25351519	25351519	no base	A		12	0	12	nearly all	long	cp000187	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	25353656	25353656	no base	T		8	0	8	nearly all	long	cp000189	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	25354469	25354469	no base	T		6	0	6	nearly all	long	cp000190	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	25355009	25355009	more bases before it		T	4	1	5	nearly all	long	cp000191	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	58100778	58100778	more bases before it		CCCTG	9	0	9	nearly all	long	cp000195	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84952626	84952626	more bases before it		C	5	1	8	about half or fewer	long	cp000197	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84952643	84952643	no base	G		2	6	8	about half or fewer	long	cp000197	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84952644	84952644	more bases before it		GGTT	3	5	8	about half or fewer	long	cp000197	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84952649	84952650	no base	AG		2	6	8	about half or fewer	long	cp000197	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84952651	84952651	more bases before it		GGTTA	2	6	8	about half or fewer	long	cp000197	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84952657	84952657	no base	G		3	5	8	about half or fewer	long	cp000197	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84952658	84952658	more bases before it		GGTTA	2	6	8	about half or fewer	long	cp000197	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84952676	84952676	another base	A	G	7	1	8	nearly all	long	cp000197	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84952682	84952682	no base	G		4	4	8	about half or fewer	long	cp000197	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84952701	84952701	more bases before it		GGG	1	6	8	about half or fewer	long	cp000197	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84952703	84952703	more bases before it		GT	2	6	8	about half or fewer	long	cp000197	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84952707	84952707	more bases before it		GG	3	5	8	about half or fewer	long	cp000197	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84952719	84952719	more bases before it		GG	2	6	8	about half or fewer	long	cp000197	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84952761	84952761	no base	G		6	2	8	about half or fewer	long	cp000197	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953082	84953082	more bases before it		G	3	4	7	about half or fewer	long	cp000198	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953088	84953088	more bases before it		G	2	5	7	about half or fewer	long	cp000198	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953094	84953094	more bases before it		G	2	5	7	about half or fewer	long	cp000198	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953117	84953117	more bases before it		A	4	2	7	about half or fewer	long	cp000198	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953132	84953132	another base	G	T	5	2	7	about half or fewer	long	cp000198	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953134	84953134	another base	T	A	5	2	7	about half or fewer	long	cp000198	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953138	84953138	more bases before it		T	5	1	7	about half or fewer	long	cp000198	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953152	84953152	more bases before it		G	3	3	7	about half or fewer	long	cp000198	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953154	84953154	more bases before it		GT	2	5	7	about half or fewer	long	cp000198	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953159	84953159	more bases before it		GT	3	3	7	about half or fewer	long	cp000198	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953161	84953161	another base	A	G	5	1	7	about half or fewer	long	cp000198	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953173	84953173	more bases before it		G	1	5	7	about half or fewer	long	cp000198	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953218	84953218	no base	T		4	2	7	about half or fewer	long	cp000198	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953228	84953228	more bases before it		G	2	5	7	about half or fewer	long	cp000198	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953239	84953239	more bases before it		A	3	2	7	about half or fewer	long	cp000198	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953488	84953488	another base	G	T	6	1	7	nearly all	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953532	84953532	another base	G	A	5	2	7	about half or fewer	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953538	84953539	no base	GG		3	4	7	about half or fewer	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953540	84953540	more bases before it		GGGTT	1	5	7	about half or fewer	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953553	84953553	more bases before it		GG	1	5	7	about half or fewer	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953555	84953557	no base	TTA		3	4	7	about half or fewer	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953561	84953561	another base	A	G	2	5	7	about half or fewer	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953567	84953567	another base	A	G	2	5	7	about half or fewer	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953573	84953573	another base	A	G	2	5	7	about half or fewer	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953579	84953579	another base	A	G	3	4	7	about half or fewer	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953585	84953586	no base	AG		2	5	7	about half or fewer	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953592	84953592	another base	A	G	3	4	7	about half or fewer	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953595	84953595	another base	T	G	5	1	7	about half or fewer	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953598	84953598	another base	A	G	4	3	7	about half or fewer	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953604	84953604	another base	G	A	2	5	7	about half or fewer	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953610	84953611	no base	AG		2	5	7	about half or fewer	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953617	84953617	another base	A	G	4	3	7	about half or fewer	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953620	84953620	more bases before it		GTT	3	4	7	about half or fewer	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953621	84953621	more bases before it		TT	1	5	7	about half or fewer	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953626	84953626	no base	A		2	4	7	about half or fewer	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086678.1	84953633	84953633	another base	A	G	3	4	7	about half or fewer	long	cp000200	BASE_ERROR	yes	no	
+HG02615	HG02615#1#CM086679.1	24461871	24461871	no base	G		2	0	2	nearly all	short	cp000118	MISSING_ALLELE	no: too few long reads at this place to say	no	
+HG02615	HG02615#1#JBHDSZ010000002.1	854247	854247	another base	C	T	18	8	26	about half or fewer	short	cp000120	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000002.1	8186171	8186172	no base	AC		9	24	33	about half or fewer	long	cp000207	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000002.1	8186173	8186173	no base	A		29	3	33	nearly all	long	cp000207	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000003.1	5638	5638	no base	G		15	1	16	nearly all	long	cp000210	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000003.1	7868831	7868831	another base	A	G	19	20	39	about half or fewer	short	cp000124	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000003.1	50580919	50580919	more bases before it		A	2	3	5	about half or fewer	long	cp000217	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000003.1	50580965	50580965	more bases before it		AATATTTCT	5	0	5	nearly all	long	cp000217	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000003.1	75518329	75518329	more bases before it		T	21	16	37	about half or fewer	long	cp000218	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000003.1	95585197	95585197	more bases before it		T	28	2	31	nearly all	long	cp000221	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000003.1	106516837	106516837	another base	G	T	33	6	39	nearly all	short	cp000132	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000005.1	19952992	19952992	more bases before it		T	27	4	37	about half or fewer	long	cp000235	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000005.1	26387990	26387990	more bases before it		A	35	1	37	nearly all	short	cp000145	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000005.1	33721317	33721317	another base	C	A	20	21	41	about half or fewer	short	cp000149	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000005.1	62904230	62904230	more bases before it		CG	39	1	40	nearly all	short	cp000153	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000005.1	79738592	79738592	no base	T		11	22	33	about half or fewer	short	cp000154	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000005.1	100904285	100904285	more bases before it		C	8	1	9	nearly all	long	cp000251	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000005.1	100904342	100904342	more bases before it		CCTC	6	0	9	about half or fewer	long	cp000251	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000007.1	10507235	10507235	no base	T		33	8	41	nearly all	short	cp000157	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000008.1	112238874	112238874	more bases before it		C	34	1	35	nearly all	long	cp000264	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000008.1	127024780	127024780	more bases before it		A	19	24	43	about half or fewer	long	cp000266	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000008.1	127024783	127024783	no base	T		22	21	43	about half or fewer	long	cp000266	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000014.1	62865240	62865242	no base	TTC		14	14	29	about half or fewer	long	cp000283	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000014.1	62865243	62865243	more bases before it		T	10	18	29	about half or fewer	long	cp000283	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000015.1	32619008	32619008	more bases before it		A	26	3	31	nearly all	long	cp000293	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000015.1	46190342	46190342	more bases before it		ACACA	8	4	24	about half or fewer	long	cp000294	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000016.1	8194015	8194015	more bases before it		A	22	4	33	about half or fewer	long	cp000301	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000016.1	41752705	41752705	more bases before it		ATTTT	33	29	63	about half or fewer	long	cp000303	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000016.1	41752708	41752711	no base	ATTA		27	36	63	about half or fewer	long	cp000303	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000016.1	48529029	48529029	more bases before it		CCC	27	4	32	nearly all	long	cp000304	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000016.1	50556195	50556195	another base	G	A	31	6	37	nearly all	short	cp000188	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000016.1	83614182	83614182	another base	T	C	40	0	40	nearly all	short	cp000190	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	687	687	more bases before it		C	6	4	10	about half or fewer	long	cp000311	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	733	733	no base	T		7	2	10	about half or fewer	long	cp000311	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	736	736	another base	A	C	9	1	10	nearly all	long	cp000311	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	811	811	another base	T	A	8	2	10	nearly all	long	cp000311	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	867	867	no base	C		7	3	10	about half or fewer	long	cp000312	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	892	892	no base	C		8	2	10	nearly all	long	cp000312	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	904	906	no base	CAC		7	3	10	about half or fewer	long	cp000312	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	980	980	no base	C		9	1	10	nearly all	long	cp000312	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	991	991	more bases before it		A	6	4	10	about half or fewer	long	cp000312	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	1256	1256	more bases before it		A	5	4	10	about half or fewer	long	cp000314	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	1279	1279	no base	A		4	6	10	about half or fewer	long	cp000314	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	1281	1281	another base	A	C	5	5	10	about half or fewer	long	cp000314	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	1284	1284	no base	A		8	2	10	nearly all	long	cp000314	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	1285	1285	no base	C		5	5	10	about half or fewer	long	cp000314	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	1286	1286	another base	A	T	4	2	10	about half or fewer	long	cp000314	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	1287	1287	another base	G	A	5	1	10	about half or fewer	long	cp000314	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	1288	1288	no base	A		4	6	10	about half or fewer	long	cp000314	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	1289	1289	another base	A	C	5	1	10	about half or fewer	long	cp000314	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	1290	1290	no base	C		4	6	10	about half or fewer	long	cp000314	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	1291	1291	another base	A	C	5	1	10	about half or fewer	long	cp000314	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	1317	1317	another base	T	A	9	1	10	nearly all	long	cp000314	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	1343	1343	no base	C		8	2	10	nearly all	long	cp000314	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	1572	1572	no base	C		8	2	10	nearly all	long	cp000315	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	1581	1581	more bases before it		CTA	7	3	10	about half or fewer	long	cp000315	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	5293	5293	more bases before it		C	3	9	12	about half or fewer	long	cp000318	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	5306	5306	no base	A		11	1	12	nearly all	long	cp000318	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	5320	5320	no base	T		11	1	12	nearly all	long	cp000318	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	5321	5323	no base	TAA		9	3	12	about half or fewer	long	cp000318	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	5351	5351	no base	C		9	3	12	about half or fewer	long	cp000318	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	5402	5402	more bases before it		T	2	8	12	about half or fewer	long	cp000318	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	5994	5994	no base	A		10	1	11	nearly all	long	cp000319	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000017.1	5999	5999	no base	T		10	1	11	nearly all	long	cp000319	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000019.1	22994	22994	another base	G	A	14	22	36	about half or fewer	short	cp000192	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000019.1	26334	26334	more bases before it		C	10	27	38	about half or fewer	long	cp000322	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000019.1	26336	26337	no base	TT		24	14	38	about half or fewer	long	cp000322	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000019.1	26338	26338	more bases before it		CC	13	25	38	about half or fewer	long	cp000322	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000019.1	33304509	33304509	another base	T	C	16	17	33	about half or fewer	short	cp000196	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000019.1	52438300	52438305	no base	ACTATT		12	0	12	nearly all	long	cp000328	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000020.1	3482	3482	another base	T	C	6	2	9	about half or fewer	long	cp000336	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000020.1	3482	3482	more bases before it		C	2	6	9	about half or fewer	long	cp000336	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000021.1	216656	216656	no base	G		15	5	21	about half or fewer	long	cp000347	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000021.1	216657	216657	no base	T		17	3	21	nearly all	long	cp000347	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000021.1	12786977	12786977	more bases before it		C	6	20	27	about half or fewer	long	cp000350	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000021.1	12786978	12786978	no base	A		17	10	27	about half or fewer	long	cp000350	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000023.1	373335	373335	no base	T		5	1	6	nearly all	long	cp000356	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000023.1	373611	373611	no base	T		3	1	4	about half or fewer	long	cp000357	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000026.1	94119	94119	no base	T		10	0	10	nearly all	long	cp000358	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000028.1	303712	303712	more bases before it		GGTGC	14	4	19	about half or fewer	long	cp000362	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000028.1	378364	378365	no base	CC		18	0	18	nearly all	long	cp000363	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000028.1	401380	401380	no base	A		7	2	9	nearly all	long	cp000364	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000032.1	21860	21860	no base	T		14	4	18	nearly all	long	cp000367	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000033.1	40404	40404	more bases before it		GTGTCCCG	7	0	7	nearly all	long	cp000368	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000033.1	40469	40469	more bases before it		C	2	5	7	about half or fewer	long	cp000368	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000033.1	141952	141954	no base	TCT		2	4	6	about half or fewer	long	cp000370	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000033.1	141955	141955	more bases before it		C	3	2	6	about half or fewer	long	cp000370	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000033.1	143116	143116	more bases before it		A	5	0	5	nearly all	long	cp000371	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000034.1	3269	3269	more bases before it		T	6	1	7	nearly all	long	cp000372	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000034.1	72232	72232	more bases before it		A	6	1	7	nearly all	long	cp000373	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000035.1	40822	40822	more bases before it		T	4	4	10	about half or fewer	long	cp000377	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000035.1	40824	40824	no base	C		4	6	10	about half or fewer	long	cp000377	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000035.1	40825	40825	more bases before it		TT	5	4	10	about half or fewer	long	cp000377	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000043.1	37088	37088	no base	G		8	19	27	about half or fewer	long	cp000382	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000043.1	37094	37095	no base	CT		7	20	27	about half or fewer	long	cp000382	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000043.1	37096	37096	more bases before it		C	18	9	27	about half or fewer	long	cp000382	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000045.1	5810003	5810006	no base	CTGG		33	0	33	nearly all	short	cp000215	BASE_ERROR	yes	no	long:cp000385; short:cp000216
+HG02615	HG02615#1#JBHDSZ010000045.1	58981521	58981521	more bases before it		A	26	0	27	nearly all	long	cp000390	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000045.1	73421214	73421214	more bases before it		A	18	14	32	about half or fewer	short	cp000219	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000045.1	74698548	74698548	more bases before it		A	26	7	38	about half or fewer	long	cp000392	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000045.1	92832608	92832608	more bases before it		G	10	4	15	about half or fewer	long	cp000393	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000045.1	92832610	92832610	more bases before it		G	9	6	15	about half or fewer	long	cp000393	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000046.1	25883877	25883877	more bases before it		T	28	8	36	nearly all	short	cp000222	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000046.1	36205156	36205156	more bases before it		C	16	9	25	about half or fewer	short	cp000223	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000046.1	100292450	100292450	more bases before it		AATTCATTATGTTGTCTCTATTGTA	12	0	13	nearly all	long	cp000402	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000046.1	101600310	101600310	another base	G	A	11	22	34	about half or fewer	short	cp000225	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000046.1	104492970	104492970	no base	C		17	19	37	about half or fewer	short	cp000227	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000046.1	171342869	171342869	more bases before it		G	23	9	32	about half or fewer	short	cp000234	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000046.1	180677078	180677078	another base	G	A	8	23	31	about half or fewer	short	cp000235	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000046.1	180679798	180679798	another base	A	G	12	17	29	about half or fewer	short	cp000236	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000047.1	12764774	12764774	more bases before it		A	21	26	47	about half or fewer	short	cp000241	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000047.1	16326108	16326108	more bases before it		TTTTTTTTTTTTTTTG	19	0	31	about half or fewer	long	cp000420	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000047.1	31528077	31528077	more bases before it		G	10	22	33	about half or fewer	long	cp000423	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000047.1	31528080	31528080	no base	T		18	15	33	about half or fewer	long	cp000423	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000047.1	35221790	35221790	more bases before it		A	9	22	32	about half or fewer	long	cp000424	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000047.1	35221792	35221792	no base	C		20	11	32	about half or fewer	long	cp000424	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000047.1	47704912	47704912	more bases before it		T	15	1	22	about half or fewer	long	cp000426	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000048.1	16729330	16729330	more bases before it		T	14	33	47	about half or fewer	long	cp000428	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000048.1	16729332	16729334	no base	GTG		27	20	47	about half or fewer	long	cp000428	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000048.1	44676042	44676043	no base	TC		7	2	9	nearly all	long	cp000434	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000048.1	44676044	44676044	another base	G	A	7	2	9	nearly all	long	cp000434	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000048.1	44676048	44676048	another base	A	T	8	1	9	nearly all	long	cp000434	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000048.1	44676102	44676102	more bases before it		T	8	1	9	nearly all	long	cp000434	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000049.1	1800902	1800902	no base	T		13	2	15	nearly all	long	cp000435	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000049.1	1801045	1801045	no base	T		14	1	15	nearly all	long	cp000436	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000049.1	1801171	1801171	no base	A		14	1	15	nearly all	long	cp000437	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000049.1	1801291	1801291	more bases before it		T	14	1	15	nearly all	long	cp000438	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000049.1	1801348	1801348	no base	T		14	1	15	nearly all	long	cp000438	BASE_ERROR	yes	no	long:cp000439
+HG02615	HG02615#1#JBHDSZ010000049.1	32259863	32259863	more bases before it		A	32	3	37	nearly all	long	cp000442	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000049.1	38669863	38669863	more bases before it		T	12	36	48	about half or fewer	short	cp000251	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000049.1	46882483	46882483	more bases before it		A	26	4	30	nearly all	short	cp000253	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000049.1	51483499	51483499	more bases before it		C	25	0	25	nearly all	short	cp000254	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000050.1	4051581	4051581	more bases before it		A	21	19	43	about half or fewer	long	cp000452	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000050.1	4051582	4051583	no base	AG		16	27	43	about half or fewer	long	cp000452	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000050.1	4051584	4051584	more bases before it		A	26	17	43	about half or fewer	long	cp000452	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000050.1	16637496	16637496	more bases before it		A	20	18	38	about half or fewer	short	cp000261	MISSING_ALLELE	yes	no	
+HG02615	HG02615#1#JBHDSZ010000050.1	35017227	35017227	more bases before it		C	11	0	11	nearly all	long	cp000455	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000050.1	35017230	35017230	more bases before it		C	11	0	11	nearly all	long	cp000455	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000050.1	35017233	35017233	more bases before it		CC	11	0	11	nearly all	long	cp000455	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000050.1	35017235	35017235	more bases before it		C	11	0	11	nearly all	long	cp000455	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976947	2976947	another base	C	A	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976948	2976948	another base	A	T	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976951	2976951	more bases before it		G	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976954	2976954	another base	A	G	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976957	2976957	another base	T	C	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976960	2976960	more bases before it		C	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976961	2976961	another base	T	A	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976964	2976964	no base	G		21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976967	2976967	another base	G	A	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976970	2976970	no base	C		21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976974	2976974	another base	C	T	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976977	2976977	another base	A	T	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976978	2976978	another base	T	C	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976980	2976980	another base	T	C	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976983	2976983	another base	G	C	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976984	2976984	another base	G	A	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976987	2976987	another base	C	A	20	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976989	2976989	another base	G	A	20	1	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976993	2976993	more bases before it		C	20	1	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976994	2976994	another base	T	A	20	1	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2976996	2976996	another base	A	G	20	1	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2977001	2977002	no base	TG		21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2977004	2977005	no base	TT		21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2977006	2977006	another base	T	C	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2977007	2977007	another base	T	A	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2977009	2977009	another base	G	A	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2977012	2977012	no base	C		21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2977014	2977014	another base	T	A	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2977016	2977016	another base	G	A	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2977019	2977019	another base	A	C	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2977021	2977021	another base	T	A	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2977023	2977023	another base	T	A	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2977024	2977024	another base	T	G	21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	2977030	2977032	no base	AGT		21	0	21	nearly all	long	cp000462	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	4581456	4581458	no base	CAC		17	32	49	about half or fewer	long	cp000463	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000052.1	4581459	4581459	more bases before it		A	18	26	49	about half or fewer	long	cp000463	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000055.1	3020710	3020714	no base	TCTCT		2	3	5	about half or fewer	long	cp000465	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000055.1	3020715	3020715	more bases before it		CTC	2	3	5	about half or fewer	long	cp000465	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000055.1	3023416	3023416	more bases before it		GTGATT	8	0	8	nearly all	long	cp000466	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000058.1	3210264	3210264	no base	T		19	19	38	about half or fewer	long	cp000467	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000058.1	3210264	3210264	more bases before it		CCG	17	19	38	about half or fewer	long	cp000467	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000058.1	3222567	3222567	more bases before it		C	72	1	73	nearly all	long	cp000468	BASE_ERROR	yes	no	
+HG02615	HG02615#1#JBHDSZ010000067.1	91637	91637	more bases before it		C	45	1	46	nearly all	long	cp000472	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086691.1	3077586	3077587	no base	CT		19	16	35	about half or fewer	short	cp000272	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086691.1	27642296	27642296	more bases before it		T	33	0	33	nearly all	short	cp000276	BASE_ERROR	yes	no	long:cp000482; short:cp000277
+HG02615	HG02615#2#CM086691.1	27885850	27885850	more bases before it		A	8	11	19	about half or fewer	long	cp000484	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086691.1	27885852	27885852	no base	C		10	9	19	about half or fewer	long	cp000484	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086691.1	54576899	54576899	more bases before it		TT	13	29	43	about half or fewer	long	cp000485	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086691.1	54576900	54576900	another base	G	T	24	13	43	about half or fewer	long	cp000485	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086691.1	67124776	67124776	more bases before it		C	34	2	37	nearly all	short	cp000280	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086691.1	69749148	69749148	more bases before it		T	33	0	33	nearly all	short	cp000282	BASE_ERROR	yes	no	long:cp000493; short:cp000283
+HG02615	HG02615#2#CM086691.1	81457369	81457369	another base	A	C	21	4	28	about half or fewer	long	cp000495	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086691.1	96952011	96952011	no base	A		21	0	21	nearly all	short	cp000289	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086691.1	111032770	111032770	more bases before it		T	24	5	29	nearly all	short	cp000292	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086691.1	135485314	135485314	more bases before it		CT	17	1	25	about half or fewer	long	cp000509	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086691.1	152671778	152671778	more bases before it		T	12	21	34	about half or fewer	short	cp000296	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086691.1	166593822	166593822	another base	A	T	44	6	50	nearly all	short	cp000297	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086691.1	196886282	196886282	no base	G		37	2	40	nearly all	long	cp000513	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	9555	9555	no base	C		74	18	93	nearly all	long	cp000519	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	9562	9562	no base	C		74	17	93	nearly all	long	cp000519	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	9569	9569	no base	C		69	22	93	about half or fewer	long	cp000519	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	9576	9576	more bases before it		C	71	20	93	nearly all	long	cp000519	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	9587	9587	no base	C		65	24	93	about half or fewer	long	cp000519	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	10831	10831	no base	C		74	19	94	nearly all	long	cp000520	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	10838	10838	no base	C		82	12	94	nearly all	long	cp000520	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	10845	10846	no base	AC		73	18	94	nearly all	long	cp000520	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	10852	10852	another base	C	A	78	11	94	nearly all	long	cp000520	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	10862	10862	another base	C	T	84	9	94	nearly all	long	cp000520	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	10883	10883	no base	C		59	29	94	about half or fewer	long	cp000520	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	10901	10901	another base	T	A	83	0	94	nearly all	long	cp000520	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	10929	10929	another base	C	T	53	34	94	about half or fewer	long	cp000520	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	10930	10930	another base	T	A	60	26	94	about half or fewer	long	cp000520	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	12624	12624	another base	T	C	69	5	84	nearly all	long	cp000522	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	12630	12630	another base	T	C	71	5	84	nearly all	long	cp000522	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	12636	12636	another base	T	C	74	3	84	nearly all	long	cp000522	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	12642	12642	no base	T		54	4	84	about half or fewer	long	cp000522	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	12645	12645	no base	T		46	27	84	about half or fewer	long	cp000522	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	12650	12650	another base	A	C	68	12	84	nearly all	long	cp000522	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	12727	12727	another base	T	A	69	6	84	nearly all	long	cp000522	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	20973374	20973374	no base	T		14	15	29	about half or fewer	long	cp000525	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	20973375	20973375	more bases before it		A	12	14	29	about half or fewer	long	cp000525	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	28724729	28724729	no base	A		10	7	17	about half or fewer	long	cp000527	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	28724730	28724730	no base	G		14	0	17	nearly all	long	cp000527	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	28724733	28724733	no base	G		14	3	17	nearly all	long	cp000527	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	32877107	32877123	no base	ATTTATATGTTATAATA		29	1	30	nearly all	short	cp000304	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086692.1	69831731	69831731	another base	G	A	23	6	29	nearly all	short	cp000306	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086692.1	99435443	99435443	more bases before it		T	23	4	31	about half or fewer	long	cp000536	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	103558638	103558638	more bases before it		AA	11	36	50	about half or fewer	long	cp000537	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	103558640	103558640	another base	C	A	24	14	50	about half or fewer	long	cp000537	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	179105694	179105694	more bases before it		T	14	13	27	about half or fewer	short	cp000314	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086692.1	181257805	181257805	more bases before it		C	8	15	23	about half or fewer	short	cp000315	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086692.1	191243526	191243526	another base	A	G	23	26	49	about half or fewer	short	cp000316	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086692.1	194263925	194263926	no base	GG		8	3	11	about half or fewer	long	cp000550	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	194263941	194263941	more bases before it		GT	10	1	11	nearly all	long	cp000550	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	194263955	194263955	more bases before it		G	7	4	11	about half or fewer	long	cp000550	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	194263956	194263959	no base	GTTA		4	7	11	about half or fewer	long	cp000550	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	194263960	194263960	more bases before it		G	7	4	11	about half or fewer	long	cp000550	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086692.1	194263989	194263989	more bases before it		G	8	3	11	about half or fewer	long	cp000550	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086693.1	18433	18433	more bases before it		T	13	4	18	about half or fewer	long	cp000552	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086693.1	18453	18462	no base	AGCTATTGTG		17	1	18	nearly all	long	cp000552	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086693.1	74239984	74239984	more bases before it		CC	11	23	34	about half or fewer	long	cp000557	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086693.1	74239985	74239985	another base	T	C	15	13	34	about half or fewer	long	cp000557	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086693.1	102263283	102263283	another base	G	A	14	23	37	about half or fewer	short	cp000324	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086693.1	105155945	105155945	no base	C		19	21	40	about half or fewer	short	cp000326	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086693.1	133274614	133274671	no base	ATTTCTTATAACTATATATATATCATATATATATGATATATATGACTATATATATATG		36	3	39	nearly all	long	cp000563	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086693.1	154016126	154016126	more bases before it		C	23	15	46	about half or fewer	long	cp000570	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086693.1	176231609	176231609	more bases before it		GTGAAAGAGAGGAGGAATGTTGATCCTTTCTGTTCAGTTATCATTTCTCAAAAGAATGAGTTGGTTCTACAGCCTTCTCCAAAGGACAATGG	29	0	30	nearly all	long	cp000573	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086693.1	181321719	181321719	another base	G	A	14	10	24	about half or fewer	short	cp000334	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086693.1	181324438	181324438	another base	A	G	13	14	27	about half or fewer	short	cp000335	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086694.1	54559701	54559701	more bases before it		T	14	7	28	about half or fewer	long	cp000581	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086694.1	93726875	93726875	more bases before it		G	16	23	39	about half or fewer	short	cp000340	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086694.1	135298299	135298299	more bases before it		T	18	28	47	about half or fewer	long	cp000591	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086694.1	135298301	135298303	no base	GTG		17	30	47	about half or fewer	long	cp000591	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086694.1	143549376	143549376	more bases before it		G	41	2	44	nearly all	long	cp000593	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086695.1	5945271	5945271	more bases before it		A	21	5	28	about half or fewer	long	cp000598	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086695.1	5945280	5945280	more bases before it		A	25	3	28	nearly all	long	cp000598	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086695.1	18203521	18203521	more bases before it		G	21	14	38	about half or fewer	short	cp000348	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086695.1	41156205	41156205	more bases before it		ACAG	32	2	34	nearly all	short	cp000352	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086695.1	64900116	64900116	more bases before it		G	30	1	31	nearly all	short	cp000354	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086695.1	91247123	91247123	no base	G		15	17	32	about half or fewer	long	cp000609	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086695.1	91247124	91247124	more bases before it		T	13	17	32	about half or fewer	long	cp000609	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086695.1	100002171	100002171	no base	G		28	5	33	nearly all	short	cp000356	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086695.1	101045380	101045382	no base	TGT		5	14	19	about half or fewer	long	cp000611	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086695.1	101045429	101045439	no base	TGAATTCATTA		18	1	19	nearly all	long	cp000611	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086695.1	124474274	124474274	no base	C		14	14	30	about half or fewer	long	cp000612	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086695.1	124474275	124474275	more bases before it		T	12	18	30	about half or fewer	long	cp000612	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086696.1	4867	4869	no base	CAA		2	3	5	about half or fewer	long	cp000614	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086696.1	37254087	37254087	no base	T		21	10	31	about half or fewer	long	cp000616	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086696.1	37254088	37254088	more bases before it		G	8	22	31	about half or fewer	long	cp000616	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086696.1	38171682	38171682	more bases before it		T	36	0	37	nearly all	short	cp000358	BASE_ERROR	yes	no	long:cp000618; short:cp000359
+HG02615	HG02615#2#CM086696.1	74592535	74592535	more bases before it		C	48	3	51	nearly all	long	cp000622	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086697.1	31017745	31017745	no base	A		21	10	32	about half or fewer	long	cp000625	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086697.1	31017746	31017746	more bases before it		C	7	22	32	about half or fewer	long	cp000625	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086697.1	82509915	82509915	another base	G	T	18	12	37	about half or fewer	long	cp000629	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086697.1	84194119	84194121	no base	TTT		9	20	29	about half or fewer	long	cp000630	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086697.1	84194122	84194122	more bases before it		C	18	10	29	about half or fewer	long	cp000630	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086697.1	103538142	103538142	no base	G		18	14	33	about half or fewer	long	cp000632	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086697.1	103538143	103538143	more bases before it		A	12	19	33	about half or fewer	long	cp000632	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086697.1	105156942	105156942	more bases before it		T	13	23	36	about half or fewer	long	cp000633	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086697.1	105156944	105156944	no base	C		20	15	36	about half or fewer	long	cp000633	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086697.1	109324677	109324677	more bases before it		A	29	12	41	about half or fewer	short	cp000367	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086697.1	134788103	134788103	no base	G		4	7	12	about half or fewer	long	cp000635	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086697.1	134788104	134788104	another base	G	A	3	8	12	about half or fewer	long	cp000635	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086697.1	134788111	134788111	no base	G		4	8	12	about half or fewer	long	cp000635	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086697.1	134788118	134788118	no base	G		4	8	12	about half or fewer	long	cp000635	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086697.1	134788128	134788128	more bases before it		TTA	3	3	12	about half or fewer	long	cp000635	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086697.1	134788158	134788158	more bases before it		G	9	2	12	about half or fewer	long	cp000635	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086698.1	57364650	57364650	more bases before it		TT	17	19	36	about half or fewer	long	cp000643	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086698.1	57364651	57364651	no base	A		19	17	36	about half or fewer	long	cp000643	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086698.1	57364653	57364653	no base	C		19	17	36	about half or fewer	long	cp000643	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086698.1	112508144	112508144	more bases before it		A	29	0	31	nearly all	long	cp000646	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086698.1	121646210	121646210	more bases before it		G	33	3	36	nearly all	short	cp000373	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086698.1	127773841	127773841	more bases before it		T	28	6	34	nearly all	long	cp000651	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086699.1	14016357	14016357	more bases before it		A	21	7	32	about half or fewer	long	cp000655	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086699.1	83648951	83648952	no base	CC		17	1	18	nearly all	long	cp000663	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086699.1	83650008	83650008	more bases before it		G	16	2	18	nearly all	long	cp000664	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086699.1	83650698	83650698	more bases before it		GT	12	4	18	about half or fewer	long	cp000665	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086699.1	83651189	83651189	more bases before it		G	5	13	18	about half or fewer	long	cp000666	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086699.1	83651195	83651195	more bases before it		G	5	13	18	about half or fewer	long	cp000666	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086699.1	83651208	83651208	more bases before it		G	7	11	18	about half or fewer	long	cp000666	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086699.1	83651214	83651214	no base	G		6	12	18	about half or fewer	long	cp000666	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086699.1	83651227	83651227	no base	G		7	11	18	about half or fewer	long	cp000666	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086699.1	83651233	83651233	no base	G		10	8	18	about half or fewer	long	cp000666	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086699.1	83651233	83651233	more bases before it		AGGG	5	11	18	about half or fewer	long	cp000666	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086699.1	83651234	83651235	no base	TA		10	8	18	about half or fewer	long	cp000666	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086699.1	83651309	83651309	more bases before it		G	14	4	18	nearly all	long	cp000666	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086699.1	83651545	83651545	another base	G	T	6	12	18	about half or fewer	long	cp000667	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086699.1	83651551	83651551	another base	G	T	6	12	18	about half or fewer	long	cp000667	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086699.1	83651596	83651596	more bases before it		G	8	10	18	about half or fewer	long	cp000667	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086699.1	83651612	83651612	another base	G	A	9	7	18	about half or fewer	long	cp000667	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086699.1	83651614	83651614	no base	A		10	8	18	about half or fewer	long	cp000667	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086699.1	83651653	83651653	another base	T	G	7	9	18	about half or fewer	long	cp000667	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086700.1	4070470	4070470	more bases before it		A	11	20	31	about half or fewer	long	cp000669	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086700.1	4070471	4070472	no base	AG		19	12	31	about half or fewer	long	cp000669	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086700.1	4070473	4070473	more bases before it		A	11	19	31	about half or fewer	long	cp000669	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086700.1	16652503	16652503	more bases before it		A	13	21	34	about half or fewer	short	cp000382	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#CM086700.1	40635699	40635699	more bases before it		T	26	5	33	nearly all	long	cp000672	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086701.1	2543845	2543845	more bases before it		CA	9	0	9	nearly all	long	cp000681	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086701.1	2723019	2723019	no base	T		16	0	16	nearly all	long	cp000682	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086701.1	48246812	48246812	no base	G		2	6	8	about half or fewer	long	cp000695	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086701.1	48246812	48246812	more bases before it		G	5	3	8	about half or fewer	long	cp000695	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086701.1	48246813	48246813	another base	T	G	6	0	8	about half or fewer	long	cp000695	BASE_ERROR	yes	no	
+HG02615	HG02615#2#CM086701.1	48246814	48246817	no base	TTAG		2	6	8	about half or fewer	long	cp000695	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000003.1	97948	97948	more bases before it		C	15	0	15	nearly all	long	cp000696	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000003.1	97951	97951	more bases before it		C	14	0	15	nearly all	long	cp000696	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000003.1	21134254	21134254	no base	G		30	8	38	nearly all	long	cp000700	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000003.1	47265895	47265895	no base	T		26	2	28	nearly all	long	cp000702	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000003.1	93495014	93495014	more bases before it		T	14	6	22	about half or fewer	long	cp000706	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000005.1	11807514	11807514	more bases before it		T	15	17	32	about half or fewer	long	cp000714	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000005.1	11807516	11807516	no base	C		13	19	32	about half or fewer	long	cp000714	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000005.1	33168894	33168894	another base	T	C	20	19	39	about half or fewer	short	cp000414	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#JBHDTA010000005.1	52381790	52381795	no base	ACTATT		13	0	13	nearly all	long	cp000720	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000005.1	61486582	61486582	more bases before it		G	11	19	30	about half or fewer	long	cp000724	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000005.1	61486585	61486585	no base	A		14	15	30	about half or fewer	long	cp000724	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000005.1	61994241	61994242	no base	TC		20	2	22	nearly all	long	cp000725	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000006.1	4428221	4428221	more bases before it		A	15	19	34	about half or fewer	long	cp000728	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000006.1	4428223	4428223	no base	C		16	17	34	about half or fewer	long	cp000728	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000006.1	108601047	108601047	another base	T	C	32	0	33	nearly all	short	cp000423	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#JBHDTA010000006.1	124904077	124904077	more bases before it		A	17	18	35	about half or fewer	long	cp000737	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000006.1	124904080	124904080	no base	T		18	17	35	about half or fewer	long	cp000737	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000007.1	6822096	6822096	no base	G		22	7	29	nearly all	long	cp000746	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000007.1	27063827	27063827	no base	A		32	8	40	nearly all	long	cp000747	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000007.1	33867860	33867860	more bases before it		C	21	5	35	about half or fewer	long	cp000754	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000007.1	34398146	34398146	another base	C	A	21	20	41	about half or fewer	short	cp000438	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#JBHDTA010000007.1	63588371	63588371	more bases before it		CG	28	1	29	nearly all	short	cp000442	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#JBHDTA010000007.1	80419287	80419287	no base	T		15	6	21	about half or fewer	short	cp000443	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#JBHDTA010000009.1	19382956	19382956	another base	G	A	34	0	34	nearly all	short	cp000451	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#JBHDTA010000009.1	24066740	24066740	more bases before it		T	11	33	44	about half or fewer	long	cp000774	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000009.1	24066742	24066742	no base	C		23	20	44	about half or fewer	long	cp000774	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000009.1	50118560	50118560	more bases before it		T	24	10	35	about half or fewer	short	cp000456	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#JBHDTA010000009.1	120210977	120210977	no base	T		21	15	38	about half or fewer	long	cp000779	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000009.1	120210978	120210978	more bases before it		C	11	24	38	about half or fewer	long	cp000779	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000009.1	134611186	134611186	more bases before it		C	6	1	7	nearly all	long	cp000781	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000009.1	134612636	134612636	no base	C		4	0	4	nearly all	long	cp000783	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000009.1	134612641	134612641	more bases before it		GT	4	0	4	nearly all	long	cp000783	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000010.1	12764179	12764179	more bases before it		A	13	13	27	about half or fewer	short	cp000462	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#JBHDTA010000010.1	16645378	16645378	more bases before it		CC	12	2	24	about half or fewer	long	cp000788	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000010.1	19455009	19455009	more bases before it		C	12	15	28	about half or fewer	long	cp000789	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000010.1	19455011	19455011	no base	T		12	16	28	about half or fewer	long	cp000789	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000010.1	28531344	28531344	more bases before it		T	10	23	33	about half or fewer	long	cp000792	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000010.1	28531346	28531346	no base	C		16	17	33	about half or fewer	long	cp000792	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000010.1	29019889	29019889	more bases before it		T	21	2	25	nearly all	long	cp000793	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000011.1	10996109	10996109	more bases before it		T	22	4	31	about half or fewer	long	cp000797	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000013.1	166513	166513	more bases before it		T	6	6	12	about half or fewer	long	cp000801	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000013.1	166515	166515	no base	C		4	7	12	about half or fewer	long	cp000801	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000013.1	64108737	64108737	no base	A		20	3	24	nearly all	long	cp000807	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000014.1	72668450	72668450	more bases before it		A	16	22	38	about half or fewer	short	cp000476	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#JBHDTA010000014.1	89700210	89700210	no base	T		15	10	26	about half or fewer	long	cp000814	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000014.1	100341609	100341609	more bases before it		T	25	3	35	about half or fewer	long	cp000815	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	7560791	7560791	more bases before it		G	16	10	27	about half or fewer	short	cp000482	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	10022026	10022026	more bases before it		C	16	15	32	about half or fewer	short	cp000483	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	33975095	33975095	more bases before it		GG	11	27	38	about half or fewer	long	cp000826	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	33975097	33975097	another base	T	G	13	16	38	about half or fewer	long	cp000826	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	37003192	37003192	more bases before it		T	29	1	30	nearly all	long	cp000827	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	42999974	42999974	another base	C	A	20	12	37	about half or fewer	long	cp000828	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	46030539	46030539	another base	C	G	33	4	37	nearly all	short	cp000485	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	50100787	50100787	no base	C		2	6	8	about half or fewer	long	cp000833	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	50100795	50100795	more bases before it		T	5	3	8	about half or fewer	long	cp000833	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	50100797	50100797	no base	C		2	6	8	about half or fewer	long	cp000833	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	51352464	51352464	more bases before it		T	6	10	16	about half or fewer	long	cp000834	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	51352482	51352482	no base	T		13	2	16	nearly all	long	cp000834	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	51352487	51352491	no base	GGTTA		4	12	16	about half or fewer	long	cp000834	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	51352492	51352492	more bases before it		G	11	5	16	about half or fewer	long	cp000834	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	51352503	51352503	no base	G		8	8	16	about half or fewer	long	cp000834	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	51352507	51352510	no base	TTAG		6	10	16	about half or fewer	long	cp000834	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	51352510	51352510	more bases before it		G	7	9	16	about half or fewer	long	cp000834	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	51352511	51352512	no base	GT		6	10	16	about half or fewer	long	cp000834	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	51352518	51352518	another base	T	G	9	7	16	about half or fewer	long	cp000834	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	51352525	51352525	no base	T		6	10	16	about half or fewer	long	cp000834	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	51352531	51352531	another base	T	G	6	9	16	about half or fewer	long	cp000834	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	51352532	51352534	no base	TAG		5	11	16	about half or fewer	long	cp000834	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	51352534	51352534	more bases before it		G	6	10	16	about half or fewer	long	cp000834	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	51352535	51352542	no base	GGTTAGGG		4	12	16	about half or fewer	long	cp000834	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	51352543	51352543	more bases before it		T	8	8	16	about half or fewer	long	cp000834	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000016.1	51352565	51352567	no base	GTT		15	1	16	nearly all	long	cp000834	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000018.1	66844	66844	more bases before it		G	9	0	9	nearly all	long	cp000836	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000018.1	74606	74606	more bases before it		T	13	2	15	nearly all	long	cp000837	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000018.1	105151	105152	no base	TT		4	0	4	nearly all	long	cp000838	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000020.1	47206	47206	no base	T		6	1	7	nearly all	long	cp000839	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000020.1	49001	49001	no base	A		4	1	5	nearly all	long	cp000840	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000023.1	4778	4784	no base	GCCTGCC		6	1	7	nearly all	long	cp000841	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000023.1	4785	4788	no base	TGCC		3	4	7	about half or fewer	long	cp000841	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000025.1	106561	106561	more bases before it		T	18	18	36	about half or fewer	long	cp000844	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000025.1	106563	106563	no base	C		17	19	36	about half or fewer	long	cp000844	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000031.1	21727	21727	no base	G		7	0	7	nearly all	long	cp000848	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000036.1	16361197	16361197	more bases before it		G	37	1	38	nearly all	short	cp000490	BASE_ERROR	yes	no	long:cp000850
+HG02615	HG02615#2#JBHDTA010000036.1	34076957	34076957	more bases before it		T	29	16	46	about half or fewer	short	cp000492	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#JBHDTA010000040.1	7938470	7938470	another base	A	G	10	16	26	about half or fewer	short	cp000502	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#JBHDTA010000040.1	9860838	9860838	another base	C	T	33	7	40	nearly all	short	cp000503	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000040.1	12737324	12737324	more bases before it		T	31	0	33	nearly all	long	cp000868	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000040.1	14776620	14776620	more bases before it		G	19	5	24	nearly all	long	cp000869	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000040.1	14971798	14971798	more bases before it		A	31	1	33	nearly all	long	cp000870	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000040.1	24126929	24126929	more bases before it		AACTTCGTTGTTGAACATCCAATCCAGTGTTCTTTCCACT	13	0	13	nearly all	long	cp000871	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000040.1	43332320	43332321	no base	AG		7	0	7	nearly all	long	cp000875	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000040.1	83134748	83134748	more bases before it		G	21	10	31	about half or fewer	short	cp000509	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#JBHDTA010000040.1	101055209	101055209	no base	A		13	1	14	nearly all	long	cp000882	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000040.1	110588452	110588452	more bases before it		CCGCGAGCCTCTTGCTAACCCTGACCAGCTCTTCACGCTGCGTGTTTAAAC	32	0	35	nearly all	long	cp000886	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000041.1	33082686	33082686	more bases before it		TTAGCCGG	2	0	4	about half or fewer	long	cp000889	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000041.1	40387741	40387741	no base	G		18	10	29	about half or fewer	long	cp000890	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000041.1	40387742	40387742	more bases before it		A	6	20	29	about half or fewer	long	cp000890	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000041.1	41753893	41753894	no base	AT		7	2	9	nearly all	long	cp000891	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000041.1	41753898	41753898	no base	A		7	2	9	nearly all	long	cp000891	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000041.1	50805424	50805424	more bases before it		G	15	17	32	about half or fewer	short	cp000517	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#JBHDTA010000041.1	60422709	60422709	another base	A	T	21	6	27	nearly all	short	cp000518	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000044.1	29376988	29376990	no base	AAA		38	5	43	nearly all	long	cp000903	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000044.1	61332823	61332823	no base	T		18	1	19	nearly all	long	cp000904	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000044.1	61339196	61339196	no base	G		6	0	6	nearly all	long	cp000906	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000044.1	61340294	61340294	more bases before it		TCAAC	7	0	7	nearly all	long	cp000908	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000044.1	61341052	61341052	another base	T	C	7	0	7	nearly all	long	cp000909	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000044.1	61342245	61342245	no base	G		9	0	9	nearly all	long	cp000910	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000048.1	2942081	2942081	more bases before it		G	28	1	29	nearly all	long	cp000915	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000048.1	16862598	16862598	more bases before it		T	35	0	35	nearly all	long	cp000916	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000048.1	16893949	16893949	more bases before it		T	18	17	36	about half or fewer	long	cp000917	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000048.1	16893951	16893951	no base	G		9	27	36	about half or fewer	long	cp000917	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000049.1	78378678	78378678	more bases before it		A	55	1	56	nearly all	long	cp000926	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000050.1	7839	7839	no base	C		9	5	14	about half or fewer	long	cp000928	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000050.1	7849	7849	another base	A	T	10	4	14	about half or fewer	long	cp000928	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000050.1	7851	7851	no base	C		9	4	14	about half or fewer	long	cp000928	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000050.1	9035	9035	another base	A	T	10	1	13	nearly all	long	cp000930	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000050.1	9047	9047	no base	A		8	1	13	about half or fewer	long	cp000930	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000050.1	9048	9048	another base	A	T	9	4	13	about half or fewer	long	cp000930	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000050.1	9055	9057	no base	ACC		5	8	13	about half or fewer	long	cp000930	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000050.1	9058	9058	more bases before it		CT	5	7	13	about half or fewer	long	cp000930	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000050.1	9134	9134	more bases before it		CT	10	2	13	nearly all	long	cp000930	BASE_ERROR	yes	no	long:cp000931
+HG02615	HG02615#2#JBHDTA010000050.1	9163	9163	another base	A	T	13	0	13	nearly all	long	cp000931	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000050.1	9169	9169	another base	A	T	12	1	13	nearly all	long	cp000931	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000050.1	9187	9187	more bases before it		T	11	2	13	nearly all	long	cp000931	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000050.1	9198	9198	another base	A	T	11	2	13	nearly all	long	cp000931	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000050.1	9201	9201	no base	C		11	2	13	nearly all	long	cp000931	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000050.1	9214	9214	more bases before it		C	12	1	13	nearly all	long	cp000931	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000050.1	9216	9216	another base	A	T	11	1	13	nearly all	long	cp000931	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000050.1	9230	9230	another base	C	A	9	4	13	about half or fewer	long	cp000931	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000050.1	9233	9233	another base	A	C	9	0	13	about half or fewer	long	cp000931	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000051.1	856807	856807	another base	C	T	20	15	35	about half or fewer	short	cp000538	MISSING_ALLELE	yes	no	
+HG02615	HG02615#2#JBHDTA010000051.1	17196058	17196058	no base	G		24	14	38	about half or fewer	long	cp000934	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000051.1	17196059	17196059	more bases before it		T	14	24	38	about half or fewer	long	cp000934	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000052.1	4522004	4522004	more bases before it		T	4	9	13	about half or fewer	long	cp000938	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000052.1	4522006	4522006	no base	C		7	6	13	about half or fewer	long	cp000938	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000071.1	28015	28016	no base	GC		14	0	14	nearly all	long	cp000943	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000071.1	28023	28023	no base	A		13	0	14	nearly all	long	cp000943	BASE_ERROR	yes	no	
+HG02615	HG02615#2#JBHDTA010000071.1	28026	28026	no base	C		14	0	14	nearly all	long	cp000943	BASE_ERROR	yes	no	

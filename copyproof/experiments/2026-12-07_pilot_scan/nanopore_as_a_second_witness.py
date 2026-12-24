@@ -13,8 +13,9 @@ release's HiFi reads and that of its nanopore reads, by the package's rule. Whet
 from nanopore reads can be relied on depends on their chemistry and on what lies around a place,
 and the sample itself can say: at some places the release's sequence can be taken as real, because
 a witness that shares no read with the release holds its k-mers there (a parent's short reads, or
-both other assemblies of the person). At such places a "not carried" is the nanopore reads'
-failure, not the release's. The script counts the nanopore reads' answers
+every other assembly of the person that the table of witnesses holds: two of a named sample, one
+of HG01258). At such places a "not carried" is the nanopore reads' failure, not the release's. The
+script counts the nanopore reads' answers
 
   asked      at every place asked, by the HiFi reads' answer
   real       at places taken as real where the HiFi reads carry the k-mers: the rule tried on these reads
@@ -86,11 +87,11 @@ def counts(sample: str, chemistry: str, m: pd.DataFrame, support: pd.DataFrame |
              ("asked", "every place asked at which the HiFi reads do not carry them", hifi == "not_carried", ()),
              ("asked", "every place asked at which the HiFi reads cannot say", hifi == "unclear", ()),
              ("real", "taken as real: the HiFi reads carry them and a parent's reads hold them", (hifi == "carried") & (parents == HOLD), ("parents",)),
-             ("real", "taken as real: the HiFi reads carry them and both other assemblies hold them", (hifi == "carried") & (others == HOLD), ("others",)),
-             ("real", "taken as real: the HiFi reads carry them, and a parent's reads and both other assemblies hold them",
+             ("real", "taken as real: the HiFi reads carry them and the other assemblies hold them", (hifi == "carried") & (others == HOLD), ("others",)),
+             ("real", "taken as real: the HiFi reads carry them, and a parent's reads and the other assemblies hold them",
               (hifi == "carried") & (parents == HOLD) & (others == HOLD), ("parents", "others")),
              ("thin", "taken as real where the HiFi reads cannot say: a parent's reads hold them", (hifi == "unclear") & (parents == HOLD), ("parents",)),
-             ("thin", "taken as real where the HiFi reads cannot say: both other assemblies hold them", (hifi == "unclear") & (others == HOLD), ("others",))]
+             ("thin", "taken as real where the HiFi reads cannot say: the other assemblies hold them", (hifi == "unclear") & (others == HOLD), ("others",))]
     rows = []
     for kind, words, chosen, needs in kinds:
         head = {"sample": sample, "chemistry": chemistry, "kind": kind, "the_places": words}

@@ -1,0 +1,11 @@
+sample	windows_taken_as_a_call_of	windows	the long reads show it	the long reads do not show it	cannot say	long_read_count_of_one_copy
+HG00733	one copy fewer than the release holds	102	0	100	2	30.0
+HG00733	one copy more than the release holds	102	0	100	2	30.0
+HG02818	one copy fewer than the release holds	129	0	122	7	22.0
+HG02818	one copy more than the release holds	129	0	123	6	22.0
+NA19036	one copy fewer than the release holds	119	0	115	4	32.0
+NA19036	one copy more than the release holds	119	0	115	4	32.0
+HG01258	one copy fewer than the release holds	95	0	87	8	21.0
+HG01258	one copy more than the release holds	95	0	89	6	21.0
+HG02615	one copy fewer than the release holds	125	0	121	4	32.5
+HG02615	one copy more than the release holds	125	0	119	6	32.5

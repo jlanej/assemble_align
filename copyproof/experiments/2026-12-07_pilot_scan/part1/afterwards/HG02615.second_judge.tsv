@@ -1,0 +1,4 @@
+sample	run	judge_a	judge_b	high_confidence_copy_number_issues	confirmed_by_a	confirmed_by_b	confirmed_by_both	confirmed_by_either	assessable_discordances_of_a	found_of_a	assessable_discordances_of_b	found_of_b	assessable_discordances_of_both	found_of_both
+HG02615	the scored run	ont_shasta		44	35				1895	67				
+HG02615	the run with long reads	ont_shasta		39	30				1895	62				
+HG02615	the run with long reads, every channel counted	ont_shasta		43	33				1895	67				

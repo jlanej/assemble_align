@@ -1,0 +1,46 @@
+sample	in_a_parents_reads	labelled	event_group	events
+HG00733	no	no	a minority do	3
+HG00733	no	no	no long read holds the allele	4
+HG00733	no	no	too few reads to say	3
+HG00733	no	yes	a minority do	13
+HG00733	no	yes	no long read holds the allele	48
+HG00733	yes	no	a minority do	50
+HG00733	yes	no	about half do	183
+HG00733	yes	no	nearly all do	403
+HG00733	yes	no	no long read holds the allele	57
+HG00733	yes	no	too few reads to say	40
+HG02818	no	no	a minority do	1
+HG02818	no	no	about half do	29
+HG02818	no	no	no long read holds the allele	1
+HG02818	no	no	too few reads to say	5
+HG02818	no	yes	a minority do	29
+HG02818	no	yes	about half do	178
+HG02818	no	yes	nearly all do	8
+HG02818	no	yes	too few reads to say	1
+HG02818	yes	no	a minority do	12
+HG02818	yes	no	about half do	1031
+HG02818	yes	no	nearly all do	144
+HG02818	yes	no	no long read holds the allele	20
+HG02818	yes	no	too few reads to say	485
+NA19036	no parents' reads	no	a minority do	7
+NA19036	no parents' reads	no	about half do	92
+NA19036	no parents' reads	no	nearly all do	130
+NA19036	no parents' reads	no	no long read holds the allele	29
+NA19036	no parents' reads	no	too few reads to say	84
+HG01258	no	no	about half do	15
+HG01258	no	no	nearly all do	1
+HG01258	no	yes	a minority do	9
+HG01258	no	yes	about half do	116
+HG01258	no	yes	nearly all do	14
+HG01258	no	yes	too few reads to say	1
+HG01258	yes	no	a minority do	25
+HG01258	yes	no	about half do	252
+HG01258	yes	no	nearly all do	125
+HG01258	yes	no	no long read holds the allele	48
+HG01258	yes	no	too few reads to say	78
+HG02615	no	yes	a minority do	6
+HG02615	yes	no	a minority do	2
+HG02615	yes	no	about half do	34
+HG02615	yes	no	nearly all do	48
+HG02615	yes	no	no long read holds the allele	7
+HG02615	yes	no	too few reads to say	18

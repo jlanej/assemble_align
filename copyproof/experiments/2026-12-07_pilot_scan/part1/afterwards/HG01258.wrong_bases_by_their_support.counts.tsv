@@ -1,0 +1,7 @@
+sample	step	in_words	witness	places	groups	no_long_read_holds_the_releases_sequence	one_long_read_does	two_or_more_do	median_long_reads_over_the_place	within_10_kb_of_the_end_of_their_sequence	positions_at_which_nearly_all_long_reads_hold_another_version	at_no_call_of_hprc	at_a_nucflag_call_and_no_flagger_call	at_a_flagger_call
+HG01258	listed	every listed wrong base	asked	309	253	225	78	6	18.0	22	342	179	124	6
+HG01258	ordinary	in ordinary sequence: no satellite, rDNA or segmental duplication by HPRC's annotation, and no telomere repeats	asked	194	173	153	38	3	20.0	1	153	149	45	0
+HG01258	large	on a sequence of 10 Mb or more	asked	182	163	144	35	3	21.0	0	147	139	43	0
+HG01258	parents	neither parent's reads hold the release's k-mers there	asked	178	161	141	35	2	21.0	0	146	136	42	0
+HG01258	others	no other assembly of the person holds them	asked	176	159	140	35	1	21.0	0	145	134	42	0
+HG01258	agree	nearly all long reads hold one other version at a position there	asked	104	89	85	18	1	20.0	0	145	68	36	0
