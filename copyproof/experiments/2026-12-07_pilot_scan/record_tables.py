@@ -13,7 +13,9 @@ For each sample, in the order of the list as run, it takes the files named below
 DATA/work/pilot/SAMPLE. Where a sample has a second pass, the tables of the list, of the sheets
 and of the long reads read by read are those of the second pass (`list_every_place`,
 `evidence_every_place`, `asked_every_place`), and the counts of the list from the declared run's
-places are copied beside them. A file that a sample does not have is left out and named in
+places are copied beside them. The list with a missing allele as one row (`an_allele_a_row.py`,
+since 2026-12-24) lies in a folder of its own beside the first list, and its files carry the names
+of the first list's: in the record they are named `...an_allele_a_row...`, beside the first. A file that a sample does not have is left out and named in
 FILES.tsv as missing; a file that holds a local path is not copied, and the script ends with an
 error: the repository holds none.
 
@@ -75,6 +77,18 @@ TABLES = [
     ("call sets", "{s}.listed_places_by_hprcs_calls.by_kind_of_change.tsv", "{s}.listed_places_by_hprcs_calls.by_kind_of_change.tsv", "hprcs_call_sets.py count"),
     ("call sets", "{s}.listed_places_by_hprcs_calls.moved.tsv", "{s}.listed_places_by_hprcs_calls.moved.tsv", "hprcs_call_sets.py count"),
     ("call sets", "{s}.nucflag_v0.3.3_as_reissued.tsv", "{s}.nucflag_v0.3.3_as_reissued.tsv", "hprcs_call_sets.py count"),
+    ("list anew", "{s}.not_supported_by_its_reads.tsv", "{s}.not_supported_by_its_reads.an_allele_a_row.tsv", "an_allele_a_row.py"),
+    ("list anew", "{s}.not_supported_by_its_reads.bed", "{s}.not_supported_by_its_reads.an_allele_a_row.bed", "an_allele_a_row.py"),
+    ("list anew", "{s}.counts.tsv", "{s}.counts.an_allele_a_row.tsv", "an_allele_a_row.py"),
+    ("list anew", "{s}.where.tsv", "{s}.where.an_allele_a_row.tsv", "an_allele_a_row.py"),
+    ("list anew", "{s}.corrections.tsv", "{s}.corrections.an_allele_a_row.tsv", "an_allele_a_row.py"),
+    ("list anew", "{s}.missing_alleles.tsv", "{s}.missing_alleles.tsv", "an_allele_a_row.py"),
+    ("list anew", "{s}.missing_alleles.set_apart.tsv", "{s}.missing_alleles.set_apart.tsv", "an_allele_a_row.py"),
+    ("list anew", "{s}.missing_alleles.counts.tsv", "{s}.missing_alleles.counts.tsv", "an_allele_a_row.py"),
+    ("call sets anew", "{s}.listed_places_by_hprcs_calls.counts.tsv", "{s}.listed_places_by_hprcs_calls.counts.an_allele_a_row.tsv",
+     "hprcs_call_sets.py count, on the list with an allele a row"),
+    ("call sets anew", "{s}.listed_places_by_hprcs_calls.by_kind_of_change.tsv", "{s}.listed_places_by_hprcs_calls.by_kind_of_change.an_allele_a_row.tsv",
+     "hprcs_call_sets.py count, on the list with an allele a row"),
 ]
 
 
@@ -82,7 +96,9 @@ def folders(w: Path) -> dict[str, list[Path]]:
     """Where each kind of table lies for a sample: the second pass's folders where it has one. A chosen sample's
     discordances lie in a folder a pair of its other assemblies; each is taken, with the pair in the file's name."""
     second = (w / "done" / "long_every_place").is_file()
-    return {"": [w], "list": [w / ("list_every_place" if second else "list")], "declared list": [w / "list"] if second else [], "first list": [w / "list"],
+    of_record = "list_every_place" if second else "list"
+    return {"": [w], "list": [w / of_record], "declared list": [w / "list"] if second else [], "first list": [w / "list"],
+            "list anew": [w / (of_record + "_an_allele_a_row")], "call sets anew": [w / "call_sets_an_allele_a_row"],
             "sheets": [w / ("evidence_every_place" if second else "evidence")], "asked": [w / ("asked_every_place" if second else "asked")],
             "nanopore": [w / "nanopore"], "judges": [w / "judges"], "logs": [w / "logs"], "call sets": [w / "call_sets"],
             "discordances": [w / "discordances"] + sorted(p for p in (w / "discordances").glob("*") if p.is_dir())}

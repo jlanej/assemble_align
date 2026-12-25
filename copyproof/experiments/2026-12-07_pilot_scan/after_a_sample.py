@@ -25,11 +25,15 @@ output goes to SAMPLE_DIR/logs/after.STEP.log.
   counted     the list once more, and that of the second pass where there
               is one: each wrong base with the long reads that its sheet
               counted. Nothing else of a list changes by it                 the_list.py --evidence
+  alleles     each list once more, into a folder of its own, with a missing
+              allele as one row and its position from the sheets' table of
+              corrections. The first list stays as it is                    an_allele_a_row.py
 
 The steps `support` and `asked` were added on 2026-12-21 after the first pilot sample's results had
 been seen; what they make was looked at afterwards. The step `counted` was added on 2026-12-22,
 after the results of all five samples of part 1 and a review of the method (the_list.py, "The long
-reads at a wrong base").
+reads at a wrong base"). The step `alleles` was added on 2026-12-24, after the record of part 1,
+by a rule that was written before a row was made by it (PREREGISTRATION.md, section 7).
 
 HPRC's own calls and its annotation of the release are given to the list where their folders are on
 the drive (DATA/hprc_r2/SAMPLE/qc and annot): a named sample's are, after its stages; a chosen
@@ -59,7 +63,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 EVERY = "long_every_place"
-STEPS = ["cards", "witness", "list", "mito", "depth", "sheets", "support", "every", "again", "asked", "counted"]
+STEPS = ["cards", "witness", "list", "mito", "depth", "sheets", "support", "every", "again", "asked", "counted", "alleles"]
+ANEW = "_an_allele_a_row"  # what the folder of a list with an allele a row adds to the name of the folder of its first list
 FOR_BASES = "copies and bases"  # how judges.tsv starts what an assembly can judge when it can judge bases
 
 
@@ -88,6 +93,11 @@ def commands(data: Path, sample: str, work: str) -> dict[str, list[list]]:
     def support(of: Path, sheets_of: Path) -> list:
         return [py, HERE / "wrong_bases_by_their_support.py", sample, of, sheets_of, of]
 
+    def anew(of: Path, sheets_of: Path) -> list:  # HPRC's calls are read at an allele's new position where the first list read them
+        cmd = [py, HERE / "an_allele_a_row.py", sample, of / f"{sample}.not_supported_by_its_reads.tsv", sheets_of / f"{sample}.corrections.tsv",
+               of.with_name(of.name + ANEW)]
+        return cmd + (["--qc", release / "qc"] if (release / "qc").is_dir() else [])
+
     first, second = w / "list", w / "list_every_place"
     # a named sample without parents: its two other assemblies are in a scan of their own, made for the scoring
     of_labels = ["--scan", w / "labels" / "scan"] if (w / "labels" / "scan.track.bin").is_file() else []
@@ -115,6 +125,7 @@ def commands(data: Path, sample: str, work: str) -> dict[str, list[list]]:
                   listing(second, EVERY), sheets(w / "evidence_every_place", second), support(second, w / "evidence_every_place")],
         "asked": [asked],
         "counted": [listing(first, "long", w / "evidence")] + ([listing(second, EVERY, w / "evidence_every_place")] if fullest else []),
+        "alleles": [anew(first, w / "evidence")] + ([anew(second, w / "evidence_every_place")] if fullest else []),
     }
 
 

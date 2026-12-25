@@ -552,6 +552,7 @@ when the first of them is written.
 | `record_tables.py` | since 2026-12-22: copies into the record, byte for byte, the tables that the scripts added since 2026-12-21 write into a sample's folder; it computes nothing |
 | `hprcs_call_sets.py` | since 2026-12-22, after the results of all five samples and a review of the method: fetches the runs of HPRC's Flagger and NucFlag that the list did not compare, and sets every listed place beside all seven runs, by three rules for a call at a place, by the kind of change, by run, and with the places moved as a control |
 | `missing_alleles_by_their_places.py` | since 2026-12-22, after that review: the listed missing alleles an allele a row with the long reads at each place it is named at, and the counts of the faults of their rows |
+| `an_allele_a_row.py` | since 2026-12-24, after the record of part 1: a list once more, into a folder of its own, with a missing allele as one row at the place its long reads point to, its position from the sheets' table of corrections, the alleles with the pattern in a table of their own, and the table of corrections anew; the first list stays as it is |
 | `README.md` | since 2026-12-22: the record of part 1 |
 | `part1/declared/` | the declared tables of part 1, as `tables.py pilot` wrote them on 2026-12-22 from the five samples as run |
 | `part1/afterwards/` | the tables of what was added since 2026-12-21, a sample a set, as `record_tables.py` copied them; `FILES.tsv` names the script behind each |
@@ -699,6 +700,19 @@ section 7, the last entry of 2026-12-22); looked at afterwards:
   corrections and writes beside the list; a second.
 
 Neither of the two scripts is a step of `after_a_sample.py`: the fetch waits for the scored runs.
+
+Added on 2026-12-24, after the record of part 1 (pre-registration, section 7, the entry of that
+day, written before a row was made):
+
+- `after_a_sample.py` has a last step, `alleles`: `an_allele_a_row.py SAMPLE LIST CORRECTIONS OUT
+  --qc DATA/hprc_r2/SAMPLE/qc` makes each list once more with a missing allele as one row, into a
+  folder of its own beside the first (`list_an_allele_a_row`, and `list_every_place_an_allele_a_row`
+  for a sample with a second pass). It reads the first list, the table of corrections of its
+  sheets and the two call files that the first list read, and takes a few seconds. The first list
+  and its sheets are not touched, and the script refuses to write into their folders.
+- `hprcs_call_sets.py count` is then run by hand on the new list of record and its table of
+  corrections, into `DATA/work/pilot/SAMPLE/call_sets_an_allele_a_row`, with the table of
+  witnesses of the first list.
 
 Added after the three named samples' results (pre-registration, section 7, the entry of
 2026-12-22); looked at afterwards as well, and neither is a step of `after_a_sample.py`:
@@ -867,6 +881,12 @@ Found on the way and left as they are:
   that pattern in a table of their own and out of the corrections; the alleles that are listed
   only where a minority of the long reads hold them beside the list. The first lists stay beside
   the new ones. Not done in part 1's record.
+  **Done on 2026-12-24** (`an_allele_a_row.py`; the record of part 1, "The rows for missing
+  alleles, an allele a row"): 708 of the 959 alleles are in the new lists, 240 in a table of their
+  own and 11 no longer listed; for 690 of the 708 the position is the one the sheet wrote. What
+  stays for a later version of the package: that the package itself names an allele once and at
+  its base. Not looked at: the 573 listed alleles that long reads hold at two places or more, of
+  which the pattern says nothing.
 - **The package's sentence at a wrong base of the run with long reads says "in no long read" of a
   rule that lets one long read hold the release's k-mers** (`copyproof.joins.audit_points`; the
   engine keeps a k-mer met once as absent). It stands on 1,754 of the 1,822 listed wrong bases of
@@ -880,7 +900,9 @@ Found on the way and left as they are:
   other rows was not found. For a later version of the package.
 - **The lists hold the calls of two of HPRC's seven runs, by overlap with the row.** The count
   against all seven is beside the lists (`hprcs_call_sets.py`). Whether the list's own two columns
-  should hold all runs, and by which rule, is for the remaking of the lists.
+  should hold all runs, and by which rule, is for the remaking of the lists. The lists with an
+  allele a row, of 2026-12-24, keep the two columns and the list's own rule, read at the new
+  position; the count against all seven is beside them as before, and the question stays open.
 
 ## Not in scope
 
