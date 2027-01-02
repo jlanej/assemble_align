@@ -5,6 +5,10 @@ This is the record of part 1 of the pilot that [`PREREGISTRATION.md`](PREREGISTR
 and [`PLAN.md`](PLAN.md) plans. Part 2, the seventeen drawn samples, has not run; whether it runs
 is the maintainer's decision.
 
+On 2026-12-24 the rows for missing alleles were made anew from the tables of part 1, an allele a
+row (section 1, "The rows for missing alleles, an allele a row"). What was written before that day
+stands as it was, and its numbers are of the first lists, which are unchanged.
+
 The record has four parts, kept apart:
 
 1. **What the five releases hold that their own reads do not support**: the list of places of each
@@ -41,13 +45,21 @@ What part 1 found, with the section that has each number.
   1,000 bases or fewer. Among the 480 best supported, 211 of 285 lie at no call against 1 of 195
   (section 4). This was looked at after the results.
 - **The rows for missing alleles have known faults**, which are counted (section 1, "Known faults
-  of the lists"). The 1,522 rows stand for 959 alleles. At 648 rows more
-  long reads hold the release's sequence than the allele. 240 alleles have the pattern of a change
-  that part of the cells carry, or of reads from another copy of the sequence; 114 of them are of
-  NA19036, which has no parents and so no label for such a change, and the pattern proves no
-  cause. At 222 of 584 exchanged bases
-  the row lies on the base beside the base in question. 158 alleles have a place at which nearly
-  all long reads hold the allele and none the release's sequence.
+  of the lists"). They were made anew on 2026-12-24 (the next point). The 1,522 rows stand for 959
+  alleles. At 648 rows more long reads hold the release's sequence than the allele. 240 alleles
+  have the pattern of a change that part of the cells carry, or of reads from another copy of the
+  sequence; 114 of them are of NA19036, which has no parents and so no label for such a change,
+  and the pattern proves no cause. At 222 of 584 exchanged bases the row lies on the base beside
+  the base in question. 158 alleles have a place at which nearly all long reads hold the allele
+  and none the release's sequence.
+- **With an allele a row, the lists name 2,747 places** (added on 2026-12-24; section 1, "The rows
+  for missing alleles, an allele a row"). Of the 959 alleles, 708 are in the new lists, each once,
+  and 690 of them with their position from the long reads' alignment; 240 with the pattern are in
+  a table of their own, 114 of them of NA19036; 11 are no longer listed, because only a minority
+  of the long reads hold them. Of the 396 listed alleles at which a release is one base too long
+  or too short, 373 lie at no call of any of the seven runs of HPRC's tools, by the list's own
+  rule. Every one of the 266 with an exchanged base lies at a call, at 193 of them a label of a
+  possibly heterozygous site alone.
 - **Of the declared comparisons**, 17 of the 20 verdicts of the held-out test hold on the three
   named samples. The three that do not are one comparison, the surplus copies found: 172 of 248
   against 117 of 127 predicted. The label for a change in part of the cells does not hold, 351 of
@@ -149,8 +161,10 @@ runs", these seven; section 4 sets the lists beside all of them.
 
 (`SAMPLE.counts.tsv`; the rows of the list with `listed` "yes" and `a_change_in_part_of_the_cells` "no".)
 
-That is 3,561 places in 2,966 findings on five releases. How many of them lie at no call of the
-two runs that the list compared, by the list's own rule, a call that overlaps the row:
+That is 3,561 places in 2,966 findings on five releases. (With an allele a row, as the lists were
+made anew on 2026-12-24, 2,747 places in 2,715 findings: the last part of this section.) How many
+of them lie at no call of the two runs that the list compared, by the list's own rule, a call that
+overlaps the row:
 
 | At a call of neither of the two runs | HG00733 | HG02818 | NA19036 | HG01258 | HG02615 |
 |---|---|---|---|---|---|
@@ -265,7 +279,8 @@ judge at their own place, they show under two thirds, so a listed one is a candi
 A review of the method on 2026-12-22, after the five samples' results, found the faults below in
 the lists and in what a first version of this record said of them. They are counted here. The
 lists are not changed for them, but for one column (the first fault); the rows for missing alleles
-are to be made anew ([`PLAN.md`](PLAN.md), follow-ups).
+are to be made anew ([`PLAN.md`](PLAN.md), follow-ups). They were, on 2026-12-24, into lists of
+their own: the part after this one. The numbers here are of the first lists.
 
 **The package's sentence at a wrong base says more than was counted.** Every wrong base of the run
 with long reads carries the package's sentence that the release's k-mers are "in no short read and
@@ -336,6 +351,123 @@ row misses such a call where the row lies beside the base (section 4).
 **"At no call of HPRC" was said of two files.** A first version of this record called a place at
 no call of the two runs that the list compared a place at no call of HPRC. Section 4 has the count
 against all seven runs.
+
+### The rows for missing alleles, an allele a row
+
+Added on 2026-12-24, after this record had been committed. The rule is in section 7 of the
+pre-registration, in the entry of that day, and was written before a row was made by it. It is
+written on the results of these five samples and is held out for none of them. What stands above
+is as it was written, and its numbers are of the first lists. The first lists are unchanged, byte
+for byte, and the new ones lie beside them
+(`part1/afterwards/SAMPLE.not_supported_by_its_reads.an_allele_a_row.tsv` and `.bed`).
+
+`an_allele_a_row.py` makes a list again from the first list and the sheets' table of corrections,
+and reads no read. In it a missing allele is one row:
+
+- **Its place** is the one at which the long reads hold it most strongly, by the group of the
+  declared check and then by the number of long reads that hold the allele. Its other places are
+  named in the row, each with what the long reads hold there.
+- **Its position** is the one that the sheet of that place wrote in the first list's row or on the
+  base before or after it. Where the sheet wrote none there, the first list's row stands.
+- **An allele with the pattern** of the part above goes to a table of its own
+  (`SAMPLE.missing_alleles.set_apart.tsv`), out of the list and out of the table of corrections.
+- **An allele that was listed only where a minority of the long reads hold it** is not listed.
+- **An allele that carries the label `part_of_cells`** stays beside the list, now once.
+
+Every row of another kind is the first list's row; only the number of its group is counted anew,
+over the places of the new list.
+
+| | HG00733 | HG02818 | NA19036 | HG01258 | HG02615 | All |
+|---|---|---|---|---|---|---|
+| Rows of the first list for a missing allele | 591 | 224 | 234 | 353 | 120 | 1,522 |
+| Alleles that they stand for | 346 | 149 | 180 | 216 | 68 | 959 |
+| ... in the new list, a row each | 311 | 103 | 66 | 167 | 61 | 708 |
+| ... in a table of their own, for the pattern | 33 | 41 | 114 | 47 | 5 | 240 |
+| ... no longer listed: a minority of the long reads hold them wherever they were listed | 2 | 5 | 0 | 2 | 2 | 11 |
+| Labelled alleles beside the list, a row each | 13 | 213 | 0 | 139 | 6 | 371 |
+| ... which were this many rows beside the first list | 14 | 236 | 0 | 147 | 6 | 403 |
+| **All places of the new list** | 826 | 667 | 392 | 545 | 317 | 2,747 |
+| Findings, when one at two places is counted once | 823 | 656 | 389 | 531 | 316 | 2,715 |
+
+(`SAMPLE.missing_alleles.counts.tsv` and `SAMPLE.counts.an_allele_a_row.tsv`; an allele a row,
+with where it goes, its position and every place it is named at, in
+`SAMPLE.missing_alleles.tsv`.) The new lists hold 2,747 places where the first held 3,561, and
+2,715 findings where the first held 2,966. Of NA19036's 180 alleles, 66 are in its list and 114 in
+the table of their own.
+
+**How strongly the long reads hold a listed allele.**
+
+| Alleles in the new list | HG00733 | HG02818 | NA19036 | HG01258 | HG02615 | All |
+|---|---|---|---|---|---|---|
+| Long reads hold the allele at one place | 63 | 24 | 11 | 27 | 10 | 135 |
+| ... at two places or more | 248 | 79 | 55 | 140 | 51 | 573 |
+| At its row nearly all long reads hold the allele | 180 | 59 | 46 | 81 | 31 | 397 |
+| ... and none holds the release's sequence | 70 | 28 | 14 | 29 | 14 | 155 |
+| ... and one long read holds the release's sequence | 24 | 13 | 5 | 23 | 3 | 68 |
+| At its row about half of the long reads hold the allele | 131 | 44 | 20 | 86 | 30 | 311 |
+| At its row more long reads hold the release's sequence than the allele | 26 | 16 | 5 | 21 | 10 | 78 |
+
+(`SAMPLE.missing_alleles.counts.tsv`.) The strongest are the 155 at whose row nearly all long
+reads hold the allele and none the release's sequence; 3 more have such a place beside their row,
+the 158 of the part above. Where about half of the long reads hold the allele, 311 rows, the
+reads there hold two versions and the release one of them. That fits an allele that the release
+lacks on one haplotype. It fits as well a change that part of the cells carry and reads of another
+copy of the sequence: the pattern is counted only where long reads hold the allele at one place,
+and 573 of the 708 are held at two places or more. At 78 rows more long reads hold the release's
+sequence than the allele. A row in the new list is still a place where the reads and the release
+differ, and no proof of an error.
+
+**The position.** For 690 of the 708 alleles the position is the sheet's: an exchanged base at
+264, more bases than the release has at 341, bases of the release that the reads lack at 79, and
+several positions at 6. For 17 the sheet wrote positions only further from the row, and for 1
+none: there the first list's row stands. Of the 690 new rows, 55 are the first list's row, 465 lie
+inside it, 108 begin before it and 62 end after it. So 635 of the 708 rows are not the first
+list's row, which was the gap between the flanks of the reads.
+
+**The table of corrections anew** (`SAMPLE.corrections.an_allele_a_row.tsv`) holds 6,096 of the
+6,328 positions of the first. The 232 that only places of alleles with the pattern named are left
+out: 28, 39, 114, 46 and 5. A position at a place of an allele says which allele it belongs to,
+whether that allele's row is at this place, and whether it is taken as the allele's position. A
+position at another place of a listed allele does not count as listed: the allele is missing at
+one of its places, and the reads do not always say at which.
+
+**Beside HPRC's calls.** Of the 708 alleles in the new lists, 657 lie at a call of neither of the
+two runs that the list compares, and so do 135 of the 155 strongest
+(`SAMPLE.missing_alleles.counts.tsv`). Beside the seven runs of section 4, with
+`hprcs_call_sets.py count` run on the new lists as it was run on the first:
+
+| A call is counted at a row when | First lists: alleles at no call, of 959 | New lists, of 708 |
+|---|---|---|
+| it overlaps the row, the list's own rule | 576 | 391 |
+| ... or lies up to one base away | 413 | 386 |
+| ... or lies up to 30 bases away | 402 | 379 |
+
+(`SAMPLE.listed_places_by_hprcs_calls.counts.tsv` and `...counts.an_allele_a_row.tsv`.) With the
+row on its base the three rules nearly agree. The 576 of the first lists by their own rule came
+from rows that lay beside a call of one base. By sample, 135 of 311, 58 of 103, 35 of 66, 109 of
+167 and 42 of 61 alleles lie at no call of any run within 30 bases. By what the long reads hold in
+place of the release's bases, with the list's own rule:
+
+| What the long reads hold in place of the release's bases | Alleles in the new list | At a call of the two runs that the list compares | Of other runs only | Of no run |
+|---|---|---|---|---|
+| One base more, or one base fewer | 396 | 20 | 3 | 373 |
+| Two bases or more, more or fewer | 45 | 7 | 21 | 17 |
+| An exchanged base | 266 | 24 | 242 | 0 |
+| No position written | 1 | 0 | 0 | 1 |
+
+(`SAMPLE.listed_places_by_hprcs_calls.by_kind_of_change.an_allele_a_row.tsv`; a row is sorted by
+all the positions written for its place.) This is what section 4 shows for the wrong bases. Where
+a release is one base too long or too short the seven runs say least: 373 of the 396 alleles lie
+at no call, and it is so on each sample (128 of 131, 58 of 64, 35 of 39, 110 of 119 and 42 of 43).
+Every one of the 266 alleles with an exchanged base lies at a call. At 193 of them the only label
+is that of a possibly heterozygous site, and at 73 a run gives a label that its tool counts as an
+error.
+
+**What the new rows do not change.** No declared number, no wrong base and no place of another
+kind. No sheet was drawn anew, and no person has looked at a row. The pattern is counted as it was
+on 2026-12-22, with its bound of two reads. Of the 240 alleles set apart, 102 have nearly all long
+reads at their one place for the allele, 129 about half and 9 a minority; at the 102 an error of
+the release fits as well as the other causes, and they are in their table and not in the list.
 
 ## 2. The declared comparisons
 
@@ -556,6 +688,8 @@ The alleles do: 576, 413 and 402 of the 959, each counted once.
 (`SAMPLE.listed_places_by_hprcs_calls.counts.tsv`, the rule "within 30 bases"; a row a place, with
 the calls of every run, in `SAMPLE.listed_places_by_hprcs_calls.tsv`.) Of the 959 alleles, each
 counted once, 95 lie at a call of the two runs, 462 at a call of other runs only and 402 at none.
+For the lists with an allele a row, made on 2026-12-24, the same count is in section 1: of their
+708 alleles, 60, 269 and 379.
 
 **What no run marks is, among the wrong bases, a length that is off by one base.** The corrections
 say what the long reads hold at a wrong base in place of the release's bases:
@@ -828,7 +962,8 @@ the table has it.
   and that "at no call of HPRC" was said of two files. The record was changed for them before its
   commit: the faults are counted (section 1), every listed place is set beside all seven runs of
   HPRC's calls (section 4), and a wrong base of the list says what the long reads of its sheet
-  hold. The rows for missing alleles are not made anew.
+  hold. The rows for missing alleles are not made anew. (They were made anew on 2026-12-24, into
+  lists of their own: section 1, the last part.)
 - **Files fetched beside the driver for that count**: the calls of the runs that the list did not
   compare, 50 files of the five samples from HPRC's bucket, on the maintainer's word of
   2026-12-22 (section 4; `SAMPLE.other_call_sets.fetch.tsv`).
@@ -853,7 +988,7 @@ the table has it.
   support it, and how many witnesses agree. The best-supported wrong bases have up to five
   witnesses that share no read with one another; a listed missing stretch of a haplotype has one
   that the long reads often do not bear out; a listed allele may be a change that part of the
-  cells carry (section 1, "Known faults of the lists").
+  cells carry (section 1, "Known faults of the lists"), in the lists with an allele a row as well.
 - **What HPRC knows of a place.** The count against HPRC's calls is of seven runs of Flagger and
   NucFlag that lay in its bucket on 2026-12-22. A call of thousands of bases at a place does not show
   that the place was known, and no call does not show that it is an error. What HPRC's polishing
@@ -880,7 +1015,7 @@ the table has it.
 | [`PLAN.md`](PLAN.md) | the plan, the rehearsal, part 1 as it is run, every file of this folder, and the follow-ups |
 | [`samples_as_run.tsv`](samples_as_run.tsv), [`downloads_as_run.tsv`](downloads_as_run.tsv), [`judges.tsv`](judges.tsv) | the samples, every file fetched with its address and size, and the two chosen samples' other assemblies |
 | [`part1/declared/`](part1/declared/) | the declared tables of part 1, written by `tables.py pilot` |
-| [`part1/afterwards/`](part1/afterwards/) | per sample: the list and its counts, the table of witnesses, the corrections, the missing alleles by their places, the listed places beside every run of HPRC's calls, the long reads read by read, the nanopore tables, the discordances, the second judge's table, the scorer's small tables, the checks and the logs of what was fetched beside the driver; [`FILES.tsv`](part1/afterwards/FILES.tsv) names the script behind each and its checksum |
+| [`part1/afterwards/`](part1/afterwards/) | per sample: the list and its counts, the table of witnesses, the corrections, the missing alleles by their places, the list with an allele a row and what belongs to it (`...an_allele_a_row...`, `SAMPLE.missing_alleles...`), the listed places beside every run of HPRC's calls, the long reads read by read, the nanopore tables, the discordances, the second judge's table, the scorer's small tables, the checks and the logs of what was fetched beside the driver; [`FILES.tsv`](part1/afterwards/FILES.tsv) names the script behind each and its checksum |
 | [`rehearsal/`](rehearsal/) | the same scripts on NA19240 and HG01943, before the pilot |
 
 The sheets of the long reads at the places of the lists and the cards of every high-confidence

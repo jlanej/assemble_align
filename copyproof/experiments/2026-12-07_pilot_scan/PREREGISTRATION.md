@@ -1205,3 +1205,100 @@ fetch.
 **What is not done.** The rows for missing alleles are as they were. Making them anew, an allele a
 row with its position from the correction and the alleles with the pattern set apart, is a
 follow-up (`PLAN.md`).
+
+### 2026-12-24: the rows for missing alleles, an allele a row
+
+Written from 18:31 to 18:32 CST on 2026-12-24, before any row was made by it, and not pushed before
+the rows were made: for its time there is the local clock and no outside witness. By then the
+record of part 1 was on GitHub (commit `3be8fcb`, at 2026-12-24T23:31:39Z by GitHub's activity
+record, and on main from 23:41:42Z), every table of part 1 had been read, and the faults of the
+rows for missing alleles had been counted (the entry above; the record of part 1, "Known faults of
+the lists"). The maintainer's word for making the rows anew was given at about 18:21 CST. The rule
+below is therefore written on the results of the five samples of part 1 and is held out for none
+of them. No drawn sample had been run, and the pilot had fetched and opened nothing of one.
+Nothing below is a declared number or changes a declared table. The first lists stay as they are,
+beside the new ones.
+
+**What was looked at before the rule was fixed.** The tables of part 1 as the record holds them
+(`part1/afterwards/`), and no read anew. An allele is named at one, two or four places. No allele
+has a listed place with the label `part_of_cells` beside a listed place without it. For the 1,522
+listed rows it was counted how many positions the sheets wrote for each, and how far these lie
+from the row: none for 339 rows, a position in the row or on the base before or after it for
+1,151, and only positions further away for 32. Of the 1,229 positions written, 1,169 lie in the
+row or on the base beside it and 60 further away. The new script's table of counts gives these
+numbers (`SAMPLE.missing_alleles.counts.tsv`).
+
+**What is made** (`an_allele_a_row.py`; `after_a_sample.py`, a last step `alleles`). A new list,
+in which a missing allele is one row. It is made from the first list of a sample, as the step
+`counted` left it, from the table of corrections of its sheets, and from the two call files of
+HPRC that the list compares. Nothing else is read: no read, and no sheet is drawn anew. Every row
+of another kind is the first list's row, unchanged but for the number of its group, which is
+counted over the places of the new list.
+
+**An allele** is the rows of the first list's table that carry one allele's number (`event`),
+listed or not.
+
+**Where an allele's row lies.** At one of its places: among the places where the first list has it
+as listed, the one at which the long reads hold it most strongly. Most strongly goes by the group
+of the declared check at the place (nearly all of the long reads hold the allele, before about
+half, before a minority), then by the number of long reads that hold the allele, then by the
+fewer that hold the release's sequence, then by the order of the first list's table. The other
+places are named in the row, each with what the long reads hold there, and the row's words say
+when long reads hold the allele at more places than one.
+
+**Its position** is taken from the table of corrections and not from the gap between the reads'
+flanks, which can lie one base beside the base (the entry above). The sheet of a place writes
+every position of the stretch drawn at which a quarter or more of the long reads, and two at
+least, hold something else than the release. The allele's positions are those that the sheet of
+the row's place wrote in the first list's row or on the base before or after it, and the new row
+runs from the first of them to the last. Where the sheet wrote positions only further away, none
+is taken for the allele's: the first list's row stands, and the table of alleles names the
+nearest with its distance. The aligner may put a change of length in a repeat some bases aside,
+and a change that lies apart may be another one. Where the sheet wrote no position, the first
+list's row stands as well. A column says which of the three it is.
+
+**Where an allele goes.** By the first of these that holds:
+
+1. *No place of it is listed in the first list.* It stays out, with the first list's reason.
+2. *Every place where the first list has it as listed carries the label `part_of_cells`.* Beside
+   the list as before, now an allele a row. The exception of 2026-12-22, a labelled allele at a
+   place where long reads hold it and none the release's sequence, is the first list's and is
+   kept.
+3. *The pattern of the entry above.* Over all the places it is named at, long reads hold it at one
+   place only, and there two or more hold the allele and two or more the release's sequence. Not
+   in the list. These alleles are written to a table of their own, with how the long reads at that
+   place are split (nearly all, about half or a minority of them for the allele), and their
+   positions are taken out of the table of corrections. The pattern proves no cause. It fits a
+   change that part of the cells carry and reads of another copy of the sequence, and, where
+   nearly all long reads hold the allele, an error of the release as well.
+4. *At every place where it is listed, a minority of the long reads hold it.* Not in the list; it
+   stays in the list's table with that reason.
+5. *Otherwise* it is in the list, once.
+
+The bounds are those already in use: the groups of the declared check (of the long reads that hold
+either version, under a quarter is a minority and over three quarters nearly all; section 4.1),
+and two reads for the pattern, as it was counted on 2026-12-22.
+
+**The table of corrections** is written anew beside the new list. A position is left out when
+every row of the first list that names it is a place of an allele with the pattern. Every other
+position stays. Where a place of an allele names it, the position says which allele, whether its
+place is the place of that allele's row, and whether it is taken as the allele's position; a
+position at another place of an allele does not count as listed. A position that several rows
+name is written under the first of them that the new list lists.
+
+**What stays.** The first lists, their sheets and their tables of corrections are not changed or
+removed. The new files go into folders of their own (`list_an_allele_a_row`, and
+`list_every_place_an_allele_a_row` for a sample with a second pass). The record of part 1 keeps
+its numbers, which are of the first lists, and gets the new ones beside them, dated.
+`hprcs_call_sets.py count` is to be run on the new lists as it was run on the first.
+
+**What was made, and when.** The rows were made for the five samples, seven lists in all, from
+18:40:36 to 18:40:50 CST on 2026-12-24, by the step `alleles`. From 18:43:39 to 18:44:03 they were
+made again, by the same commands, after seven rows had been added to the script's table of counts:
+how a new row lies by the first list's row, and HPRC's calls of the two runs at the alleles in the
+list. Of the 56 files, the seven tables of counts differ and the other 49 are the same byte for
+byte; the files as first made are kept on the data drive. The rule was not changed after the first
+row was made. The folders of the first lists and the two tables of their sheets hold the same 90
+files with the same checksums as before. `hprcs_call_sets.py count` was run on the five new lists
+of record at 18:44; run again on the first lists by the same command, it gives the tables of
+2026-12-22 byte for byte. `record_tables.py` names the 50 new tables and copied them at 18:45.

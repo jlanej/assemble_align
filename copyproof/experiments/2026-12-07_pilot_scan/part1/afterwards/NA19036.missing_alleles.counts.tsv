@@ -1,0 +1,44 @@
+sample	what	n	of
+NA19036	rows of the first list for a missing allele, listed	234	
+NA19036	alleles that these rows stand for	180	
+NA19036	... in the new list, a row each	66	180
+NA19036	... in a table of their own: long reads hold the allele at one place only, where 2 or more hold it and 2 or more the release's sequence	114	180
+NA19036	... ... with nearly all long reads at that place holding the allele	77	114
+NA19036	... ... with about half	37	114
+NA19036	... ... with a minority	0	114
+NA19036	... not in the list: a minority of the long reads hold the allele at every place where the first list lists it	0	180
+NA19036	alleles labelled as carried by part of the cells, beside the list, a row each	0	
+NA19036	... their rows beside the first list	0	
+NA19036	alleles of which the first list lists no place	0	
+NA19036	alleles in the new list that long reads hold at one place	11	66
+NA19036	... at two places or more	55	66
+NA19036	alleles in the new list at whose row nearly all long reads hold the allele	46	66
+NA19036	... and none the release's sequence	14	66
+NA19036	... and one long read the release's sequence	5	66
+NA19036	alleles in the new list at whose row about half of the long reads hold the allele	20	66
+NA19036	alleles in the new list at whose row more long reads hold the release's sequence than the allele	5	66
+NA19036	alleles in the new list with a place at which nearly all long reads hold the allele and none the release's sequence	14	66
+NA19036	alleles in the new list with their position from the sheet of the place	65	66
+NA19036	... one position: an exchanged base	25	65
+NA19036	... one position: more bases than the release has	35	65
+NA19036	... one position: bases of the release that the reads lack	4	65
+NA19036	... several positions	1	65
+NA19036	... the new row is the first list's row	10	65
+NA19036	... the new row lies inside the first list's row	36	65
+NA19036	... the new row begins before the first list's row	11	65
+NA19036	... the new row ends after the first list's row	8	65
+NA19036	... the new row begins before the first list's row and ends after it	0	65
+NA19036	alleles in the new list at the first list's row: the sheet wrote positions further away only	1	66
+NA19036	alleles in the new list at the first list's row: the sheet wrote no position	0	66
+NA19036	alleles in the new list whose row is not the first list's row	55	66
+NA19036	listed rows of the first list for which the sheets wrote no position	39	234
+NA19036	listed rows of the first list with a position in the row or on the base before or after it	191	234
+NA19036	listed rows of the first list with positions further away only	4	234
+NA19036	positions that the sheets wrote for the listed rows of the first list	200	
+NA19036	... in the row or on the base beside it	193	200
+NA19036	... further away	7	200
+NA19036	positions in the first table of corrections	914	
+NA19036	... left out of the table anew: named only by places of alleles with the pattern	114	914
+NA19036	places in the new list	392	
+NA19036	alleles in the new list at a call of neither of the two runs that the list compares	62	66
+NA19036	alleles in the new list at whose row nearly all long reads hold the allele and none the release's sequence, at a call of neither of the two runs	12	14

@@ -64,9 +64,49 @@ stopped for a review. Entry w records a decision and the changes made with it, a
 before they were committed. Entry x does the same for the label of 0.1.1; its counts are from stored tables of
 finished runs and were written within the hour of the tabulation. Entry y, like g and p, was written before the
 runs it declares; the rehearsal it reports was made on the same day, on people that had been run before, and
-was written within the hour of its last table.
+was written within the hour of its last table. Entry z was written with the record of part 1, from that record's
+tables. Entry aa was written within the hour of its tables; its rule had been written into the pilot's
+pre-registration before a row was made, by the local clock.
 The experiment folders are regenerated from the run directories by the scripts named in each, and are the
 reference where a number here and a number there differ.
+
+### 2026-12-24 (aa): the rows for missing alleles of part 1, an allele a row
+
+Note:      a follow-up of entry z, made from the tables of part 1 and from no read. The rule is in section 7 of
+           the pilot's pre-registration, in the entry of 2026-12-24, and was written before a row was made by
+           it. It is written on the results of the five samples and is held out for none of them. Every
+           number here is in the record of part 1 (`experiments/2026-12-07_pilot_scan/README.md`, section 1,
+           "The rows for missing alleles, an allele a row") and in the tables it names.
+Question:  what do the lists of part 1 hold of missing alleles when an allele is named once, at the place its
+           long reads point to and at the base that the long reads' alignment gives, and when the alleles
+           with the pattern of a change in part of the cells are set apart?
+Run:       `experiments/2026-12-07_pilot_scan/an_allele_a_row.py`, as the last step (`alleles`) of
+           `after_a_sample.py`, for the five samples on 2026-12-24 from 18:40 CST; then `hprcs_call_sets.py
+           count` on the new lists. Inputs: each sample's first list and the table of corrections of its
+           sheets, on the data drive, and HPRC's call files as fetched on 2026-12-22. The first lists are
+           unchanged, byte for byte. Tables in `part1/afterwards/` (`...an_allele_a_row...` and
+           `SAMPLE.missing_alleles...`).
+Seen:      The 1,522 rows of the first lists are 959 alleles. 708 are in the new lists, a row each. 240 have
+           the pattern (long reads hold the allele at one place only, where two or more hold it and two or
+           more the release's sequence) and are in a table of their own, 114 of them of NA19036. 11 were
+           listed only where a minority of the long reads hold them and are no longer listed. The 371
+           labelled alleles stay beside the list, a row each where they were 403 rows. The new lists hold
+           2,747 places in 2,715 findings, where the first held 3,561 in 2,966.
+           For 690 of the 708 the position is the one that the sheet of the place wrote: an exchanged base
+           at 264, more bases than the release has at 341, fewer at 79, several positions at 6. 635 rows
+           are not the first list's row.
+           At the row of 397 nearly all long reads hold the allele, at 155 of them none the release's
+           sequence. At 311 about half do, and at 78 more long reads hold the release's sequence than the
+           allele. Long reads hold 573 of the 708 at two places or more, of which the pattern says nothing.
+           Beside the seven runs of HPRC's tools, by the list's own rule: 391 of the 708 at no call (386
+           with a call one base away counted, 379 up to 30 bases), where the first lists gave 576, 413 and
+           402 of 959. Of the 396 alleles at which a release is one base too long or too short, 373 lie at
+           no call. Every one of the 266 with an exchanged base lies at a call, 193 of them at a label of a
+           possibly heterozygous site alone.
+Decision:  none on a rule of the package or on a threshold. Both lists stand: the first as the record of
+           part 1 has them, the new ones beside them.
+Next:      the maintainer's decisions of entry z, which stand. For the package, after the pilot: that it
+           names an allele once and at its base.
 
 ### 2026-12-22 (z): the pilot scan, part 1: five samples
 

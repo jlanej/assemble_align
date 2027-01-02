@@ -321,11 +321,18 @@ this list has been started, and each item names the record that says more.
   for 959 alleles, and a review of the method found faults in them that the record counts: rows
   at which most long reads hold the release's sequence, alleles with the pattern of a change in
   part of the cells (most of them on the one sample without parents), and rows that lie one base
-  beside their base. The rows are to be made anew, an allele a row.
+  beside their base. The rows were made anew on 2026-12-24, an allele a row, into lists beside
+  the first: 708 of the 959 alleles are listed, each once, 690 of them at the base that the long
+  reads' alignment gives; 240 with the pattern are in a table of their own, and 11 are no longer
+  listed.
+  Open: whether the package itself should name an allele once and at its base; whether the
+  pattern's bound of two reads is the right one, since 102 of the 240 have nearly all long reads
+  for the allele; and what to make of the 573 listed alleles that long reads hold at two places.
 - What to do with what part 1's lists hold beside HPRC's own calls. Of the 853 listed wrong bases
   at which a release is one base too long or too short, 557 lie at no call of any of seven runs
-  of Flagger and NucFlag from HPRC's bucket, and 211 of the 285 best supported. The lists are
-  examples and not a count, and no one has reviewed a place by eye.
+  of Flagger and NucFlag from HPRC's bucket, and 211 of the 285 best supported. Of the 396 listed
+  alleles of that kind, with an allele a row, 373 lie at no call. The lists are examples and not a
+  count, and no one has reviewed a place by eye.
 - After the pilot scan: whether the label `part_of_cells` should take a release's own long reads
   into its rule, and whether its second term, a read count below one copy, should stay. The label
   rests on the parents' reads and the read count (below). In the samples it was made on, the long

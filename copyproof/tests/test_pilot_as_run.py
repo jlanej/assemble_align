@@ -670,7 +670,7 @@ def test_what_is_made_of_a_finished_sample_is_run_in_one_order(tmp_path, capsys,
     A = load("after_a_sample")
     (tmp_path / "hprc_r2" / "S" / "annot").mkdir(parents=True)  # the annotation is on the drive, HPRC's calls are not
     steps = A.commands(tmp_path, "S", "pilot")
-    assert list(steps) == A.STEPS == ["cards", "witness", "list", "mito", "depth", "sheets", "support", "every", "again", "asked", "counted"]
+    assert list(steps) == A.STEPS == ["cards", "witness", "list", "mito", "depth", "sheets", "support", "every", "again", "asked", "counted", "alleles"]
     assert "--scan" not in [str(c) for c in steps["witness"][0]]
     first = [str(c) for c in steps["list"][0]]
     assert "--annot" in first and "--qc" not in first and first[first.index("--long-run") + 1] == "long"
@@ -687,11 +687,20 @@ def test_what_is_made_of_a_finished_sample_is_run_in_one_order(tmp_path, capsys,
     # at the end the list is made once more, as it was made and with the table of its sheets: a wrong base then says what they counted
     counted = [[str(c) for c in cmd] for cmd in steps["counted"]]
     assert len(counted) == 1 and counted[0][:-2] == first and counted[0][-2:] == ["--evidence", str(tmp_path / "work" / "pilot" / "S" / "evidence" / "S.evidence.tsv")]
+    # last, the list once more with a missing allele as one row: from the first list and the table of its sheets, into a folder of its own
+    work = tmp_path / "work" / "pilot" / "S"
+    anew = [[str(c) for c in cmd] for cmd in steps["alleles"]]
+    assert len(anew) == 1 and Path(anew[0][1]).name == "an_allele_a_row.py" and "--qc" not in anew[0]  # as the first list, which read no call of HPRC
+    assert anew[0][2:] == ["S", str(work / "list" / "S.not_supported_by_its_reads.tsv"), str(work / "evidence" / "S.corrections.tsv"), str(work / "list_an_allele_a_row")]
     (tmp_path / "work" / "pilot" / "S" / "done").mkdir(parents=True)
     (tmp_path / "work" / "pilot" / "S" / "done" / "long_every_place").write_text("")
     both = [[str(c) for c in cmd] for cmd in A.commands(tmp_path, "S", "pilot")["counted"]]  # and the list of the second pass with its own sheets
     assert len(both) == 2 and both[1][4].endswith("/list_every_place") and both[1][-1].endswith("/evidence_every_place/S.evidence.tsv")
     assert both[1][both[1].index("--long-run") + 1] == "long_every_place"
+    again_anew = [[str(c) for c in cmd] for cmd in A.commands(tmp_path, "S", "pilot")["alleles"]]  # and the second pass's list with its own sheets
+    assert len(again_anew) == 2 and again_anew[0] == anew[0] and again_anew[1][3:] == [
+        str(work / "list_every_place" / "S.not_supported_by_its_reads.tsv"), str(work / "evidence_every_place" / "S.corrections.tsv"),
+        str(work / "list_every_place_an_allele_a_row")]
     later = [str(c) for c in A.commands(tmp_path, "S", "pilot")["asked"][0]]
     assert later[later.index("--long-run") + 1] == "long_every_place" and later[5].endswith("/asked_every_place")
     assert "list_every_place" in later[later.index("--witness") + 1]
@@ -717,6 +726,10 @@ def test_what_is_made_of_a_finished_sample_is_run_in_one_order(tmp_path, capsys,
     (tmp_path / "work" / "pilot" / "HG02615" / "judges").mkdir(parents=True)
     (tmp_path / "work" / "pilot" / "HG02615" / "judges" / "scan.track.bin").write_text("")
     assert "--others-from" not in [str(c) for c in A.commands(tmp_path, "HG02615", "pilot")["witness"][0]]  # its one other assembly is not for bases
+    # where HPRC's calls are on the drive the first list read them, and they are read again at an allele's new position
+    (tmp_path / "hprc_r2" / "S" / "qc").mkdir()
+    with_calls = A.commands(tmp_path, "S", "pilot")
+    assert [str(c) for c in with_calls["alleles"][0]][-2:] == ["--qc", str(tmp_path / "hprc_r2" / "S" / "qc")] and "--qc" in [str(c) for c in with_calls["list"][0]]
     # nothing runs before the driver has finished the sample
     monkeypatch.setattr(sys, "argv", ["after_a_sample.py", str(tmp_path), "S"])
     assert A.main() == 3 and "has not finished its stages" in capsys.readouterr().out
@@ -837,8 +850,11 @@ def test_the_records_tables_are_copied_as_they_are_and_none_holds_a_local_path(t
 
     R = load("record_tables")
     w = tmp_path / "work" / "pilot" / "S"
-    for folder in ("list", "list_every_place", "asked", "evidence", "nanopore", "discordances/a.b", "done", "call_sets"):
+    for folder in ("list", "list_every_place", "asked", "evidence", "nanopore", "discordances/a.b", "done", "call_sets", "list_an_allele_a_row",
+                   "list_every_place_an_allele_a_row"):
         (w / folder).mkdir(parents=True)
+    (w / "list_an_allele_a_row" / "S.counts.tsv").write_text("an allele a row, of the declared run\n")
+    (w / "list_every_place_an_allele_a_row" / "S.counts.tsv").write_text("an allele a row, of the second pass\n")
     (w / "call_sets" / "S.listed_places_by_hprcs_calls.counts.tsv").write_text("c\n")
     (w / "list" / "S.counts.tsv").write_text("of the declared run\n")
     (w / "list_every_place" / "S.counts.tsv").write_text("of the second pass\n")
@@ -846,6 +862,7 @@ def test_the_records_tables_are_copied_as_they_are_and_none_holds_a_local_path(t
     (w / "discordances" / "a.b" / "S.discordances_by_the_reads.tsv").write_text("d\n")
     R.gather(tmp_path, tmp_path / "one", ["S"])  # no second pass: the list of the declared run, and no second table of counts
     assert (tmp_path / "one" / "S.counts.tsv").read_text() == "of the declared run\n"
+    assert (tmp_path / "one" / "S.counts.an_allele_a_row.tsv").read_text() == "an allele a row, of the declared run\n"  # beside the first, under a name of its own
     assert not (tmp_path / "one" / "S.counts.of_the_declared_runs_places.tsv").exists()
     (w / "done" / "long_every_place").write_text("")
     rows = {r["file"]: r for r in R.gather(tmp_path, tmp_path / "two", ["S"])}
@@ -854,6 +871,9 @@ def test_the_records_tables_are_copied_as_they_are_and_none_holds_a_local_path(t
     assert (tmp_path / "two" / "S.mitochondrial_sequence.tsv").read_text() == "m\n"  # made once, beside the first list
     assert (tmp_path / "two" / "S.a.b.discordances_by_the_reads.tsv").read_text() == "d\n"  # a chosen sample's, a pair of its other assemblies
     assert rows["S.counts.tsv"]["from"] == "list_every_place/S.counts.tsv" and rows["S.counts.tsv"]["made_by"] == "the_list.py"
+    assert (tmp_path / "two" / "S.counts.an_allele_a_row.tsv").read_text() == "an allele a row, of the second pass\n"
+    assert rows["S.counts.an_allele_a_row.tsv"]["from"] == "list_every_place_an_allele_a_row/S.counts.tsv"
+    assert rows["S.counts.an_allele_a_row.tsv"]["made_by"] == "an_allele_a_row.py" and rows["S.missing_alleles.tsv"]["copied"].startswith("no")
     assert rows["S.counts.tsv"]["sha256"] == hashlib.sha256(b"of the second pass\n").hexdigest() and rows["S.counts.tsv"]["bytes"] == 19
     assert rows["S.where.tsv"]["copied"].startswith("no") and "S.discordances_by_the_reads.tsv" not in rows
     assert rows["S.listed_places_by_hprcs_calls.counts.tsv"]["from"] == "call_sets/S.listed_places_by_hprcs_calls.counts.tsv"
@@ -1299,3 +1319,221 @@ def test_a_fetched_call_file_is_kept_when_it_is_as_the_bucket_lists_it_and_moved
     assert not one.exists() and kept == [b"x", b"y"] and all(".not_as_listed_" in p.name for p in one.parent.iterdir())
     after = pd.read_csv(log, sep="\t", dtype=str)
     assert (after["size_ok"][0], after["md5_is_the_etag"][0]) == ("True", "False") and (after["md5_is_the_etag"][1:] == "True").all()
+
+
+def _row_of_a_list(L, **given) -> dict:
+    """A row as a first list's table has it, every field a text."""
+    row = {c: "" for c in L.COLUMNS}
+    row.update({"sample": "S", "haplotype": "1", "bases_of_its_sequence": "100000", "size_of_its_sequence": "under 1 Mb", "where": "none of these",
+                "a_change_in_part_of_the_cells": "no", "listed": "yes", "found_by": L.BY_SHORT, "run": "short", "the_run_with_long_reads": "long",
+                "hprc_flagger_calls_there": L.NOT_LOOKED, "hprc_nucflag_calls_there": L.NOT_LOOKED, "score": "1.0"})
+    row.update({k: str(v) for k, v in given.items()})
+    start, end = int(row["start"]), int(row["end"])
+    row.update({"bases": str(end - start), "bases_to_the_end_of_its_sequence": str(min(start, 100000 - end)),
+                "place_for_a_genome_browser": f"{row['contig']}:{max(1, start - 49)}-{end + 50}"})
+    return row
+
+
+def _a_first_list(L, A):
+    """Ten alleles and four wrong bases as a first list has them, and the positions that its sheets wrote."""
+    def here(group: str, over: int, allele: int, release: int) -> str:
+        return f"{group}: of {over} long reads over the place, {allele} hold the allele and {release} the release's sequence"
+
+    def allele(i, n, contig, start, end, said, role="locus", listed="yes", cells="no"):
+        return _row_of_a_list(L, id=i, contig=contig, start=start, end=end, role=role, event=f"allele {n}", allele=n, listed=listed,
+                              a_change_in_part_of_the_cells=cells, in_plain_words=L.PLAIN["MISSING_ALLELE"], the_long_reads_here=said,
+                              **{"class": "MISSING_ALLELE"})
+
+    def wrong(i, start, end):
+        return _row_of_a_list(L, id=i, contig="c1", start=start, end=end, run="long", found_by=L.BY_BOTH, in_plain_words=L.PLAIN["BASE_ERROR"],
+                              **{"class": "BASE_ERROR"})
+
+    none, few = L.NOT_HERE["no long read holds the allele"], L.NOT_HERE["too few reads to say"]
+    rows = [  # 1: about half at two places, one read more for the allele on the twin
+        allele("a1", 1, "c1", 100, 101, here("about half do", 30, 14, 16)), allele("a2", 1, "c2", 100, 101, here("about half do", 28, 15, 13), role="twin"),
+        # 2: nearly all and none for the release's sequence at one place, no long read at the other
+        allele("b1", 2, "c1", 200, 201, here("nearly all do", 40, 40, 0)), allele("b2", 2, "c2", 200, 201, here("no long read holds the allele", 35, 0, 35), role="twin", listed=none),
+        # 3 and 4: the pattern, at an allele named at two places and at one named at one
+        allele("c1", 3, "c1", 300, 301, here("nearly all do", 33, 30, 3)), allele("c2", 3, "c2", 300, 301, here("no long read holds the allele", 31, 0, 31), role="twin", listed=none),
+        allele("d1", 4, "c1", 400, 401, here("a minority do", 40, 4, 36)),
+        # 5: a minority at one place and one read at a place with too few to say: no pattern, and listed only where a minority hold it
+        allele("e1", 5, "c1", 500, 501, here("a minority do", 40, 5, 35)), allele("e2", 5, "c2", 500, 501, here("too few reads to say", 3, 1, 2), role="twin", listed=few),
+        # 6: labelled as carried by part of the cells
+        allele("f1", 6, "c1", 600, 601, here("about half do", 30, 14, 16), cells="yes"),
+        # 7: nearly all of few reads at one place, about half of many at the other: the group goes before the number
+        allele("g1", 7, "c1", 800, 806, here("nearly all do", 12, 10, 1)), allele("g2", 7, "c2", 800, 806, here("about half do", 30, 14, 16), role="twin"),
+        # 8: no position written; 9: two positions in the row; 10: listed at no place
+        allele("h1", 8, "c1", 900, 903, here("nearly all do", 25, 25, 0)), allele("i1", 9, "c1", 1000, 1004, here("nearly all do", 22, 22, 0)),
+        allele("j1", 10, "c1", 1100, 1101, here("no long read holds the allele", 30, 0, 30), listed=none),
+        allele("j2", 10, "c2", 1100, 1101, here("too few reads to say", 4, 1, 3), role="twin", listed=few),
+        wrong("w1", 700, 740), wrong("w2", 300, 331), wrong("w3", 95, 130), wrong("w4", 50000, 50040)]
+    first = pd.DataFrame(rows, columns=L.COLUMNS)
+    first["_s"], first["_e"] = first["start"].astype(int), first["end"].astype(int)
+    first = first.sort_values(["a_change_in_part_of_the_cells", "contig", "_s", "_e"], kind="stable").reset_index(drop=True)[L.COLUMNS]
+    first["group"] = A.groups(first, "S")
+    cols = ["sample", "contig", "position", "to", "change", "the_release_has", "the_reads_have", "reads_with_it", "reads_with_the_releases", "reads_there",
+            "how_many", "run", "id", "class", "listed", "a_change_in_part_of_the_cells", "also_named_by"]
+
+    def position(contig, at, to, change, run, i, cls, also="", cells="no"):
+        return ["S", contig, at, to, change, "A", "" if change == "no base" else "G", 20, 2, 22, "nearly all", run, i, cls, "yes", cells, also]
+
+    cor = pd.DataFrame([
+        position("c1", 101, 101, "another base", "short", "a1", "MISSING_ALLELE", also="long:w3"),  # in the row of a1, and named by a wrong base as well
+        position("c2", 100, 100, "another base", "short", "a2", "MISSING_ALLELE"),  # on the base before the row of a2
+        position("c2", 201, 201, "another base", "short", "b2", "MISSING_ALLELE"),  # at the place of allele 2 where no long read holds it
+        position("c1", 202, 202, "another base", "short", "b1", "MISSING_ALLELE"),  # on the base after the row of b1
+        position("c1", 301, 301, "no base", "short", "c1", "MISSING_ALLELE", also="long:w2"),  # of an allele with the pattern, and of a wrong base
+        position("c1", 310, 310, "another base", "short", "c1", "MISSING_ALLELE"),  # of an allele with the pattern alone, 9 bases after its row
+        position("c1", 501, 501, "another base", "short", "e1", "MISSING_ALLELE"),
+        position("c1", 601, 601, "another base", "short", "f1", "MISSING_ALLELE", cells="yes"),
+        position("c1", 720, 720, "another base", "long", "w1", "BASE_ERROR"),
+        position("c1", 820, 820, "more bases before it", "short", "g1", "MISSING_ALLELE"),  # 14 bases after the row of g1
+        position("c1", 1001, 1001, "another base", "short", "i1", "MISSING_ALLELE"), position("c1", 1003, 1004, "no base", "short", "i1", "MISSING_ALLELE")],
+        columns=cols).astype(str)
+    return first, cor
+
+
+def test_a_missing_allele_is_one_row_at_the_place_its_long_reads_point_to_with_its_position_from_the_sheet(tmp_path):
+    L, M, A = load("the_list"), load("missing_alleles_by_their_places"), load("an_allele_a_row")
+    first, cor = _a_first_list(L, A)
+    new, alleles, anew, counts = A.remake("S", first, cor)
+    alleles, row = alleles.set_index("allele"), new[new["class"] == "MISSING_ALLELE"].set_index("event")
+    # an allele once, whatever becomes of it: ten rows for sixteen
+    assert len(first[first["class"] == "MISSING_ALLELE"]) == 16 and len(row) == 10 == len(alleles)
+    assert alleles["where_it_goes"].tolist() == [A.IN_THE_LIST, A.IN_THE_LIST, A.PATTERN, A.PATTERN, A.A_MINORITY_ONLY, A.IN_THE_LIST, A.IN_THE_LIST, A.IN_THE_LIST,
+                                                 A.NOT_LISTED, A.LABELLED]  # the labelled allele last: the table is in the order of the first list
+    assert row["listed"].to_dict() == {"allele 1": "yes", "allele 2": "yes", "allele 3": A.NO_PATTERN, "allele 4": A.NO_PATTERN, "allele 5": A.NO_MINORITY,
+                                       "allele 6": "yes", "allele 7": "yes", "allele 8": "yes", "allele 9": "yes",
+                                       "allele 10": L.NOT_HERE["too few reads to say"]}
+    assert row.at["allele 6", "a_change_in_part_of_the_cells"] == "yes" and (row.drop("allele 6")["a_change_in_part_of_the_cells"] == "no").all()
+    # the pattern and the minority are those that were counted on 2026-12-22
+    was = M.by_allele(M.places_of_alleles(first)).set_index("allele")
+    assert set(was.index[was["what_its_places_show"] == M.SPLIT]) == set(alleles.index[alleles["where_it_goes"] == A.PATTERN])
+    assert set(alleles.index[alleles["where_it_goes"] == A.A_MINORITY_ONLY]) == (
+        set(was.index[was["listed_only_where_a_minority_of_the_long_reads_hold_it"] == "yes"]) - set(was.index[was["what_its_places_show"] == M.SPLIT]))
+    # where the row lies: by the check's group, then by the long reads that hold the allele
+    assert (row.at["allele 1", "id"], row.at["allele 7", "id"], row.at["allele 10", "id"]) == ("a2", "g1", "j2")
+    assert row.at["allele 1", "in_plain_words"] == L.PLAIN["MISSING_ALLELE"] + A.AT_MORE_PLACES == row.at["allele 7", "in_plain_words"]
+    assert row.at["allele 2", "in_plain_words"] == L.PLAIN["MISSING_ALLELE"]  # at its other place no long read holds it
+    assert row.at["allele 1", "other_rows_of_the_event"] == "a1 (locus) c1:101-101: about half do: of 30 long reads over the place, 14 hold the allele and 16 the release's sequence"
+    assert row.at["allele 7", "the_long_reads_here"].startswith("nearly all do: of 12") and "g2 (twin) c2:801-806: about half do" in row.at["allele 7", "other_rows_of_the_event"]
+    assert alleles.at["allele 7", "its_places"] == "c1:801-806; c2:801-806" and alleles.at["allele 7", "holding_the_allele"] == "10; 14"
+    # its position: from the sheet where the sheet wrote one in the row or on the base beside it
+    at = {e: (row.at[e, "contig"], int(row.at[e, "start"]), int(row.at[e, "end"]), row.at[e, "position_from"]) for e in row.index}
+    assert at["allele 1"] == ("c2", 99, 100, A.FROM_THE_SHEET)  # on the base before the first list's row, which was 100 to 101
+    assert at["allele 2"] == ("c1", 201, 202, A.FROM_THE_SHEET)  # on the base after it
+    assert at["allele 9"] == ("c1", 1000, 1004, A.FROM_THE_SHEET) and alleles.at["allele 9", "positions"] == "1001; 1003-1004"
+    assert alleles.at["allele 9", "change"] == "another base; no base" and alleles.at["allele 2", "the_first_lists_row"] == "c1:201-201"
+    assert at["allele 7"] == ("c1", 800, 806, A.FURTHER_ONLY) and alleles.at["allele 7", "positions_not_taken"] == "820 more bases before it, 14 bases after the row"
+    assert at["allele 8"] == ("c1", 900, 903, A.NO_POSITION) and alleles.at["allele 8", "positions"] == ""
+    assert alleles.at["allele 3", "positions"] == "301" and alleles.at["allele 3", "positions_not_taken"] == "310 another base, 9 bases after the row"
+    assert (row.at["allele 1", "bases"], row.at["allele 1", "bases_to_the_end_of_its_sequence"], row.at["allele 1", "place_for_a_genome_browser"]) == ("1", "99", "c2:50-150")
+    # every other row is the first list's, but for its group
+    same = [c for c in L.COLUMNS if c != "group"]
+    others = lambda t: t[t["class"] != "MISSING_ALLELE"].sort_values("id").reset_index(drop=True)  # noqa: E731
+    assert others(new)[same].equals(others(first)[same]) and (others(new)["position_from"] == "").all()
+    listed = new[(new["listed"] == "yes") & (new["a_change_in_part_of_the_cells"] == "no")]
+    assert sorted(listed["id"]) == ["a2", "b1", "g1", "h1", "i1", "w1", "w2", "w3", "w4"]
+    assert listed.set_index("id")["group"].to_dict() == {"w3": "S.g0001", "b1": "S.g0001", "w2": "S.g0001", "w1": "S.g0001", "g1": "S.g0001", "h1": "S.g0001",
+                                                         "i1": "S.g0001", "w4": "S.g0002", "a2": "S.g0003"}
+    assert (new.loc[~new.index.isin(listed.index), "group"] == "").all()
+    # the first list's own counts are made of the new list
+    c = L.counts(A.typed(new))
+    in_all = c[c["found_by"] == L.IN_ALL].iloc[0]
+    assert (int(in_all["places"]), int(in_all["events"])) == (9, 9)
+    by_words = c[c["class"] == "MISSING_ALLELE"].set_index("in_plain_words")["places"].to_dict()
+    assert by_words[L.PLAIN["MISSING_ALLELE"]] == 3 and by_words[L.PLAIN["MISSING_ALLELE"] + A.AT_MORE_PLACES] == 2
+    assert by_words[A.NO_PATTERN[4:]] == 2 and by_words[A.NO_MINORITY[4:]] == 1 and by_words["an allele that part of the cells carry: no error of the release"] == 1
+    # the table of corrections anew
+    k = anew.set_index(["contig", "position"])
+    assert len(cor) == 12 and len(anew) == 11 and ("c1", "310") not in k.index  # named by a place of an allele with the pattern alone
+    assert k.loc[("c1", "301"), ["run", "id", "class", "listed", "also_named_by", "allele"]].tolist() == ["long", "w2", "BASE_ERROR", "yes", "", ""]
+    assert k.loc[("c1", "101"), ["run", "id", "class", "listed", "also_named_by", "allele", "at_the_place_of_the_alleles_row",
+                                 "taken_as_the_alleles_position"]].tolist() == ["long", "w3", "BASE_ERROR", "yes", "short:a1", "allele 1", "no", "no"]
+    assert k.loc[("c2", "100"), ["id", "listed", "allele", "at_the_place_of_the_alleles_row", "taken_as_the_alleles_position"]].tolist() == [
+        "a2", "yes", "allele 1", "yes", "yes"]
+    assert k.loc[("c2", "201"), ["id", "listed", "at_the_place_of_the_alleles_row"]].tolist() == ["b2", A.ANOTHER_PLACE, "no"]
+    assert k.loc[("c1", "501"), ["listed", "taken_as_the_alleles_position"]].tolist() == [A.NO_MINORITY, "yes"]
+    assert k.loc[("c1", "601"), ["listed", "a_change_in_part_of_the_cells"]].tolist() == ["yes", "yes"]
+    assert k.loc[("c1", "820"), ["listed", "at_the_place_of_the_alleles_row", "taken_as_the_alleles_position"]].tolist() == ["yes", "yes", "no"]
+    assert k.loc[("c1", "720"), ["id", "listed", "allele"]].tolist() == ["w1", "yes", ""]
+    # the counts
+    n = counts.set_index("what")["n"]
+    assert n.iloc[:4].tolist() == [10, 8, 5, 2]  # listed rows; their alleles; in the new list; in a table of their own
+    assert n["... ... with nearly all long reads at that place holding the allele"] == 1 and n["... ... with a minority"] == 1
+    assert n["alleles labelled as carried by part of the cells, beside the list, a row each"] == 1 and n["alleles of which the first list lists no place"] == 1
+    assert (n["alleles in the new list that long reads hold at one place"], n["... at two places or more"]) == (3, 2)
+    assert (n["alleles in the new list at whose row nearly all long reads hold the allele"], n["... and none the release's sequence"],
+            n["... and one long read the release's sequence"]) == (4, 3, 1)
+    assert (n["alleles in the new list with their position from the sheet of the place"], n["... several positions"]) == (3, 1)
+    assert n["alleles in the new list whose row is not the first list's row"] == 2  # alleles 1 and 2; the two positions of allele 9 span its row
+    assert [n[f"... the new row {x}"] for x in ("is the first list's row", "lies inside the first list's row", "begins before the first list's row",
+                                               "ends after the first list's row", "begins before the first list's row and ends after it")] == [1, 0, 1, 1, 0]
+    assert not counts["what"].str.contains("the two runs").any()  # this list read no call of HPRC
+    assert (n["listed rows of the first list for which the sheets wrote no position"], n["listed rows of the first list with positions further away only"]) == (3, 1)
+    assert (n["positions that the sheets wrote for the listed rows of the first list"], n["... further away"]) == (9, 2)
+    assert n["... left out of the table anew: named only by places of alleles with the pattern"] == 1 and n["places in the new list"] == 9
+
+
+def test_the_new_list_is_written_beside_the_first_and_reads_hprcs_calls_at_the_new_position(tmp_path, monkeypatch, capsys):
+    L, A = load("the_list"), load("an_allele_a_row")
+    first, cor = _a_first_list(L, A)
+    # the groups are numbered as the list's own script numbers them
+    (tmp_path / "S").mkdir()
+    made = L.the_list("S", _sample(tmp_path / "S"))
+    assert (made["listed"] == "yes").sum() > 3 and (A.groups(made, "S") == made["group"]).all()
+    # HPRC's calls: one at the base that the sheet names and not at the first list's row, one at a wrong base
+    qc = tmp_path / "qc"
+    qc.mkdir()
+    (qc / "S.flagger.bed").write_text("c2\t99\t100\tErr\nc1\t710\t715\tDup\n")
+    (qc / "S.nucflag.bed").write_text("c1\t5000\t5001\tHET\n")
+    for tool in ("flagger", "nucflag"):
+        calls = L.calls_there(qc, tool)
+        first[f"hprc_{tool}_calls_there"] = [L.labels_at(calls, c, int(s), int(e)) for c, s, e in zip(first["contig"], first["start"], first["end"])]
+    assert first.set_index("id").at["a2", "hprc_flagger_calls_there"] == "" and first.set_index("id").at["w1", "hprc_flagger_calls_there"] == "Dup"
+    (tmp_path / "first").mkdir()
+    (tmp_path / "sheets").mkdir()
+    first.to_csv(tmp_path / "first" / "S.not_supported_by_its_reads.tsv", sep="\t", index=False)
+    cor.to_csv(tmp_path / "sheets" / "S.corrections.tsv", sep="\t", index=False)
+    as_it_was = (tmp_path / "first" / "S.not_supported_by_its_reads.tsv").read_bytes()
+    argv = ["an_allele_a_row.py", "S", str(tmp_path / "first" / "S.not_supported_by_its_reads.tsv"), str(tmp_path / "sheets" / "S.corrections.tsv")]
+    for own in ("first", "sheets"):  # the first list and its table of corrections are not written over
+        monkeypatch.setattr(sys, "argv", argv + [str(tmp_path / own), "--qc", str(qc)])
+        with pytest.raises(SystemExit, match="stay as they are"):
+            A.main()
+    monkeypatch.setattr(sys, "argv", argv + [str(tmp_path / "anew")])  # the first list read HPRC's calls: the folder is to be given
+    with pytest.raises(SystemExit, match="give --qc"):
+        A.main()
+    monkeypatch.setattr(sys, "argv", argv + [str(tmp_path / "anew"), "--qc", str(qc)])
+    assert A.main() == 0 and "9 places in the new list, 14 in the first" in capsys.readouterr().out
+    assert (tmp_path / "first" / "S.not_supported_by_its_reads.tsv").read_bytes() == as_it_was
+    assert sorted(p.name for p in (tmp_path / "anew").iterdir()) == [
+        "S.corrections.tsv", "S.counts.tsv", "S.missing_alleles.counts.tsv", "S.missing_alleles.set_apart.tsv", "S.missing_alleles.tsv",
+        "S.not_supported_by_its_reads.bed", "S.not_supported_by_its_reads.tsv", "S.where.tsv"]
+    new = pd.read_csv(tmp_path / "anew" / "S.not_supported_by_its_reads.tsv", sep="\t", dtype=str, keep_default_na=False)
+    assert list(new.columns) == L.COLUMNS + ["position_from"]
+    assert new.set_index("id").at["a2", "hprc_flagger_calls_there"] == "Err"  # the call lies at the base, which the first list's row missed
+    bed = (tmp_path / "anew" / "S.not_supported_by_its_reads.bed").read_text().splitlines()
+    assert len(bed) == 9 and "c2\t99\t100\tMISSING_ALLELE" in bed and "c1\t300\t301\tMISSING_ALLELE" not in bed
+    apart = pd.read_csv(tmp_path / "anew" / "S.missing_alleles.set_apart.tsv", sep="\t", dtype=str, keep_default_na=False)
+    assert apart["allele"].tolist() == ["allele 3", "allele 4"] and apart["the_checks_group_at_each"].tolist() == ["nearly all do; no long read holds the allele", "a minority do"]
+    counts = pd.read_csv(tmp_path / "anew" / "S.counts.tsv", sep="\t", dtype=str, keep_default_na=False)
+    assert counts.loc[counts["found_by"] == L.IN_ALL, "places"].tolist() == ["9"]
+    of_alleles = pd.read_csv(tmp_path / "anew" / "S.missing_alleles.counts.tsv", sep="\t", dtype=str, keep_default_na=False).set_index("what")
+    assert of_alleles.loc["alleles in the new list at a call of neither of the two runs that the list compares", ["n", "of"]].tolist() == ["4", "5"]
+    assert of_alleles.loc["alleles in the new list at whose row nearly all long reads hold the allele and none the release's sequence, "
+                          "at a call of neither of the two runs", ["n", "of"]].tolist() == ["3", "3"]
+    # a made list gives its own counts again when it is read as text: the new list's counts are made that way
+    assert L.counts(A.typed(first)).to_csv(sep="\t", index=False) == L.counts(A.typed(pd.read_csv(
+        tmp_path / "first" / "S.not_supported_by_its_reads.tsv", sep="\t", dtype=str, keep_default_na=False))).to_csv(sep="\t", index=False)
+    # calls that are not those the first list read, and a list that did not read any
+    (qc / "S.flagger.bed").write_text("c1\t900\t903\tErr\n")
+    with pytest.raises(SystemExit, match="are not those that the first list read"):
+        A.remake("S", first, cor, qc)
+    unread = first.assign(hprc_flagger_calls_there=L.NOT_LOOKED, hprc_nucflag_calls_there=L.NOT_LOOKED)
+    with pytest.raises(SystemExit, match="--qc is not taken"):
+        A.remake("S", unread, cor, qc)
+    with pytest.raises(SystemExit, match="columns of a first list"):
+        A.remake("S", unread.drop(columns=["card"]), cor)
+    with pytest.raises(SystemExit, match="groups"):
+        A.remake("S", unread.assign(group=""), cor)

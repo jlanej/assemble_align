@@ -1,0 +1,44 @@
+sample	what	n	of
+HG02615	rows of the first list for a missing allele, listed	120	
+HG02615	alleles that these rows stand for	68	
+HG02615	... in the new list, a row each	61	68
+HG02615	... in a table of their own: long reads hold the allele at one place only, where 2 or more hold it and 2 or more the release's sequence	5	68
+HG02615	... ... with nearly all long reads at that place holding the allele	4	5
+HG02615	... ... with about half	1	5
+HG02615	... ... with a minority	0	5
+HG02615	... not in the list: a minority of the long reads hold the allele at every place where the first list lists it	2	68
+HG02615	alleles labelled as carried by part of the cells, beside the list, a row each	6	
+HG02615	... their rows beside the first list	6	
+HG02615	alleles of which the first list lists no place	0	
+HG02615	alleles in the new list that long reads hold at one place	10	61
+HG02615	... at two places or more	51	61
+HG02615	alleles in the new list at whose row nearly all long reads hold the allele	31	61
+HG02615	... and none the release's sequence	14	61
+HG02615	... and one long read the release's sequence	3	61
+HG02615	alleles in the new list at whose row about half of the long reads hold the allele	30	61
+HG02615	alleles in the new list at whose row more long reads hold the release's sequence than the allele	10	61
+HG02615	alleles in the new list with a place at which nearly all long reads hold the allele and none the release's sequence	15	61
+HG02615	alleles in the new list with their position from the sheet of the place	60	61
+HG02615	... one position: an exchanged base	13	60
+HG02615	... one position: more bases than the release has	38	60
+HG02615	... one position: bases of the release that the reads lack	9	60
+HG02615	... several positions	0	60
+HG02615	... the new row is the first list's row	6	60
+HG02615	... the new row lies inside the first list's row	40	60
+HG02615	... the new row begins before the first list's row	10	60
+HG02615	... the new row ends after the first list's row	4	60
+HG02615	... the new row begins before the first list's row and ends after it	0	60
+HG02615	alleles in the new list at the first list's row: the sheet wrote positions further away only	1	61
+HG02615	alleles in the new list at the first list's row: the sheet wrote no position	0	61
+HG02615	alleles in the new list whose row is not the first list's row	54	61
+HG02615	listed rows of the first list for which the sheets wrote no position	30	120
+HG02615	listed rows of the first list with a position in the row or on the base before or after it	88	120
+HG02615	listed rows of the first list with positions further away only	2	120
+HG02615	positions that the sheets wrote for the listed rows of the first list	92	
+HG02615	... in the row or on the base beside it	89	92
+HG02615	... further away	3	92
+HG02615	positions in the first table of corrections	654	
+HG02615	... left out of the table anew: named only by places of alleles with the pattern	5	654
+HG02615	places in the new list	317	
+HG02615	alleles in the new list at a call of neither of the two runs that the list compares	58	61
+HG02615	alleles in the new list at whose row nearly all long reads hold the allele and none the release's sequence, at a call of neither of the two runs	12	14
